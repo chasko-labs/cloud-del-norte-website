@@ -27,3 +27,7 @@ public/data/youtube-shorts.json
 # Playwright/test-run screenshot outputs (regeneratable)
 tests/quantum-interaction-results/
 tests/quantum-ux-results/
+
+# Python bytecode (pytest, nova act, generator scripts)
+__pycache__/
+*.pyc

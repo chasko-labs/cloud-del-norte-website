@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Generate workshop series background images, composite public/logo.svg, export webp.
+
+Flow per image: generate raw background -> composite logo -> save PNG original to the
+durable state dir -> export webp (2560x1440, <= 300 KB) into public/images/workshops/.
+
+Model key: MODEL_API_KEY env if set, otherwise fetched at runtime with
+`hs-secret get meta-model-api-key`. The key is held in memory only, never written to disk.
+
+Usage (venv python):
+  /tmp/wsimg-venv/bin/python scripts/generate-workshop-images.py             # generate + export
+  /tmp/wsimg-venv/bin/python scripts/generate-workshop-images.py --convert-only  # webp from saved originals
+"""
+import argparse
+import base64
+import io
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageFilter
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "public/images/workshops"
+STATE = Path.home() / ".local/state/haunting/cloud-del-norte-website/workshop-series"
+ORIG = STATE / "originals"
+RAW = STATE / "raw"
+LOGO_SVG = ROOT / "public/logo.svg"
+W, H = 2560, 1440
+LOGO_FRAC = 0.13
+WEBP_MAX_BYTES = 300 * 1024
+WEBP_QUALITIES = (80, 75, 70, 65, 60)
+HS_SECRET_NAME = os.environ.get("HS_SECRET_MODEL_KEY_NAME", "meta-model-api-key")
+
+STYLE = (
+    "palette-locked navy #00002a, purple-deep #30006a, violet #9060f0, lavender #d7c7ee, "
+    "cream #faf7f0, espresso #2c1206 for warmth. No AWS orange. Ben-Day dot field and matte "
+    "newspaper grain, World's-Fair mid-century-futurist geometry, dark vignette at the edges, "
+    "halftone fade. No logo, no text. Subject left of center, lower right corner empty dark "
+    "navy. Background only. "
+)
+
+PROMPTS = {
+    "cloud-del-norte-sa-pro-step-functions-2027-01-12": "Stepped terraces ascending from lower left, each step a flat glass panel with a thin violet glowing edge, one step offset and rerouted around a gap. Subject left of center, lower right corner empty dark navy. Lavender halftone fade at the horizon.",
+    "cloud-del-norte-sa-pro-redshift-2027-01-19": "Tall vertical columns in a row on the left two-thirds, receding into depth, each column made of stacked translucent blocks lit lavender from inside, a thin horizontal band of cream light cutting across the middle. Right third and lower right corner empty dark navy.",
+    "cloud-del-norte-sa-pro-amazon-connect-2027-01-26": "Concentric arcs radiating from a point left of center, each arc a different shade of violet and lavender, thin glowing lines crossing between arcs, a small bright core. Lower right corner empty dark navy, halftone fade to cream at the far right edge.",
+    "cloud-del-norte-sa-pro-agentic-ai-workflows-2027-02-02": "Three smooth orbs along a single curved orbit line on the left, each orb a different size, passing a small glowing point from one to the next. Deep purple background, violet glow halos, Ben-Day dots, lower right corner empty dark navy, no faces, no figures.",
+    "cloud-del-norte-sa-pro-aws-transform-2027-02-09": "Two structures on the left: a dark espresso block with rough matte texture, and a tall lavender glass panel with a warm amber edge, connected by a thin flat bridge. Cream-to-lavender gradient sky, right third empty, lower right corner empty dark navy.",
+    "cloud-del-norte-sa-pro-bedrock-capstone-2027-02-16": "A layered mesa on the left two-thirds, flat horizontal strata in navy, purple-deep, violet, and lavender, top layer glowing cream at the edge, small Ben-Day dots as stars in the sky above. Low haze at the base, dark vignette, lower right corner empty dark navy.",
+}
+
+
+def model_api_key():
+    """Return the model key from env, or fetch it from ssm via hs-secret at call time."""
+    key = os.environ.get("MODEL_API_KEY")
+    if key:
+        return key
+    res = subprocess.run(
+        ["hs-secret", "get", HS_SECRET_NAME], check=True, capture_output=True, text=True
+    )
+    key = res.stdout.strip()
+    if not key:
+        sys.exit(f"hs-secret returned no value for {HS_SECRET_NAME}")
+    return key
+
+
+def to_webp(png_path, webp_path):
+    """Export png to webp at W x H. Step quality down until the file fits the size cap.
+
+    Returns (quality, size_bytes). Files still over the cap at the floor quality are
+    written anyway and reported by the caller.
+    """
+    img = Image.open(png_path).convert("RGB")
+    if img.size != (W, H):
+        img = img.resize((W, H), Image.LANCZOS)
+    for q in WEBP_QUALITIES:
+        buf = io.BytesIO()
+        img.save(buf, format="WEBP", quality=q, method=6)
+        if buf.tell() <= WEBP_MAX_BYTES:
+            break
+    webp_path.write_bytes(buf.getvalue())
+    return q, buf.tell()
+
+
+def generate(client, prompt):
+    """One call, one bounded retry on failure."""
+    last = None
+    for attempt in (1, 2):
+        try:
+            r = client.images.generate(
+                model="muse-image-1.0",
+                prompt=STYLE + prompt,
+                size="1792x1024",
+                output_format="png",
+                n=1,
+            )
+            return Image.open(io.BytesIO(base64.b64decode(r.data[0].b64_json))).convert("RGB")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            print(f"  attempt {attempt} failed: {type(e).__name__}", file=sys.stderr)
+            if attempt == 1:
+                time.sleep(5)
+    raise RuntimeError(f"generation failed after retry: {type(last).__name__}") from last
+
+
+def rasterize_logo(width):
+    if shutil.which("rsvg-convert"):
+        png = subprocess.run(
+            ["rsvg-convert", "-w", str(width), str(LOGO_SVG)], check=True, capture_output=True
+        ).stdout
+    else:
+        import cairosvg
+
+        png = cairosvg.svg2png(url=str(LOGO_SVG), output_width=width)
+    return Image.open(io.BytesIO(png)).convert("RGBA")
+
+
+def composite(bg):
+    bg = bg.resize((W, H), Image.LANCZOS)
+    logo = rasterize_logo(round(W * LOGO_FRAC))
+    lw, lh = logo.size
+    # center 80% safe area: x in [0.1W, 0.9W], y in [0.1H, 0.9H]; sit at its lower right corner
+    x = int(W * 0.9) - lw
+    y = int(H * 0.9) - lh
+    # glow: blurred copy, screen-blended
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    layer.paste(logo, (x, y))
+    glow = layer.filter(ImageFilter.GaussianBlur(28))
+    glow_rgb = Image.new("RGB", (W, H), (0, 0, 0))
+    glow_rgb.paste(glow.convert("RGB"), mask=glow.split()[3])
+    out = ImageChops.screen(bg, glow_rgb)
+    out.paste(logo, (x, y), logo.split()[3])
+    return out
+
+
+def export_webp(name, png_path):
+    q, size = to_webp(png_path, OUT / f"{name}.webp")
+    flag = "" if size <= WEBP_MAX_BYTES else "  OVER 300 KB at floor quality"
+    print(f"  webp {name}.webp q={q} {size / 1024:.0f} KB{flag}")
+
+
+def convert_only():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name in PROMPTS:
+        png_path = ORIG / f"{name}.png"
+        if not png_path.exists():
+            print(f"missing original {png_path}", file=sys.stderr)
+            continue
+        export_webp(name, png_path)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--convert-only", action="store_true", help="export webp from saved originals")
+    args = parser.parse_args()
+    if args.convert_only:
+        return convert_only()
+
+    from openai import OpenAI  # imported here so --convert-only runs without the sdk
+
+    client = OpenAI(base_url="https://api.meta.ai/v1", api_key=model_api_key())
+    for d in (OUT, ORIG, RAW):
+        d.mkdir(parents=True, exist_ok=True)
+    failures = []
+    for name, prompt in PROMPTS.items():
+        print(f"generating {name}")
+        try:
+            raw = generate(client, prompt)
+        except RuntimeError as e:
+            failures.append((name, str(e)))
+            continue
+        raw.save(RAW / f"{name}.png")
+        final = composite(raw)
+        final.save(ORIG / f"{name}.png", optimize=True)
+        print(f"  saved original {name}.png (raw {raw.size})")
+        export_webp(name, ORIG / f"{name}.png")
+    if failures:
+        for n, m in failures:
+            print(f"FAILED {n}: {m}", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
