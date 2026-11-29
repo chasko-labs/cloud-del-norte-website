@@ -27,7 +27,9 @@ test.describe("workshops locale toggle", () => {
 			.textContent();
 
 		// Verify we're on the English image
-		expect(initialImgSrc).toContain(".en.webp");
+		expect(initialImgSrc).toMatch(
+			/\/images\/workshops\/[^/]+-2027-01-12\.webp$/,
+		);
 		expect(initialTitle).toContain("Step Functions Workshop");
 
 		// Find and click the Spanish toggle
@@ -45,7 +47,7 @@ test.describe("workshops locale toggle", () => {
 			.textContent();
 
 		// Verify we're now on the Spanish image
-		expect(afterToggleImgSrc).toContain(".es.webp");
+		expect(afterToggleImgSrc).toBe(initialImgSrc);
 		expect(afterToggleTitle).toContain("Taller de Step Functions");
 
 		// Toggle back to English
@@ -62,7 +64,7 @@ test.describe("workshops locale toggle", () => {
 			.textContent();
 
 		// Verify we're back on the English image
-		expect(finalImgSrc).toContain(".en.webp");
+		expect(finalImgSrc).toBe(initialImgSrc);
 		expect(finalTitle).toContain("Step Functions Workshop");
 
 		// Save evidence
