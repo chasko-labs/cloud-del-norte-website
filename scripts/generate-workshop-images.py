@@ -29,7 +29,7 @@ import sys
 import time
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageFilter, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public/images/workshops"
@@ -41,6 +41,34 @@ LOGO_FRAC = 0.13
 WEBP_MAX_BYTES = 300 * 1024
 WEBP_QUALITIES = (80, 75, 70, 65, 60)
 HS_SECRET_NAME = os.environ.get("HS_SECRET_MODEL_KEY_NAME", "meta-model-api-key")
+
+# Workshop sessions metadata
+SESSIONS = {
+    "cloud-del-norte-sa-pro-step-functions-2027-01-12": {
+        "en": {"title": "Step Functions Workshop", "date": "Tue Jan 12, 2027"},
+        "es": {"title": "Taller de Step Functions", "date": "martes 12 de enero de 2027"},
+    },
+    "cloud-del-norte-sa-pro-redshift-2027-01-19": {
+        "en": {"title": "Amazon Redshift Hands-on", "date": "Tue Jan 19, 2027"},
+        "es": {"title": "Amazon Redshift Práctico", "date": "martes 19 de enero de 2027"},
+    },
+    "cloud-del-norte-sa-pro-amazon-connect-2027-01-26": {
+        "en": {"title": "Getting started with Amazon Connect Customer", "date": "Tue Jan 26, 2027"},
+        "es": {"title": "Introducción a Amazon Connect Customer", "date": "martes 26 de enero de 2027"},
+    },
+    "cloud-del-norte-sa-pro-agentic-ai-workflows-2027-02-02": {
+        "en": {"title": "Building and scaling Agentic AI workflows", "date": "Tue Feb 2, 2027"},
+        "es": {"title": "Construcción y escalado de flujos de trabajo de IA agéntica", "date": "martes 2 de febrero de 2027"},
+    },
+    "cloud-del-norte-sa-pro-aws-transform-2027-02-09": {
+        "en": {"title": "AWS Transform custom", "date": "Tue Feb 9, 2027"},
+        "es": {"title": "AWS Transform personalizado", "date": "martes 9 de febrero de 2027"},
+    },
+    "cloud-del-norte-sa-pro-bedrock-capstone-2027-02-16": {
+        "en": {"title": "Building with Amazon Bedrock featuring Claude Code, Kiro, AgentCore, and Strands Agents", "date": "Tue Feb 16, 2027"},
+        "es": {"title": "Construcción con Amazon Bedrock con Claude Code, Kiro, AgentCore y Strands Agents", "date": "martes 16 de febrero de 2027"},
+    },
+}
 
 STYLE = (
     "palette-locked navy #00002a, purple-deep #30006a, violet #9060f0, lavender #d7c7ee, "
@@ -74,8 +102,8 @@ def model_api_key():
     return key
 
 
-def to_webp(png_path, webp_path):
-    """Export png to webp at W x H. Step quality down until the file fits the size cap.
+def to_webp(png_path, webp_path, session_id, locale):
+    """Export png to webp at W x H with text overlay for the specified locale.
 
     Returns (quality, size_bytes). Files still over the cap at the floor quality are
     written anyway and reported by the caller.
@@ -83,6 +111,48 @@ def to_webp(png_path, webp_path):
     img = Image.open(png_path).convert("RGB")
     if img.size != (W, H):
         img = img.resize((W, H), Image.LANCZOS)
+
+    # Add text overlay
+    draw = ImageDraw.Draw(img)
+
+    # Try to load a font
+    font_path = None
+    for candidate in ["/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+                      "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                      "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+                      "/usr/share/fonts/TTF/DejaVuSans.ttf",
+                      "/System/Library/Fonts/Helvetica.ttc"]:
+        if os.path.exists(candidate):
+            font_path = candidate
+            break
+
+    if font_path:
+        title_font = ImageFont.truetype(font_path, 72)
+        date_font = ImageFont.truetype(font_path, 48)
+    else:
+        title_font = ImageFont.load_default()
+        date_font = ImageFont.load_default()
+
+    # Get session titles
+    session = SESSIONS.get(session_id, {}).get(locale, {})
+    title = session.get("title", "Workshop")
+    date_text = session.get("date", "Date")
+
+    # Position text upper left inside center 80% safe area
+    safe_margin_x = int(W * 0.1)
+    safe_margin_y = int(H * 0.1)
+    x = safe_margin_x
+    y = safe_margin_y
+
+    # Draw shadow for contrast
+    shadow_offset = 3
+    draw.text((x + shadow_offset, y + shadow_offset), title, fill="black", font=title_font)
+    draw.text((x + shadow_offset, y + 80 + shadow_offset), date_text, fill="black", font=date_font)
+
+    # Draw text in cream color on dark background
+    draw.text((x, y), title, fill="#faf7f0", font=title_font)
+    draw.text((x, y + 80), date_text, fill="#faf7f0", font=date_font)
+
     for q in WEBP_QUALITIES:
         buf = io.BytesIO()
         img.save(buf, format="WEBP", quality=q, method=6)
@@ -154,7 +224,7 @@ def finalize(raw, logo_path):
 
 
 def export_webp(name, png_path):
-    q, size = to_webp(png_path, OUT / f"{name}.webp")
+    q, size = to_webp(png_path, OUT / f"{name}.webp", name, "en")
     flag = "" if size <= WEBP_MAX_BYTES else "  OVER 300 KB at floor quality"
     print(f"  webp {name}.webp q={q} {size / 1024:.0f} KB{flag}")
 
