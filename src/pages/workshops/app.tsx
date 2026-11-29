@@ -5,6 +5,7 @@ import Box from "@cloudscape-design/components/box";
 import ColumnLayout from "@cloudscape-design/components/column-layout";
 import Container from "@cloudscape-design/components/container";
 import ContentLayout from "@cloudscape-design/components/content-layout";
+import ExpandableSection from "@cloudscape-design/components/expandable-section";
 import Header from "@cloudscape-design/components/header";
 import Link from "@cloudscape-design/components/link";
 import SpaceBetween from "@cloudscape-design/components/space-between";
@@ -28,86 +29,31 @@ import {
 	setStoredTheme,
 	type Theme,
 } from "../../utils/theme";
-import { eveningAgenda, eveningAgendaEarlyStart, sessions } from "./data";
+import { sessions, type WorkshopSession } from "./data";
+import { generateIcsBlob } from "./ics";
 import "./styles.css";
 
-// generate an .ics file content for a session
-function generateIcsFile(session: {
-	date: string;
-	title: string;
-	hours: number;
-	startTime: string;
-	summary: string;
-	workshopUrl: string;
-}): string {
-	// parse date and time in America/Denver timezone
-	const [year, month, day] = session.date.split("-").map(Number);
-	const [hourStr, minuteStr] = session.startTime.split(":").map(Number);
-
-	// convert to UTC (MST is UTC-7, MDT is UTC-6; 2027-02-16 is during MDT)
-	// For 2027, DST starts March 14, so January/February are MST (UTC-7)
-	const startUtc = new Date(
-		Date.UTC(year, month - 1, day, hourStr, minuteStr) - 7 * 60 * 60 * 1000,
-	);
-	const endUtc = new Date(startUtc.getTime() + session.hours * 60 * 60 * 1000);
-
-	// format as ics datetime (YYYYMMDDTHHmmssZ)
-	const fmt = (d: Date) =>
-		d
-			.toISOString()
-			.replace(/[-:]/g, "")
-			.replace(/\.\d{3}Z$/, "Z");
-
-	return [
-		"BEGIN:VCALENDAR",
-		"VERSION:2.0",
-		"PRODID:-//Cloud del Norte//Workshop Calendar//EN",
-		"BEGIN:VEVENT",
-		`UID:${session.date}-${session.title.replace(/\s+/g, "-").toLowerCase()}@clouddelnorte.org`,
-		`DTSTAMP:${fmt(new Date())}`,
-		`DTSTART:${fmt(startUtc)}`,
-		`DTEND:${fmt(endUtc)}`,
-		`SUMMARY:${session.title}`,
-		`DESCRIPTION:${session.summary}\\n\\nWorkshop URL: ${session.workshopUrl}`,
-		`LOCATION:Virtual (America/Denver timezone)`,
-		"END:VEVENT",
-		"END:VCALENDAR",
-	].join("\r\n");
-}
-
-function generateIcsBlob(session: {
-	date: string;
-	title: string;
-	hours: number;
-	startTime: string;
-	summary: string;
-	workshopUrl: string;
-}): Blob {
-	const icsContent = generateIcsFile(session);
-	return new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-}
-
-function AppContent() {
+function AppContent({ locale }: { locale: Locale }) {
 	const { t } = useTranslation();
+	const dateLocale = locale === "mx" ? "es-MX" : "en-US";
 
 	const tableItems = useMemo(() => {
-		return sessions.map((session) => {
-			const isFourHourSession = session.hours === 4;
-			return {
-				...session,
-				formattedDate: new Date(session.date).toLocaleDateString("en-US", {
+		return sessions.map((session) => ({
+			...session,
+			formattedDate: new Date(`${session.date}T12:00:00`).toLocaleDateString(
+				dateLocale,
+				{
 					weekday: "long",
 					year: "numeric",
 					month: "long",
 					day: "numeric",
-				}),
-				durationLabel: `${session.hours} hour${session.hours > 1 ? "s" : ""}`,
-				startTimeLabel: session.startTime,
-				hasEarlyStart: isFourHourSession,
-				icsBlob: generateIcsBlob(session),
-			};
-		});
-	}, []);
+				},
+			),
+			durationLabel: t(`workshops.duration${session.hours}`),
+			hasEarlyStart: session.hours === 4,
+			icsBlob: generateIcsBlob(session),
+		}));
+	}, [dateLocale, t]);
 
 	const columnDefinitions: TableProps<
 		(typeof tableItems)[0]
@@ -115,14 +61,16 @@ function AppContent() {
 		() => [
 			{
 				id: "date",
-				header: "Date",
+				header: t("workshops.date"),
 				cell: (item) => (
 					<SpaceBetween size="xs">
 						<div>{item.formattedDate}</div>
 						<div className="cdn-workshops-time-label">
-							Start: {item.startTimeLabel} MT
+							{t("workshops.start")}: {item.startTime} MT
 							{item.hasEarlyStart && (
-								<span className="cdn-workshops-early-badge">early start</span>
+								<span className="cdn-workshops-early-badge">
+									{t("workshops.earlyBadge")}
+								</span>
 							)}
 						</div>
 					</SpaceBetween>
@@ -130,45 +78,55 @@ function AppContent() {
 			},
 			{
 				id: "title",
-				header: "Workshop",
-				cell: (item) => <strong>{item.title}</strong>,
+				header: t("workshops.workshop"),
+				cell: (item) => (
+					<SpaceBetween size="xs">
+						<strong>{item.title}</strong>
+						<span>{t(`workshops.sessions.${item.id}.summary`)}</span>
+						{item.hasNote && (
+							<span className="cdn-workshops-time-label">
+								{t(`workshops.sessions.${item.id}.note`)}
+							</span>
+						)}
+					</SpaceBetween>
+				),
 			},
 			{
 				id: "duration",
-				header: "Duration",
+				header: t("workshops.duration"),
 				cell: (item) => (
 					<Box color="text-status-info">{item.durationLabel}</Box>
 				),
 			},
 			{
 				id: "actions",
-				header: "Actions",
+				header: t("workshops.actions"),
 				cell: (item) => (
 					<SpaceBetween size="xs" direction="horizontal">
-						<Link href={item.workshopUrl} external variant="primary">
-							Workshop
+						<Link href={`/join/${item.joinSlug}/`} variant="primary">
+							{t("workshops.joinLink")}
+						</Link>
+						<Link href={item.workshopUrl} external>
+							{t("workshops.workshopLink")}
 						</Link>
 						<a
 							href={URL.createObjectURL(item.icsBlob)}
 							download={`workshop-${item.date}.ics`}
 							className="cdn-workshops-ics-link"
 						>
-							Add to calendar
+							{t("workshops.addCalendar")}
 						</a>
 					</SpaceBetween>
 				),
 			},
 		],
-		[],
+		[t],
 	);
 
 	return (
 		<ContentLayout
 			header={
-				<Header
-					variant="h1"
-					description="Solutions Architect Professional workshop series"
-				>
+				<Header variant="h1" description={t("workshops.seriesOverview")}>
 					{t("workshops.pageTitle")}
 				</Header>
 			}
@@ -176,111 +134,90 @@ function AppContent() {
 			<SpaceBetween size="l">
 				<Container
 					header={
-						<Header variant="h2" description="Tuesday evenings, America/Denver">
-							Series Overview
+						<Header
+							variant="h2"
+							description={t("workshops.sessionsDescription")}
+						>
+							{t("workshops.sessionsHeader")}
 						</Header>
 					}
 				>
-					<SpaceBetween size="s">
+					<SpaceBetween size="l">
 						<TextContent>
-							<p>
-								Join our Solutions Architect Professional workshop series, held
-								every Tuesday evening in America/Denver timezone. These hands-on
-								sessions focus on AWS professional-level services and solutions.
-							</p>
+							<p>{t("workshops.intro")}</p>
 							<p>
 								<span className="cdn-workshops-language-note">
-									Language note: The series is conducted in English. All
-									materials, code samples, and presentations are in English.
+									{t("workshops.languageNote")}
 								</span>
 							</p>
 						</TextContent>
 
 						<ColumnLayout columns={2} variant="text-grid">
 							<div>
-								<Box variant="awsui-key-label">When</Box>
-								<SpaceBetween size="xs">
-									<div>Tuesdays, 6:30-8:30 PM Mountain Time</div>
-									<div>
-										4-hour sessions start at 5:30 PM (see individual sessions)
-									</div>
-								</SpaceBetween>
+								<Box variant="awsui-key-label">{t("workshops.when")}</Box>
+								<div>{t("workshops.whenValue")}</div>
 							</div>
 							<div>
-								<Box variant="awsui-key-label">Format</Box>
+								<Box variant="awsui-key-label">{t("workshops.format")}</Box>
 								<SpaceBetween size="xs">
-									<div>Virtual (online)</div>
-									<div>English language</div>
+									<div>{t("workshops.virtual")}</div>
+									<div>{t("workshops.english")}</div>
 								</SpaceBetween>
 							</div>
 						</ColumnLayout>
 
-						<Container header={<Header variant="h3">Evening Agenda</Header>}>
-							<SpaceBetween size="s">
-								<TextContent>
-									<p>
-										Standard evening structure (6:30-8:30 for 3-hour sessions):
-									</p>
-								</TextContent>
-								<div className="cdn-workshops-agenda-grid">
-									{eveningAgenda.map((item) => (
-										<div key={item.time} className="cdn-workshops-agenda-item">
-											<span className="cdn-workshops-agenda-time">
-												{item.time}
-											</span>
-											<span>{item.description}</span>
-										</div>
-									))}
-								</div>
-								<TextContent>
-									<p>
-										For 4-hour sessions (starting at 5:30 PM), the same agenda
-										applies shifted earlier:
-									</p>
-								</TextContent>
-								<div className="cdn-workshops-agenda-grid">
-									{eveningAgendaEarlyStart.map((item) => (
-										<div key={item.time} className="cdn-workshops-agenda-item">
-											<span className="cdn-workshops-agenda-time">
-												{item.time}
-											</span>
-											<span>{item.description}</span>
-										</div>
-									))}
-								</div>
-							</SpaceBetween>
-						</Container>
+						<Table
+							items={tableItems}
+							columnDefinitions={columnDefinitions}
+							empty={
+								<Box textAlign="center" color="inherit">
+									<SpaceBetween size="xs">
+										<div />
+										<Box variant="strong" textAlign="center">
+											{t("workshops.emptyHeader")}
+										</Box>
+										<TextContent>
+											<p>{t("workshops.emptyBody")}</p>
+										</TextContent>
+									</SpaceBetween>
+								</Box>
+							}
+							variant="embedded"
+						/>
 					</SpaceBetween>
 				</Container>
 
 				<Container
 					header={
-						<Header
-							variant="h2"
-							description={`${sessions.length} scheduled sessions`}
-						>
-							Sessions
+						<Header variant="h2" description={t("workshops.agendaNote")}>
+							{t("workshops.agendaToggle")}
 						</Header>
 					}
 				>
-					<Table
-						items={tableItems}
-						columnDefinitions={columnDefinitions}
-						empty={
-							<Box textAlign="center" color="inherit">
-								<SpaceBetween size="xs">
-									<div />
-									<Box variant="strong" textAlign="center">
-										No sessions scheduled
-									</Box>
-									<TextContent>
-										<p>Check back later for new workshop dates.</p>
-									</TextContent>
-								</SpaceBetween>
-							</Box>
-						}
-						variant="full-page"
-					/>
+					<SpaceBetween size="s">
+						{sessions.map((session) => (
+							<ExpandableSection
+								key={session.id}
+								variant="container"
+								headerText={`${session.title} (${session.date})`}
+							>
+								<ul className="cdn-workshops-agenda-list">
+									{session.agenda.map((section) => (
+										<li key={section.section}>
+											{section.section}
+											{section.items.length > 0 && (
+												<ul>
+													{section.items.map((item) => (
+														<li key={item}>{item}</li>
+													))}
+												</ul>
+											)}
+										</li>
+									))}
+								</ul>
+							</ExpandableSection>
+						))}
+					</SpaceBetween>
 				</Container>
 			</SpaceBetween>
 		</ContentLayout>
@@ -324,7 +261,7 @@ export default function App() {
 			breadcrumbs={<BreadcrumbsContent />}
 			navigation={<Navigation />}
 		>
-			<AppContent />
+			<AppContent locale={locale} />
 		</Shell>
 	);
 }
