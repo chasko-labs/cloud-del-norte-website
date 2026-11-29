@@ -89,7 +89,7 @@ load_target() {
 	esac
 }
 
-# excludes from the retired manual deploy main pass. liora/, screenshots/, quantum/, _previews/ must never be deleted by a site sync
+# excludes from the retired manual deploy main pass. liora/, screenshots/, quantum/, _previews/, review/ must never be deleted by a site sync
 SITE_EXCLUDES=(
 	--exclude 'assets/*'
 	--exclude 'events/*'
@@ -103,6 +103,7 @@ SITE_EXCLUDES=(
 	--exclude 'screenshots/*'
 	--exclude 'quantum/*'
 	--exclude '_previews/*'
+	--exclude 'review/*'
 )
 
 run() {
