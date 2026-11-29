@@ -14,6 +14,8 @@ export interface WorkshopSession {
 	startTime: string;
 	/** true when the session has a locale note (for example an early start) */
 	hasNote?: boolean;
+	/** true when public/images/workshops/cloud-del-norte-<joinSlug>.webp is published */
+	heroImage: boolean;
 	agenda: AgendaSection[];
 }
 
@@ -27,6 +29,7 @@ export const sessions: WorkshopSession[] = [
 		workshopUrl:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/9e0368c0-8c49-4bec-a210-8480b51a34ac/en-US",
 		meetUrl: "https://meet.google.com/tya-umov-sau",
+		heroImage: true,
 		startTime: "18:30",
 		agenda: agendas.en.stepFunctions,
 	},
@@ -39,6 +42,7 @@ export const sessions: WorkshopSession[] = [
 		workshopUrl:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/9f29cdba-66c0-445e-8cbb-28a092cb5ba7/en-US",
 		meetUrl: "https://meet.google.com/mwc-jpov-rar",
+		heroImage: true,
 		startTime: "17:30",
 		hasNote: true,
 		agenda: agendas.en.redshift,
@@ -52,6 +56,7 @@ export const sessions: WorkshopSession[] = [
 		workshopUrl:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/d1f03aa4-9605-4925-aa18-e82819feb069/en-US",
 		meetUrl: "https://meet.google.com/diu-qobo-ydp",
+		heroImage: false,
 		startTime: "17:30",
 		hasNote: true,
 		agenda: agendas.en.connect,
@@ -65,6 +70,7 @@ export const sessions: WorkshopSession[] = [
 		workshopUrl:
 			"https://catalog.workshops.aws/workshops/eb18d538-bf1f-49b9-9747-c474953deee1/en-US",
 		meetUrl: "https://meet.google.com/rem-gahh-wmy",
+		heroImage: true,
 		startTime: "18:30",
 		agenda: agendas.en.agenticAi,
 	},
@@ -77,6 +83,7 @@ export const sessions: WorkshopSession[] = [
 		workshopUrl:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/a28c032c-1454-4872-aae0-bae0876283ff/en-US",
 		meetUrl: "https://meet.google.com/sis-raso-usq",
+		heroImage: true,
 		startTime: "18:30",
 		agenda: agendas.en.transform,
 	},
@@ -90,6 +97,7 @@ export const sessions: WorkshopSession[] = [
 		workshopUrl:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/cdbce152-b193-43df-8099-908ee2d1a6e4/en-US",
 		meetUrl: "https://meet.google.com/dfx-xajs-uhq",
+		heroImage: true,
 		startTime: "17:30",
 		hasNote: true,
 		agenda: agendas.en.bedrock,

@@ -172,14 +172,23 @@ function AppContent({ locale }: { locale: Locale }) {
 
 						<div className="cdn-workshops-hero-image">
 							{sessions.map((session) => {
-								const imgSrc = `/images/workshops/${session.id}.${locale === "mx" ? "es" : "en"}.webp`;
+								const imgSrc = `/images/workshops/cloud-del-norte-${session.joinSlug}.webp`;
 								return (
 									<div key={session.id} className="cdn-workshops-hero-item">
-										<img
-											src={imgSrc}
-											alt={t(`workshops.sessions.${session.id}.summary`)}
-										/>
+										{session.heroImage && (
+											<img
+												src={imgSrc}
+												alt={t(`workshops.sessions.${session.id}.summary`)}
+											/>
+										)}
 										<h3>{t(`workshops.sessions.${session.id}.title`)}</h3>
+										<p>
+											{new Date(`${session.date}T12:00:00`).toLocaleDateString(
+												dateLocale,
+												{ dateStyle: "long" },
+											)}
+										</p>
+										<p>{t(`workshops.sessions.${session.id}.summary`)}</p>
 									</div>
 								);
 							})}
