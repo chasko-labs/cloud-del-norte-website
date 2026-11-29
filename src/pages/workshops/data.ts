@@ -1,7 +1,8 @@
-import { type AgendaSection, agendas } from "./agendas";
+import type { AgendaSection } from "./agendas";
+import { agendas } from "./agendas";
 
 export interface WorkshopSession {
-	/** key into the workshops.sessions locale block and the agendas map */
+	/** key into the workshops.sessions locale block and the agendas.en/es maps */
 	id: string;
 	/** public/join/<joinSlug>/ redirect page */
 	joinSlug: string;
@@ -27,7 +28,7 @@ export const sessions: WorkshopSession[] = [
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/9e0368c0-8c49-4bec-a210-8480b51a34ac/en-US",
 		meetUrl: "https://meet.google.com/tya-umov-sau",
 		startTime: "18:30",
-		agenda: agendas.stepFunctions,
+		agenda: agendas.en.stepFunctions,
 	},
 	{
 		id: "redshift",
@@ -40,7 +41,7 @@ export const sessions: WorkshopSession[] = [
 		meetUrl: "https://meet.google.com/mwc-jpov-rar",
 		startTime: "17:30",
 		hasNote: true,
-		agenda: agendas.redshift,
+		agenda: agendas.en.redshift,
 	},
 	{
 		id: "connect",
@@ -53,7 +54,7 @@ export const sessions: WorkshopSession[] = [
 		meetUrl: "https://meet.google.com/diu-qobo-ydp",
 		startTime: "17:30",
 		hasNote: true,
-		agenda: agendas.connect,
+		agenda: agendas.en.connect,
 	},
 	{
 		id: "agenticAi",
@@ -65,7 +66,7 @@ export const sessions: WorkshopSession[] = [
 			"https://catalog.workshops.aws/workshops/eb18d538-bf1f-49b9-9747-c474953deee1/en-US",
 		meetUrl: "https://meet.google.com/rem-gahh-wmy",
 		startTime: "18:30",
-		agenda: agendas.agenticAi,
+		agenda: agendas.en.agenticAi,
 	},
 	{
 		id: "transform",
@@ -77,7 +78,7 @@ export const sessions: WorkshopSession[] = [
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/a28c032c-1454-4872-aae0-bae0876283ff/en-US",
 		meetUrl: "https://meet.google.com/sis-raso-usq",
 		startTime: "18:30",
-		agenda: agendas.transform,
+		agenda: agendas.en.transform,
 	},
 	{
 		id: "bedrock",
@@ -91,6 +92,6 @@ export const sessions: WorkshopSession[] = [
 		meetUrl: "https://meet.google.com/dfx-xajs-uhq",
 		startTime: "17:30",
 		hasNote: true,
-		agenda: agendas.bedrock,
+		agenda: agendas.en.bedrock,
 	},
 ];

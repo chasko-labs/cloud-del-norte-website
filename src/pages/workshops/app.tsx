@@ -29,6 +29,7 @@ import {
 	setStoredTheme,
 	type Theme,
 } from "../../utils/theme";
+import { agendas } from "./agendas";
 import { sessions } from "./data";
 import { generateIcsBlob } from "./ics";
 import "./styles.css";
@@ -52,8 +53,11 @@ function AppContent({ locale }: { locale: Locale }) {
 			durationLabel: t(`workshops.duration${session.hours}`),
 			hasEarlyStart: session.hours === 4,
 			icsBlob: generateIcsBlob(session),
+			// Use locale-specific agenda: 'mx' -> es, else -> en
+			agenda:
+				agendas[locale === "mx" ? "es" : "en"][session.id] || session.agenda,
 		}));
-	}, [dateLocale, t]);
+	}, [dateLocale, locale, t]);
 
 	const columnDefinitions: TableProps<
 		(typeof tableItems)[0]

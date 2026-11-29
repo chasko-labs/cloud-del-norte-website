@@ -5,6 +5,7 @@ import type { WorkshopSession } from "./data";
 
 // generate an .ics file for a session, spanning the session's full hours
 // Mountain Time in Jan and Feb 2027 is MST (UTC-7); DST starts 2027-03-14
+// These dates are all in standard time (January-February 2027), so +7h is correct.
 export function generateIcsFile(session: WorkshopSession): string {
 	const [year, month, day] = session.date.split("-").map(Number);
 	const [hour, minute] = session.startTime.split(":").map(Number);
