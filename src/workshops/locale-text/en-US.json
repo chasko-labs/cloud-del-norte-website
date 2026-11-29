@@ -1,0 +1,61 @@
+{
+	"workshops": {
+		"pageTitle": "Solutions Architect Professional Workshops",
+		"seriesOverview": "Solutions Architect Professional workshop series",
+		"intro": "Join our Solutions Architect Professional workshop series, held every Tuesday evening in Mountain Time. These hands-on sessions focus on AWS professional-level services and solutions.",
+		"languageNote": "Language note: The workshops are conducted in English. All workshop materials, code samples, and presentations are in English.",
+		"when": "When",
+		"whenValue": "Tuesday evenings, Mountain Time. Each session lists its own start time and length.",
+		"format": "Format",
+		"virtual": "Virtual (online)",
+		"english": "English language",
+		"sessionsHeader": "Sessions",
+		"sessionsDescription": "Scheduled sessions",
+		"date": "Date",
+		"workshop": "Workshop",
+		"duration": "Duration",
+		"actions": "Actions",
+		"start": "Start",
+		"earlyBadge": "early start",
+		"duration1": "1 hour",
+		"duration2": "2 hours",
+		"duration3": "3 hours",
+		"duration4": "4 hours",
+		"joinLink": "Join",
+		"workshopLink": "Workshop",
+		"addCalendar": "Add to calendar",
+		"agendaToggle": "Agenda",
+		"agendaNote": "The agenda follows the workshop table of contents. Workshop content is in English.",
+		"emptyHeader": "No sessions scheduled",
+		"emptyBody": "Check back later for new workshop dates.",
+		"sessions": {
+			"stepFunctions": {
+				"title": "Step Functions Workshop",
+				"summary": "Chain steps together so one failure does not kill the whole job."
+			},
+			"redshift": {
+				"title": "Amazon Redshift Hands-on",
+				"summary": "Store and query a lot of data.",
+				"note": "Start at 5:30 PM, or do the first half live and finish the rest that night."
+			},
+			"connect": {
+				"title": "Getting started with Amazon Connect Customer",
+				"summary": "Build a contact center: flows, queues, routing, Lex, analytics.",
+				"note": "Start at 5:30 PM."
+			},
+			"agenticAi": {
+				"title": "Building and scaling Agentic AI workflows",
+				"summary": "Lambda plus Step Functions. How it scales, and what it costs when it gets busy."
+			},
+			"transform": {
+				"title": "AWS Transform custom",
+				"summary": "Move old code to AWS and modernize it. Short lab, extra time for questions."
+			},
+			"bedrock": {
+				"title": "Building with Amazon Bedrock featuring Claude Code, Kiro, AgentCore, and Strands Agents",
+				"summary": "Put Bedrock and AgentCore together, with guardrails. Capstone.",
+				"note": "Start at 5:30 PM."
+			}
+		}
+	}
+}
