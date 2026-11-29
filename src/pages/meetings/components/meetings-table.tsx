@@ -167,10 +167,19 @@ const columnDefinitions = (
 	},
 	{
 		// Join column — only shown for meetings scheduled today (scheduledDate
-		// matches the user's local calendar day) and with a roomName.
+		// matches the user's local calendar day) and with a roomName or joinUrl.
 		id: "join",
-		header: "Join",
+		header: t("meetings.tableHeaders.join"),
 		cell: (m) => {
+			if (m.joinUrl) {
+				// Google Meet row: always show the Meet link as "Join"
+				return (
+					<Link href={m.joinUrl} target="_blank" rel="noopener noreferrer">
+						Join
+					</Link>
+				);
+			}
+
 			if (!m.roomName || !isJoinWindowOpen(m.scheduledDate, m.scheduledTime))
 				return "";
 			if (!isAuthenticated) {
@@ -235,9 +244,13 @@ export default function VariationTable({
 		getStoredTimezone(),
 	);
 
-	const hasCallToday = meetings.some(
-		(m) => m.roomName && isJoinWindowOpen(m.scheduledDate, m.scheduledTime),
-	);
+	const today = new Date().toISOString().slice(0, 10);
+	const hasCallToday = meetings.some((m) => {
+		if (m.roomName && isJoinWindowOpen(m.scheduledDate, m.scheduledTime))
+			return true;
+		if (m.joinUrl && m.scheduledDate === today) return true;
+		return false;
+	});
 	const {
 		items,
 		filterProps,

@@ -266,7 +266,8 @@
 			"happened": "¿Pasó?",
 			"onDemand": "On-Demand",
 			"eventPage": "Página del Evento",
-			"rsvp": "Registro"
+			"rsvp": "Registro",
+			"join": "Unirse"
 		},
 		"rsvpButton": "Apúntate",
 		"empty": {

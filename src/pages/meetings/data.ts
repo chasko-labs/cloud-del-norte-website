@@ -9,6 +9,10 @@ export interface meeting {
 	// Optional stable jitsi room name. UUID per upcoming event so the URL is
 	// not guessable by zoom-bombers. Past events can leave this empty.
 	roomName?: string;
+	// Explicit Google Meet URL. When set, Join links to this URL (target _blank,
+	// rel noopener) instead of creating a jitsi room. Existing time-window
+	// logic still gates visibility (30 min before → 60 min after scheduledTime).
+	joinUrl?: string;
 	// ISO 8601 date string (YYYY-MM-DD) for the scheduled meeting day.
 	// Required for the Join button to appear — Join is only shown when
 	// scheduledDate matches today in the user's local timezone.
@@ -515,5 +519,65 @@ export const variationsData: meeting[] = [
 		// 2:00 PM Mountain / El Paso (America/Denver). 3-hour session (2-5 PM MDT).
 		scheduledTime: "14:00",
 		durationMinutes: 180,
+	},
+	{
+		name: "Step Functions Workshop",
+		presenters: "Bryan Chasko",
+		happened: "false",
+		ondemand: "no",
+		eventlink: "https://clouddelnorte.org/workshops",
+		scheduledDate: "2027-01-12",
+		scheduledTime: "18:30",
+		joinUrl: "https://meet.google.com/tya-umov-sau",
+	},
+	{
+		name: "Amazon Redshift Hands-on",
+		presenters: "Bryan Chasko",
+		happened: "false",
+		ondemand: "no",
+		eventlink: "https://clouddelnorte.org/workshops",
+		scheduledDate: "2027-01-19",
+		scheduledTime: "17:30",
+		joinUrl: "https://meet.google.com/mwc-jpov-rar",
+	},
+	{
+		name: "Getting started with Amazon Connect Customer",
+		presenters: "Bryan Chasko",
+		happened: "false",
+		ondemand: "no",
+		eventlink: "https://clouddelnorte.org/workshops",
+		scheduledDate: "2027-01-26",
+		scheduledTime: "17:30",
+		joinUrl: "https://meet.google.com/diu-qobo-ydp",
+	},
+	{
+		name: "Building and scaling Agentic AI workflows",
+		presenters: "Bryan Chasko",
+		happened: "false",
+		ondemand: "no",
+		eventlink: "https://clouddelnorte.org/workshops",
+		scheduledDate: "2027-02-02",
+		scheduledTime: "18:30",
+		joinUrl: "https://meet.google.com/rem-gahh-wmy",
+	},
+	{
+		name: "AWS Transform custom",
+		presenters: "Bryan Chasko",
+		happened: "false",
+		ondemand: "no",
+		eventlink: "https://clouddelnorte.org/workshops",
+		scheduledDate: "2027-02-09",
+		scheduledTime: "18:30",
+		joinUrl: "https://meet.google.com/sis-raso-usq",
+	},
+	{
+		name: "Building with Amazon Bedrock, capstone",
+		presenters: "Bryan Chasko",
+		happened: "false",
+		ondemand: "no",
+		eventlink: "https://clouddelnorte.org/workshops",
+		scheduledDate: "2027-02-16",
+		scheduledTime: "17:30",
+		joinUrl: "https://meet.google.com/dfx-xajs-uhq",
 	},
 ];
