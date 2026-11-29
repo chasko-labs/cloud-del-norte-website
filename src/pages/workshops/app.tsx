@@ -29,7 +29,7 @@ import {
 	setStoredTheme,
 	type Theme,
 } from "../../utils/theme";
-import { sessions, type WorkshopSession } from "./data";
+import { sessions } from "./data";
 import { generateIcsBlob } from "./ics";
 import "./styles.css";
 
@@ -165,6 +165,21 @@ function AppContent({ locale }: { locale: Locale }) {
 								</SpaceBetween>
 							</div>
 						</ColumnLayout>
+
+						<div className="cdn-workshops-hero-image">
+							{sessions.map((session) => {
+								const imgSrc = `/images/workshops/${session.id}.${locale === "mx" ? "es" : "en"}.webp`;
+								return (
+									<div key={session.id} className="cdn-workshops-hero-item">
+										<img
+											src={imgSrc}
+											alt={t(`workshops.sessions.${session.id}.summary`)}
+										/>
+										<h3>{t(`workshops.sessions.${session.id}.title`)}</h3>
+									</div>
+								);
+							})}
+						</div>
 
 						<Table
 							items={tableItems}

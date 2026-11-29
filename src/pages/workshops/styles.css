@@ -43,3 +43,28 @@
 	font-weight: 600;
 	color: var(--cdn-purple, #5a1f8a);
 }
+
+/* workshop hero image display */
+.cdn-workshops-hero-image {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	justify-content: center;
+	margin: 2rem 0;
+}
+.cdn-workshops-hero-item {
+	flex: 1 1 300px;
+	max-width: 360px;
+}
+.cdn-workshops-hero-item img {
+	width: 100%;
+	height: auto;
+	border-radius: 0.5rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.cdn-workshops-hero-item h3 {
+	margin-top: 0.5rem;
+	font-size: 1.125rem;
+	color: var(--cdn-purple, #5a1f8a);
+	text-align: center;
+}

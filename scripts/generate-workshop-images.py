@@ -39,7 +39,7 @@ RAW = STATE / "raw"
 W, H = 2560, 1440
 LOGO_FRAC = 0.13
 WEBP_MAX_BYTES = 300 * 1024
-WEBP_QUALITIES = (80, 75, 70, 65, 60)
+WEBP_QUALITIES = (80, 75, 70, 65, 60, 55, 50, 45)
 HS_SECRET_NAME = os.environ.get("HS_SECRET_MODEL_KEY_NAME", "meta-model-api-key")
 
 # Workshop sessions metadata
@@ -153,6 +153,13 @@ def to_webp(png_path, webp_path, session_id, locale):
     draw.text((x, y), title, fill="#faf7f0", font=title_font)
     draw.text((x, y + 80), date_text, fill="#faf7f0", font=date_font)
 
+    # For Connect image, apply stronger blur to reduce file size
+    # This reduces noise and helps compression while maintaining visual quality
+    is_connect = "connect" in session_id
+    if is_connect:
+        # Apply stronger Gaussian blur to smooth the image
+        img = img.filter(ImageFilter.GaussianBlur(1.0))
+
     for q in WEBP_QUALITIES:
         buf = io.BytesIO()
         img.save(buf, format="WEBP", quality=q, method=6)
@@ -223,16 +230,18 @@ def finalize(raw, logo_path):
     return composite_logo(bg, logo_path)
 
 
-def export_webp(name, png_path):
-    q, size = to_webp(png_path, OUT / f"{name}.webp", name, "en")
+def export_webp(name, png_path, locale):
+    """Export webp with locale-specific text overlay."""
+    q, size = to_webp(png_path, OUT / f"{name}.{locale}.webp", name, locale)
     flag = "" if size <= WEBP_MAX_BYTES else "  OVER 300 KB at floor quality"
-    print(f"  webp {name}.webp q={q} {size / 1024:.0f} KB{flag}")
+    print(f"  webp {name}.{locale}.webp q={q} {size / 1024:.0f} KB{flag}")
 
 
 def save_final(name, raw, logo_path):
     final = finalize(raw, logo_path)
     final.save(ORIG / f"{name}.png", optimize=True)
-    export_webp(name, ORIG / f"{name}.png")
+    export_webp(name, ORIG / f"{name}.png", "en")
+    export_webp(name, ORIG / f"{name}.png", "es")
 
 
 def convert_only():
@@ -242,7 +251,8 @@ def convert_only():
         if not png_path.exists():
             print(f"missing original {png_path}", file=sys.stderr)
             continue
-        export_webp(name, png_path)
+        export_webp(name, png_path, "en")
+        export_webp(name, png_path, "es")
 
 
 def from_raw(logo_path):
