@@ -41,7 +41,8 @@
 		"plansPage": "sitio web",
 		"costs": "costos",
 		"platform": "plataforma",
-		"jitsiArchitecture": "arquitectura de videollamadas"
+		"jitsiArchitecture": "arquitectura de videollamadas",
+		"workshops": "talleres"
 	},
 	"breadcrumbs": {
 		"home": "Nube of the North"
@@ -1388,6 +1389,60 @@
 			"costTitle": "Perfil de Costos",
 			"costDesc": "~$0.92/mes inactivo (escalar-a-cero, sin tareas corriendo). ~$32.82/mes activo (una tarea ECS + NLB + Jibri EC2 cuando hay reuniones programadas).",
 			"opsLink": "Documentación operacional completa:"
+		}
+	},
+	"workshops": {
+		"pageTitle": "Talleres de Solutions Architect Professional",
+		"breadcrumb": "talleres",
+		"seriesOverview": "Serie de talleres de Solutions Architect Professional",
+		"intro": "Únete a nuestra serie de talleres de Solutions Architect Professional, que se realiza cada martes por la tarde en la hora de Montaña. Estas sesiones prácticas se centran en servicios y soluciones de AWS de nivel profesional.",
+		"languageNote": "Nota de idioma: Los talleres se imparten en inglés. Todos los materiales, ejemplos de código y presentaciones del taller están en inglés.",
+		"when": "Cuándo",
+		"whenValue": "Martes por la tarde, hora de Montaña. Cada sesión indica su propia hora de inicio y duración.",
+		"format": "Formato",
+		"virtual": "Virtual (en línea)",
+		"english": "Idioma inglés",
+		"sessionsHeader": "Sesiones",
+		"sessionsDescription": "Sesiones programadas",
+		"date": "Fecha",
+		"workshop": "Taller",
+		"duration": "Duración",
+		"actions": "Acciones",
+		"start": "Inicio",
+		"earlyBadge": "inicio anticipado",
+		"duration1": "1 hora",
+		"duration2": "2 horas",
+		"duration3": "3 horas",
+		"duration4": "4 horas",
+		"joinLink": "Unirse",
+		"workshopLink": "Taller",
+		"addCalendar": "Añadir al calendario",
+		"agendaToggle": "Temario",
+		"agendaNote": "La agenda sigue el índice del taller. El contenido del taller está en inglés.",
+		"emptyHeader": "Sin sesiones programadas",
+		"emptyBody": "Regresa más tarde para nuevas fechas de talleres.",
+		"sessions": {
+			"stepFunctions": {
+				"summary": "Encadena pasos para que una falla no detenga todo el trabajo."
+			},
+			"redshift": {
+				"summary": "Almacena y consulta grandes volúmenes de datos.",
+				"note": "Inicio a las 5:30 PM, o asiste a la primera mitad en vivo y termina el resto esa misma noche."
+			},
+			"connect": {
+				"summary": "Construye un centro de contacto: flujos, colas, enrutamiento, Lex y analítica.",
+				"note": "Inicio a las 5:30 PM."
+			},
+			"agenticAi": {
+				"summary": "Lambda más Step Functions. Cómo escala y cuánto cuesta cuando hay mucha carga."
+			},
+			"transform": {
+				"summary": "Migra código antiguo a AWS y moderniza. Laboratorio corto, con tiempo extra para preguntas."
+			},
+			"bedrock": {
+				"summary": "Une Bedrock y AgentCore, con guardrails. Proyecto final.",
+				"note": "Inicio a las 5:30 PM."
+			}
 		}
 	}
 }

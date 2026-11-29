@@ -41,7 +41,8 @@
 		"plansPage": "website",
 		"costs": "costs",
 		"platform": "platform",
-		"jitsiArchitecture": "video call architecture"
+		"jitsiArchitecture": "video call architecture",
+		"workshops": "workshops"
 	},
 	"breadcrumbs": {
 		"home": "Cloud del Norte"
@@ -1388,6 +1389,60 @@
 			"costTitle": "Cost Profile",
 			"costDesc": "~$0.92/mo idle (scale-to-zero, no running tasks). ~$32.82/mo active (one ECS task + NLB + Jibri EC2 when meetings are scheduled).",
 			"opsLink": "Full operational documentation:"
+		}
+	},
+	"workshops": {
+		"pageTitle": "Solutions Architect Professional Workshops",
+		"breadcrumb": "workshops",
+		"seriesOverview": "Solutions Architect Professional workshop series",
+		"intro": "Join our Solutions Architect Professional workshop series, held every Tuesday evening in Mountain Time. These hands-on sessions focus on AWS professional-level services and solutions.",
+		"languageNote": "Language note: The workshops are conducted in English. All workshop materials, code samples, and presentations are in English.",
+		"when": "When",
+		"whenValue": "Tuesday evenings, Mountain Time. Each session lists its own start time and length.",
+		"format": "Format",
+		"virtual": "Virtual (online)",
+		"english": "English language",
+		"sessionsHeader": "Sessions",
+		"sessionsDescription": "Scheduled sessions",
+		"date": "Date",
+		"workshop": "Workshop",
+		"duration": "Duration",
+		"actions": "Actions",
+		"start": "Start",
+		"earlyBadge": "early start",
+		"duration1": "1 hour",
+		"duration2": "2 hours",
+		"duration3": "3 hours",
+		"duration4": "4 hours",
+		"joinLink": "Join",
+		"workshopLink": "Workshop",
+		"addCalendar": "Add to calendar",
+		"agendaToggle": "Agenda",
+		"agendaNote": "The agenda follows the workshop table of contents. Workshop content is in English.",
+		"emptyHeader": "No sessions scheduled",
+		"emptyBody": "Check back later for new workshop dates.",
+		"sessions": {
+			"stepFunctions": {
+				"summary": "Chain steps together so one failure does not kill the whole job."
+			},
+			"redshift": {
+				"summary": "Store and query a lot of data.",
+				"note": "Start at 5:30 PM, or do the first half live and finish the rest that night."
+			},
+			"connect": {
+				"summary": "Build a contact center: flows, queues, routing, Lex, analytics.",
+				"note": "Start at 5:30 PM."
+			},
+			"agenticAi": {
+				"summary": "Lambda plus Step Functions. How it scales, and what it costs when it gets busy."
+			},
+			"transform": {
+				"summary": "Move old code to AWS and modernize it. Short lab, extra time for questions."
+			},
+			"bedrock": {
+				"summary": "Put Bedrock and AgentCore together, with guardrails. Capstone.",
+				"note": "Start at 5:30 PM."
+			}
 		}
 	}
 }

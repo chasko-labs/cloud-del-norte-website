@@ -1,9 +1,9 @@
 {
   "status": "upcoming",
-  "summary": "Meta Muse Code | NFL Big Data Bowl 2027",
-  "url": "https://www.meetup.com/awsugclouddelnorte/events/316669721/",
-  "location": "",
-  "description": "AWS UG Cloud Del Norte If you've been out towards [The Edge of Texas Steakhouse](https://theedgeoftexas.com/) lately, you've noticed [Meta is well into building a $10B+ AI data center in El Paso](https://www.meta.com/actions/building-el-paso-texas/). Having the hardware in our backyard added is intense. Fortunately we ",
-  "dtstart": "2026-09-29T18:30:00.000Z",
-  "dtend": "2026-09-29T20:00:00.000Z"
+  "summary": "🔬 Getting Started with Quantum Superpositions — Amazon Braket Part 1",
+  "url": "https://www.meetup.com/awsugclouddelnorte/",
+  "location": "Online event",
+  "description": "Hands-on Amazon Braket workshop: understanding multi-state superpositions, wavefunctions, measurement & collapse. Follow along with the AWS Braket Learning Plan. Joint event with AWS User Group Clarksville. Part 1 of a quantum computing series.",
+  "dtstart": "2026-08-30T22:00:00.000Z",
+  "dtend": "2026-08-30T23:30:00.000Z"
 }
