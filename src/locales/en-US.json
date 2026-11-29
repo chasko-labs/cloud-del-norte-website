@@ -266,7 +266,8 @@
 			"happened": "Happened?",
 			"onDemand": "On-Demand",
 			"eventPage": "Event Page",
-			"rsvp": "RSVP"
+			"rsvp": "RSVP",
+			"join": "Join"
 		},
 		"rsvpButton": "RSVP",
 		"empty": {
