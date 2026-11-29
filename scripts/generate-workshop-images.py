@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Generate workshop series background images, composite public/logo.svg, export webp.
+"""Generate workshop series background images and export webp for the page.
 
-Flow per image: generate raw background -> composite logo -> save PNG original to the
-durable state dir -> export webp (2560x1440, <= 300 KB) into public/images/workshops/.
+Flow per image:
+  generate background (no logo, no text) -> save raw to the state dir
+  -> finalize: resize to 2560x1440, optionally composite the logo (--logo)
+  -> save PNG original to the state dir (outside the web bundle)
+  -> export webp (2560x1440, <= 300 KB) into public/images/workshops/
+
+The logo is composited only when --logo points at the real mark. Without it,
+the webp is the background alone. public/logo.svg is a placeholder and is never
+composited by default.
 
 Model key: MODEL_API_KEY env if set, otherwise fetched at runtime with
 `hs-secret get meta-model-api-key`. The key is held in memory only, never written to disk.
 
 Usage (venv python):
-  /tmp/wsimg-venv/bin/python scripts/generate-workshop-images.py             # generate + export
-  /tmp/wsimg-venv/bin/python scripts/generate-workshop-images.py --convert-only  # webp from saved originals
+  scripts/... --logo /path/to/real-logo.svg       # generate, finalize, export
+  scripts/... --from-raw [--logo PATH]            # finalize saved raw backgrounds, no API call
+  scripts/... --convert-only                      # webp from saved PNG originals
 """
 import argparse
 import base64
@@ -28,7 +36,6 @@ OUT = ROOT / "public/images/workshops"
 STATE = Path.home() / ".local/state/haunting/cloud-del-norte-website/workshop-series"
 ORIG = STATE / "originals"
 RAW = STATE / "raw"
-LOGO_SVG = ROOT / "public/logo.svg"
 W, H = 2560, 1440
 LOGO_FRAC = 0.13
 WEBP_MAX_BYTES = 300 * 1024
@@ -106,26 +113,28 @@ def generate(client, prompt):
     raise RuntimeError(f"generation failed after retry: {type(last).__name__}") from last
 
 
-def rasterize_logo(width):
-    if shutil.which("rsvg-convert"):
-        png = subprocess.run(
-            ["rsvg-convert", "-w", str(width), str(LOGO_SVG)], check=True, capture_output=True
-        ).stdout
-    else:
-        import cairosvg
+def rasterize_logo(logo_path, width):
+    """Return the logo as RGBA at the given width. Accepts svg or png, unmodified."""
+    if logo_path.suffix.lower() == ".svg":
+        if shutil.which("rsvg-convert"):
+            png = subprocess.run(
+                ["rsvg-convert", "-w", str(width), str(logo_path)], check=True, capture_output=True
+            ).stdout
+        else:
+            import cairosvg
 
-        png = cairosvg.svg2png(url=str(LOGO_SVG), output_width=width)
-    return Image.open(io.BytesIO(png)).convert("RGBA")
+            png = cairosvg.svg2png(url=str(logo_path), output_width=width)
+        return Image.open(io.BytesIO(png)).convert("RGBA")
+    logo = Image.open(logo_path).convert("RGBA")
+    return logo.resize((width, round(logo.height * width / logo.width)), Image.LANCZOS)
 
 
-def composite(bg):
-    bg = bg.resize((W, H), Image.LANCZOS)
-    logo = rasterize_logo(round(W * LOGO_FRAC))
+def composite_logo(bg, logo_path):
+    """Glow then sharp mark, lower right, inside the center 80% safe area. Never warps the mark."""
+    logo = rasterize_logo(logo_path, round(W * LOGO_FRAC))
     lw, lh = logo.size
-    # center 80% safe area: x in [0.1W, 0.9W], y in [0.1H, 0.9H]; sit at its lower right corner
     x = int(W * 0.9) - lw
     y = int(H * 0.9) - lh
-    # glow: blurred copy, screen-blended
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     layer.paste(logo, (x, y))
     glow = layer.filter(ImageFilter.GaussianBlur(28))
@@ -136,10 +145,24 @@ def composite(bg):
     return out
 
 
+def finalize(raw, logo_path):
+    """Raw background to 2560x1440 final, with the logo only when a real logo path is given."""
+    bg = raw.resize((W, H), Image.LANCZOS)
+    if logo_path is None:
+        return bg
+    return composite_logo(bg, logo_path)
+
+
 def export_webp(name, png_path):
     q, size = to_webp(png_path, OUT / f"{name}.webp")
     flag = "" if size <= WEBP_MAX_BYTES else "  OVER 300 KB at floor quality"
     print(f"  webp {name}.webp q={q} {size / 1024:.0f} KB{flag}")
+
+
+def save_final(name, raw, logo_path):
+    final = finalize(raw, logo_path)
+    final.save(ORIG / f"{name}.png", optimize=True)
+    export_webp(name, ORIG / f"{name}.png")
 
 
 def convert_only():
@@ -152,14 +175,35 @@ def convert_only():
         export_webp(name, png_path)
 
 
+def from_raw(logo_path):
+    OUT.mkdir(parents=True, exist_ok=True)
+    ORIG.mkdir(parents=True, exist_ok=True)
+    for name in PROMPTS:
+        raw_path = RAW / f"{name}.png"
+        if not raw_path.exists():
+            print(f"missing raw {raw_path}", file=sys.stderr)
+            continue
+        print(f"finalizing {name}")
+        save_final(name, Image.open(raw_path).convert("RGB"), logo_path)
+
+
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--logo", type=Path, help="real logo file (svg or png). omit for no logo")
+    parser.add_argument("--from-raw", action="store_true", help="finalize saved raw backgrounds, no API")
     parser.add_argument("--convert-only", action="store_true", help="export webp from saved originals")
     args = parser.parse_args()
+    if args.logo is not None and not args.logo.exists():
+        sys.exit(f"logo not found: {args.logo}")
+    if args.logo is None:
+        print("no --logo given: webp is background only", file=sys.stderr)
+
     if args.convert_only:
         return convert_only()
+    if args.from_raw:
+        return from_raw(args.logo)
 
-    from openai import OpenAI  # imported here so --convert-only runs without the sdk
+    from openai import OpenAI  # imported here so the other modes run without the sdk
 
     client = OpenAI(base_url="https://api.meta.ai/v1", api_key=model_api_key())
     for d in (OUT, ORIG, RAW):
@@ -173,10 +217,8 @@ def main():
             failures.append((name, str(e)))
             continue
         raw.save(RAW / f"{name}.png")
-        final = composite(raw)
-        final.save(ORIG / f"{name}.png", optimize=True)
-        print(f"  saved original {name}.png (raw {raw.size})")
-        export_webp(name, ORIG / f"{name}.png")
+        print(f"  saved raw {name}.png {raw.size}")
+        save_final(name, raw, args.logo)
     if failures:
         for n, m in failures:
             print(f"FAILED {n}: {m}", file=sys.stderr)
