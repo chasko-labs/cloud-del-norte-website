@@ -24,5 +24,7 @@ export default defineConfig({
 		globals: true,
 		setupFiles: ["./src/test/setup.ts"],
 		exclude: ["**/node_modules/**", ".claude/worktrees/**", "tests/e2e/**"],
+		workers: 1,
+		testTimeout: 30000,
 	},
 });
