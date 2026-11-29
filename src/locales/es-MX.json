@@ -41,7 +41,8 @@
 		"plansPage": "sitio web",
 		"costs": "costos",
 		"platform": "plataforma",
-		"jitsiArchitecture": "arquitectura de videollamadas"
+		"jitsiArchitecture": "arquitectura de videollamadas",
+		"workshops": "talleres"
 	},
 	"breadcrumbs": {
 		"home": "Nube of the North"
@@ -1389,5 +1390,33 @@
 			"costDesc": "~$0.92/mes inactivo (escalar-a-cero, sin tareas corriendo). ~$32.82/mes activo (una tarea ECS + NLB + Jibri EC2 cuando hay reuniones programadas).",
 			"opsLink": "Documentación operacional completa:"
 		}
+	},
+	"workshops": {
+		"pageTitle": "Talleres de Solutions Architect Professional",
+		"breadcrumb": "talleres",
+		"seriesOverview": "Serie de talleres Solutions Architect Professional",
+		"languageNote": "Nota de idioma: La serie se lleva a cabo en inglés. Todos los materiales, ejemplos de código y presentaciones están en inglés.",
+		"eveningAgenda": "Agenda de la Tarde",
+		"standardAgenda": "Estructura estándar de la tarde (6:30-8:30 para sesiones de 3 horas):",
+		"earlyAgenda": "Para sesiones de 4 horas (que comienzan a las 5:30 PM), la misma agenda se aplica con anticipación:",
+		"when": "Cuándo",
+		"time": "Martes, 6:30-8:30 PM Hora de Montaña",
+		"earlyTime": "Las sesiones de 4 horas comienzan a las 5:30 PM (ver sesiones individuales)",
+		"format": "Formato",
+		"virtual": "Virtual (en línea)",
+		"english": "Idioma inglés",
+		"session": "Sesión",
+		"date": "Fecha",
+		"timeLabel": "Inicio: {time} MT",
+		"earlyBadge": "inicio anticipado",
+		"duration": "Duración",
+		"actions": "Acciones",
+		"workshopLink": "Taller",
+		"addCalendar": "Añadir al calendario",
+		"emptyHeader": "Sin sesiones programadas",
+		"emptyBody": "Regresa más tarde para nuevas fechas de talleres.",
+		"noMatches": "Sin resultados",
+		"noMatchesSubtitle": "No encontramos una coincidencia.",
+		"clearFilter": "Limpiar filtro"
 	}
 }

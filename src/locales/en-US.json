@@ -41,7 +41,8 @@
 		"plansPage": "website",
 		"costs": "costs",
 		"platform": "platform",
-		"jitsiArchitecture": "video call architecture"
+		"jitsiArchitecture": "video call architecture",
+		"workshops": "workshops"
 	},
 	"breadcrumbs": {
 		"home": "Cloud del Norte"
@@ -1389,5 +1390,33 @@
 			"costDesc": "~$0.92/mo idle (scale-to-zero, no running tasks). ~$32.82/mo active (one ECS task + NLB + Jibri EC2 when meetings are scheduled).",
 			"opsLink": "Full operational documentation:"
 		}
+	},
+	"workshops": {
+		"pageTitle": "Solutions Architect Professional Workshops",
+		"breadcrumb": "workshops",
+		"seriesOverview": "Solutions Architect Professional workshop series",
+		"languageNote": "Language note: The series is conducted in English. All materials, code samples, and presentations are in English.",
+		"eveningAgenda": "Evening Agenda",
+		"standardAgenda": "Standard evening structure (6:30-8:30 for 3-hour sessions):",
+		"earlyAgenda": "For 4-hour sessions (starting at 5:30 PM), the same agenda applies shifted earlier:",
+		"when": "When",
+		"time": "Tuesdays, 6:30-8:30 PM Mountain Time",
+		"earlyTime": "4-hour sessions start at 5:30 PM (see individual sessions)",
+		"format": "Format",
+		"virtual": "Virtual (online)",
+		"english": "English language",
+		"session": "Session",
+		"date": "Date",
+		"timeLabel": "Start: {time} MT",
+		"earlyBadge": "early start",
+		"duration": "Duration",
+		"actions": "Actions",
+		"workshopLink": "Workshop",
+		"addCalendar": "Add to calendar",
+		"emptyHeader": "No sessions scheduled",
+		"emptyBody": "Check back later for new workshop dates.",
+		"noMatches": "No matches",
+		"noMatchesSubtitle": "We can't find a match.",
+		"clearFilter": "Clear filter"
 	}
 }
