@@ -90,11 +90,17 @@ describe("FeaturedEvent, SA Pro series", () => {
 		).toHaveAttribute("href", "/meetings/");
 	});
 
-	it("shows the session number and the no-account note", () => {
+	it("says the sessions are offered in English", () => {
 		renderWithLocale("us");
-		expect(screen.getByText(/Session 1 of 6/)).toBeInTheDocument();
 		expect(
-			screen.getByText(/no personal AWS account needed/),
+			screen.getByText("These sessions are offered in English."),
+		).toBeInTheDocument();
+	});
+
+	it("says the same in es-MX", () => {
+		renderWithLocale("mx");
+		expect(
+			screen.getByText("Estas sesiones se imparten en inglés."),
 		).toBeInTheDocument();
 	});
 
@@ -114,7 +120,6 @@ describe("FeaturedEvent, SA Pro series", () => {
 		expect(
 			screen.getByText(/Redshift: Amazon Redshift Hands-on/),
 		).toBeInTheDocument();
-		expect(screen.getByText(/Session 2 of 6/)).toBeInTheDocument();
 	});
 
 	it("renders the es-MX header (Próxima meetup)", () => {

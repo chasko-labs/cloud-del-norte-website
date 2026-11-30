@@ -18,7 +18,6 @@ import { useTranslation } from "../../../hooks/useTranslation";
 import {
 	nextSession,
 	sessionStart,
-	sessions,
 	shortNames,
 	vanityJoinUrl,
 	type WorkshopSession,
@@ -54,10 +53,6 @@ function getCountdown(session: WorkshopSession): CountdownValues {
 	return { days, hours, minutes, passed: false };
 }
 
-function sessionIndex(session: WorkshopSession): number {
-	return sessions.indexOf(session) + 1;
-}
-
 function markImageLoaded(event: SyntheticEvent<HTMLImageElement>): void {
 	event.currentTarget.classList.add("is-loaded");
 }
@@ -91,7 +86,6 @@ function FeaturedEventInner() {
 		timeZoneName: "short",
 		timeZone: "America/Denver",
 	}).format(sessionStart(session));
-	const index = sessionIndex(session);
 	const image = `/images/workshops/cloud-del-norte-${session.joinSlug}.webp`;
 	const joinUrl = vanityJoinUrl(session);
 	const hoursLabel =
@@ -174,11 +168,7 @@ function FeaturedEventInner() {
 						fontSize="body-m"
 						className="feed-featured-event__description"
 					>
-						{t("feedPage.featuredEventDescription")}{" "}
-						{t("feedPage.featuredEventSeriesNote").replace(
-							"{n}",
-							String(index),
-						)}
+						{t("feedPage.featuredEventDescription")}
 					</Box>
 					<div className="cdn-brand-btn-stack">
 						<Button
