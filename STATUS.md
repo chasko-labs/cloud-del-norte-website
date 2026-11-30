@@ -2,7 +2,7 @@
 
 ## 2026-11-30 sa pro workshop series
 
-branch `agent/20261130-meet-vanity-redirects`, base `e8871e14`. not pushed: the push was denied in session, so there is no pull request yet.
+branch `agent/20261130-meet-vanity-redirects`, base `e8871e14`, pull request #578.
 
 done
 - meet.clouddelnorte.org/<slug> forwards to the six google meet rooms. cloudfront function `sep292026-redirect` published to live at 2026-11-30 23:03:19 utc. source: `infra/cloudfront-functions/sep292026-redirect.js`
@@ -12,9 +12,8 @@ done
 - /workshops page removed. `public/workshops/index.html` redirects to /meetings/
 - bedrock slug renamed to `sa-pro-bedrock-2027-02-16`
 
-pending
-- site deploy: `./scripts/deploy.sh main --check-remote` stops at 26 deletes (limit 25): old hashed bundles, the old workshops page assets, and the old bedrock join page and image. live run needs `ALLOW_DELETES=1 ./scripts/deploy.sh main --apply`
-- push and pull request
+deployed
+- site deployed 2026-11-30 with ALLOW_DELETES=1 (26 deletes, all old build files, old workshops assets and the capstone page and image). invalidation I8OJBGV0QPJ9ONTFXOSJ3JQQW3 completed
 
 created and replaced
 - `scripts/compose-workshop-lockup.py` (untracked) moved to `~/.local/state/haunting/cloud-del-norte-website/workshop-series/tools/`. the user images replace its output
