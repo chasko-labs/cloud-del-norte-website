@@ -33,12 +33,6 @@
   ],
   "awsml": [
     {
-      "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
-      "link": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
-      "pubDate": "2026-11-30",
-      "excerpt": "In this post, we show you how to set up FLOPs tracking during LLM fine-tuning using the open source Fine-Tuning FLOPs Meter toolkit on Amazon SageMaker AI. You learn how to determine your compliance s"
-    },
-    {
       "title": "Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models",
       "link": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
       "pubDate": "2026-11-24",
@@ -61,15 +55,15 @@
       "link": "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/",
       "pubDate": "2026-11-21",
       "excerpt": "Self-hosting LLMs on GPUs means paying to recompute the same context on every turn. Distributed KV caching with Amazon ElastiCache can cut inference cost by up to 40% and time to first token by up to "
+    },
+    {
+      "title": "Introducing managed cluster extensions for observability and user management in Amazon SageMaker HyperPod Slurm",
+      "link": "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm/",
+      "pubDate": "2026-11-20",
+      "excerpt": "Amazon SageMaker HyperPod now offers managed cluster extensions for observability and user management, bringing declarative, API- and console-driven configuration to the software running on Slurm clus"
     }
   ],
   "readysetcloud": [
-    {
-      "title": "Welcome to re:Invent 2026!",
-      "link": "https://www.readysetcloud.io/newsletter/244/",
-      "pubDate": "2026-11-30",
-      "excerpt": "🦸 Community Superhero Our community superhero this week is Brooke Jamieson , senior developer advocate at AWS and someone I’m pretty sure everyone here knows already. Brooke is a phenomenal cre"
-    },
     {
       "title": "Fully autonomous SDLC",
       "link": "https://www.readysetcloud.io/newsletter/243/",
@@ -123,6 +117,12 @@
       "link": "https://www.readysetcloud.io/blog/allen.helton/give-your-agent-an-agenda/",
       "pubDate": "2026-10-13",
       "excerpt": "I’m gonna go out on a limb and say you’ve probably used an AI agent before. I’m gonna go out on an even further limb and say you’ve probably built an AI agent before."
+    },
+    {
+      "title": "LGTM. Ship it.",
+      "link": "https://www.readysetcloud.io/newsletter/237/",
+      "pubDate": "2026-10-12",
+      "excerpt": "🦸 Community Superhero Our community superhero this week is Deanna Tran , senior software engineer at Cloudflare. Deanna has a background in software engineering and community leadership, and she&rsqu"
     }
   ]
 }

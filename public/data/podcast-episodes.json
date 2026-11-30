@@ -358,18 +358,11 @@
     ]
   },
   "syntax_fm": {
-    "title": "1059: Google Cooked with Neon",
-    "subtitle": "Scott, Wes, and CJ dig into Gemini 4 Neon and whether Google finally shipped an Opus-level model (the naming is still a ",
-    "display": "1059: Google Cooked with Neon — Scott, Wes, and CJ dig into Gemini 4 Neon and whether Google finally shipped an Opus-level",
-    "enclosureUrl": "https://traffic.megaphone.fm/FSI8957868547.mp3",
+    "title": "1058: Can we still be proud of what we build?",
+    "subtitle": "Scott and Wes get into closing the gap between your taste and your skills, with tips on design inspiration, snappier ani",
+    "display": "1058: Can we still be proud of what we build? — Scott and Wes get into closing the gap between your taste and your skills, with tips on de",
+    "enclosureUrl": "https://traffic.megaphone.fm/FSI7304861123.mp3",
     "episodes": [
-      {
-        "guid": "876b5e5a-ea9e-11f1-8962-73605cfe108f",
-        "title": "1059: Google Cooked with Neon",
-        "pubDate": "2026-11-30T12:00:00.000Z",
-        "duration": 5297,
-        "enclosureUrl": "https://traffic.megaphone.fm/FSI8957868547.mp3"
-      },
       {
         "guid": "e15c9062-e7f3-11f1-97c6-177c5a1a3de7",
         "title": "1058: Can we still be proud of what we build?",
@@ -712,6 +705,13 @@
         "pubDate": "2026-06-03T11:00:00.000Z",
         "duration": 3366,
         "enclosureUrl": "https://traffic.megaphone.fm/FSI1347618391.mp3"
+      },
+      {
+        "guid": "a32801e6-5b8a-11f1-80c9-97fb3338f962",
+        "title": "1009: 54% AI-Generated and Climbing — State of AI",
+        "pubDate": "2026-06-01T11:00:00.000Z",
+        "duration": 3272,
+        "enclosureUrl": "https://traffic.megaphone.fm/FSI4083085306.mp3"
       }
     ]
   },
@@ -2922,18 +2922,11 @@
     ]
   },
   "el_sonido_kexp": {
-    "title": "La Paloma: de Fugazi y Cocteau Twins al indie rock latinoamericano | El Sonido: Cancioneros",
+    "title": "Ángeles Toledano: el flamenco del pasado, presente y futuro| El Sonido: Cancioneros",
     "subtitle": null,
-    "display": "La Paloma: de Fugazi y Cocteau Twins al indie rock latinoamericano | El Sonido: Cancioneros",
-    "enclosureUrl": "https://traffic.omny.fm/d/clips/bad5d079-8dcb-4630-8770-aa090049131d/8b13edbf-a871-4333-9331-afbf01766a62/011b3e08-3fb3-4359-bcd1-b50d01802afb/audio.mp3?utm_source=Podcast&in_playlist=9ed4d2cd-fdc6-4cff-88a0-afbf01777950",
+    "display": "Ángeles Toledano: el flamenco del pasado, presente y futuro| El Sonido: Cancioneros",
+    "enclosureUrl": "https://traffic.omny.fm/d/clips/bad5d079-8dcb-4630-8770-aa090049131d/8b13edbf-a871-4333-9331-afbf01766a62/f296afe7-b2f5-4e9f-9dbf-b50401567a3e/audio.mp3?utm_source=Podcast&in_playlist=9ed4d2cd-fdc6-4cff-88a0-afbf01777950",
     "episodes": [
-      {
-        "guid": "011b3e08-3fb3-4359-bcd1-b50d01802afb",
-        "title": "La Paloma: de Fugazi y Cocteau Twins al indie rock latinoamericano | El Sonido: Cancioneros",
-        "pubDate": "2026-11-30T08:00:00.000Z",
-        "duration": 1284,
-        "enclosureUrl": "https://traffic.omny.fm/d/clips/bad5d079-8dcb-4630-8770-aa090049131d/8b13edbf-a871-4333-9331-afbf01766a62/011b3e08-3fb3-4359-bcd1-b50d01802afb/audio.mp3?utm_source=Podcast&in_playlist=9ed4d2cd-fdc6-4cff-88a0-afbf01777950"
-      },
       {
         "guid": "f296afe7-b2f5-4e9f-9dbf-b50401567a3e",
         "title": "Ángeles Toledano: el flamenco del pasado, presente y futuro| El Sonido: Cancioneros",
@@ -3276,6 +3269,13 @@
         "pubDate": "2025-07-28T07:00:00.000Z",
         "duration": 1182,
         "enclosureUrl": "https://traffic.omny.fm/d/clips/bad5d079-8dcb-4630-8770-aa090049131d/8b13edbf-a871-4333-9331-afbf01766a62/5a5471eb-34ca-4d3b-9bd1-b3250152bf77/audio.mp3?utm_source=Podcast&in_playlist=9ed4d2cd-fdc6-4cff-88a0-afbf01777950"
+      },
+      {
+        "guid": "77b0d445-715d-4f34-979a-b31f0042fcb7",
+        "title": "Cancioneros: Gustavo Santaolalla",
+        "pubDate": "2025-07-21T07:00:00.000Z",
+        "duration": 1727,
+        "enclosureUrl": "https://traffic.omny.fm/d/clips/bad5d079-8dcb-4630-8770-aa090049131d/8b13edbf-a871-4333-9331-afbf01766a62/77b0d445-715d-4f34-979a-b31f0042fcb7/audio.mp3?utm_source=Podcast&in_playlist=9ed4d2cd-fdc6-4cff-88a0-afbf01777950"
       }
     ]
   },
