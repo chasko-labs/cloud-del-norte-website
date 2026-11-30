@@ -26,7 +26,7 @@ before touching composition.
 
 ## publish steps
 
-1. Stage full heroes (2560x1440 webp) plus 750px previews (webp q70) — previews
+1. Stage full heroes (2560x1440 webp) plus 750px previews (webp q80) — previews
    beside fulls so reviewers see both at a glance.
 2. Prepend a section per hero to `index.html` (keep existing raw/published
    sections below). Paths are relative: `heroes/wordless/<name>.webp`.
@@ -37,3 +37,27 @@ before touching composition.
    (index 200 + spot-check one full + one preview with exact byte sizes).
 5. Commit per repo convention: `npx @biomejs/biome ci .` + `npm run build` first,
    `git restore public/data/feeds.json` after building, one atomic commit.
+
+## finals: whole lockup + photo integration (what actually shipped)
+
+Redrawn ridges/stars read as stickers and clip tips. What worked: the whole
+`/brand/franklin-mountains-wide.svg` lockup as authored (rsvg-convert), largest
+width with zero bright-subject overlap, fully inside frame with 32-48px padding,
+plus a photo-integration pass that keeps geometry but matches rendering:
+
+- base fades into floor haze over bottom 70px (no hard edge)
+- soft contact shadow under base grounds it in the floor plane
+- lavender rim light on ridge top edge, faint violet bounce from the scene
+- scene-matched film grain on the lockup, 0.6px blur to share photo depth
+- star untouched where the asset puts it; all tips inside frame
+
+Canonical script: `scripts/compose-hero-whole-lockup.py` (jan12/jan19/jan26/feb16);
+feb02 equivalent: `scripts/compose-feb02-agentic-whole-lockup.py`. feb09 transform
+kept its earlier approved version. Commits: `741adc83` (finals), `c0ce0093`
+(finals-only review page).
+
+## retired
+
+The review page is gone — Bryan signed off on the six finals and asked for it
+removed. Deleted `s3://clouddelnorte.org/review/workshop-images/` entirely
+(2026-11-30). Do not recreate it; finals live in `review/wordless/` in-repo.
