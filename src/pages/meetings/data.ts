@@ -528,6 +528,7 @@ export const variationsData: meeting[] = [
 		eventlink: "https://clouddelnorte.org/workshops",
 		scheduledDate: "2027-01-12",
 		scheduledTime: "18:30",
+		durationMinutes: 180,
 		joinUrl: "https://meet.google.com/tya-umov-sau",
 	},
 	{
@@ -538,6 +539,7 @@ export const variationsData: meeting[] = [
 		eventlink: "https://clouddelnorte.org/workshops",
 		scheduledDate: "2027-01-19",
 		scheduledTime: "17:30",
+		durationMinutes: 240,
 		joinUrl: "https://meet.google.com/mwc-jpov-rar",
 	},
 	{
@@ -548,6 +550,7 @@ export const variationsData: meeting[] = [
 		eventlink: "https://clouddelnorte.org/workshops",
 		scheduledDate: "2027-01-26",
 		scheduledTime: "17:30",
+		durationMinutes: 240,
 		joinUrl: "https://meet.google.com/diu-qobo-ydp",
 	},
 	{
@@ -558,6 +561,7 @@ export const variationsData: meeting[] = [
 		eventlink: "https://clouddelnorte.org/workshops",
 		scheduledDate: "2027-02-02",
 		scheduledTime: "18:30",
+		durationMinutes: 120,
 		joinUrl: "https://meet.google.com/rem-gahh-wmy",
 	},
 	{
@@ -568,6 +572,7 @@ export const variationsData: meeting[] = [
 		eventlink: "https://clouddelnorte.org/workshops",
 		scheduledDate: "2027-02-09",
 		scheduledTime: "18:30",
+		durationMinutes: 60,
 		joinUrl: "https://meet.google.com/sis-raso-usq",
 	},
 	{
@@ -578,6 +583,7 @@ export const variationsData: meeting[] = [
 		eventlink: "https://clouddelnorte.org/workshops",
 		scheduledDate: "2027-02-16",
 		scheduledTime: "17:30",
+		durationMinutes: 240,
 		joinUrl: "https://meet.google.com/dfx-xajs-uhq",
 	},
 ];
