@@ -19,10 +19,7 @@ describe("workshops hero images", () => {
 		}
 	});
 
-	test("amazon connect (2027-01-26) has no hero and no file", () => {
-		const connect = sessions.find((s) => s.date === "2027-01-26");
-		expect(connect).toBeDefined();
-		expect(connect?.heroImage).toBe(false);
-		expect(existsSync(heroPath(connect?.joinSlug ?? ""))).toBe(false);
+	test("all six sessions have a hero", () => {
+		expect(sessions.every((s) => s.heroImage)).toBe(true);
 	});
 });

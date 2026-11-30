@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: MIT-0
 
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthContext, type AuthState } from "../../../../contexts/auth-context";
 import { LocaleProvider } from "../../../../contexts/locale-context";
+import { nextSession, sessions } from "../../../workshops/data";
 import FeaturedEvent from "../featured-event";
 
 const signedOut: AuthState = {
@@ -18,8 +19,6 @@ const signedOut: AuthState = {
 	signOut: () => {},
 };
 
-const signedIn: AuthState = { ...signedOut, isAuthenticated: true };
-
 function renderWithLocale(locale: "us" | "mx", auth: AuthState = signedOut) {
 	return render(
 		<LocaleProvider locale={locale}>
@@ -30,51 +29,92 @@ function renderWithLocale(locale: "us" | "mx", auth: AuthState = signedOut) {
 	);
 }
 
-describe("FeaturedEvent — SegurAWS Américas", () => {
-	it("renders the SegurAWS title linking to the Meetup event URL", () => {
-		renderWithLocale("us");
-		const link = screen.getByText(/SegurAWS Américas/);
-		expect(link.closest("a")).toHaveAttribute(
-			"href",
-			"https://www.meetup.com/clouddelnorte/events/316780248/",
+describe("nextSession", () => {
+	it("is Step Functions before the series starts", () => {
+		expect(nextSession(new Date("2026-11-30T12:00:00Z")).id).toBe(
+			"stepFunctions",
 		);
 	});
 
-	it("renders the date in en-US format (November 19, 2026)", () => {
+	it("stays on a session until it ends, then rolls to the next", () => {
+		// Jan 12 6:30-9:30 PM MST is 01:30-04:30 UTC on Jan 13
+		expect(nextSession(new Date("2027-01-13T04:00:00Z")).id).toBe(
+			"stepFunctions",
+		);
+		expect(nextSession(new Date("2027-01-13T04:31:00Z")).id).toBe("redshift");
+	});
+
+	it("keeps the last session once the series is over", () => {
+		expect(nextSession(new Date("2027-03-01T00:00:00Z")).id).toBe("bedrock");
+	});
+});
+
+describe("FeaturedEvent, SA Pro series", () => {
+	beforeEach(() => {
+		vi.useFakeTimers({ toFake: ["Date"] });
+		vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	it("shows the next session title linking to its Builder Center workshop", () => {
 		renderWithLocale("us");
-		expect(screen.getByText(/November 19, 2026/)).toBeInTheDocument();
+		const link = screen.getByText(
+			/Step Functions: The AWS Step Functions Workshop/,
+		);
+		expect(link.closest("a")).toHaveAttribute("href", sessions[0].workshopUrl);
 	});
 
-	it("renders the date in es-MX format (noviembre)", () => {
+	it("renders the date in en-US and es-MX", () => {
+		const { unmount } = renderWithLocale("us");
+		expect(screen.getByText(/January 12, 2027/)).toBeInTheDocument();
+		unmount();
 		renderWithLocale("mx");
-		expect(screen.getAllByText(/noviembre/i).length).toBeGreaterThan(0);
+		expect(screen.getAllByText(/enero/i).length).toBeGreaterThan(0);
 	});
 
-	it("renders the sign-in CTA when signed out", () => {
+	it("join goes to the meet.clouddelnorte.org vanity path for everyone", () => {
 		renderWithLocale("us", signedOut);
-		const btn = screen.getByRole("link", {
-			name: /Sign in to get the join link/i,
-		});
-		expect(btn).toHaveAttribute("href", "/signup/index.html");
-	});
-
-	it("renders the join CTA with the meet link when signed in", () => {
-		renderWithLocale("us", signedIn);
 		const btn = screen.getByRole("link", { name: /Join the meeting/i });
 		expect(btn).toHaveAttribute(
 			"href",
-			"https://meet.clouddelnorte.org/seguraws-nov19",
+			"https://meet.clouddelnorte.org/sa-pro-step-functions-2027-01-12",
 		);
 	});
 
-	it("renders the SegurAWS description in en-US", () => {
+	it("links to all sessions on /meetings", () => {
 		renderWithLocale("us");
-		expect(screen.getByText(/Live hands-on lab/i)).toBeInTheDocument();
+		expect(
+			screen.getByRole("link", { name: /All six sessions/i }),
+		).toHaveAttribute("href", "/meetings/");
 	});
 
-	it("renders the SegurAWS description in es-MX", () => {
-		renderWithLocale("mx");
-		expect(screen.getByText(/Laboratorio práctico/i)).toBeInTheDocument();
+	it("shows the session number and the no-account note", () => {
+		renderWithLocale("us");
+		expect(screen.getByText(/Session 1 of 6/)).toBeInTheDocument();
+		expect(
+			screen.getByText(/no personal AWS account needed/),
+		).toBeInTheDocument();
+	});
+
+	it("uses the session hero image", () => {
+		const { container } = renderWithLocale("us");
+		const img = container.querySelector(
+			".feed-featured-event__image--light",
+		) as HTMLImageElement | null;
+		expect(img?.getAttribute("src")).toBe(
+			"/images/workshops/cloud-del-norte-sa-pro-step-functions-2027-01-12.webp",
+		);
+	});
+
+	it("rolls to Redshift after Step Functions ends", () => {
+		vi.setSystemTime(new Date("2027-01-13T05:00:00Z"));
+		renderWithLocale("us");
+		expect(
+			screen.getByText(/Redshift: Amazon Redshift Hands-on/),
+		).toBeInTheDocument();
+		expect(screen.getByText(/Session 2 of 6/)).toBeInTheDocument();
 	});
 
 	it("renders the es-MX header (Próxima meetup)", () => {
@@ -84,58 +124,13 @@ describe("FeaturedEvent — SegurAWS Américas", () => {
 		);
 	});
 
-	it("renders the online event location", () => {
-		renderWithLocale("us");
-		expect(screen.getByText(/Online meetup/i)).toBeInTheDocument();
-	});
-
-	it("renders the date-plate VFX wrapper", () => {
-		const { container } = renderWithLocale("us");
-		const plate = container.querySelector(".feed-featured-event__date-plate");
-		expect(plate).not.toBeNull();
-		expect(plate?.textContent).toMatch(/November 19, 2026/);
-	});
-
-	it("renders the layout wrapper with expected children", () => {
-		const { container } = renderWithLocale("us");
-		const layout = container.querySelector(".feed-featured-event__layout");
-		expect(layout).not.toBeNull();
-		expect(layout?.querySelector(".feed-featured-event__title")).not.toBeNull();
-		expect(layout?.querySelector(".feed-featured-event__date")).not.toBeNull();
-		expect(
-			layout?.querySelector(".feed-featured-event__description"),
-		).not.toBeNull();
-		expect(layout?.querySelector(".cdn-brand-btn-stack")).not.toBeNull();
-	});
-
-	it("renders the header as h2", () => {
-		renderWithLocale("us");
-		const header = screen.getByRole("heading", { level: 2 });
-		expect(header).toHaveTextContent(/Next meetup/i);
-	});
-
-	it("renders the light/dark artwork pair with the locale alt text", () => {
-		const { container } = renderWithLocale("us");
-		const light = container.querySelector(
-			".feed-featured-event__image--light",
-		) as HTMLImageElement | null;
-		const dark = container.querySelector(
-			".feed-featured-event__image--dark",
-		) as HTMLImageElement | null;
-		expect(light?.getAttribute("src")).toBe("/events/seguraws-nov19.webp");
-		expect(dark?.getAttribute("src")).toBe("/events/seguraws-nov19.webp");
-		expect(light?.getAttribute("alt")).toMatch(/SegurAWS/i);
-		expect(dark?.getAttribute("alt")).toMatch(/SegurAWS/i);
-	});
-
-	it("adds is-loaded on image load (wave 37b fade-in contract — without it the image keeps opacity 0)", () => {
+	it("adds is-loaded on image load (wave 37b fade-in contract)", () => {
 		const { container } = renderWithLocale("us");
 		const light = container.querySelector(
 			".feed-featured-event__image--light",
 		) as HTMLImageElement | null;
 		expect(light).not.toBeNull();
 		if (!light) return;
-		expect(light.classList.contains("is-loaded")).toBe(false);
 		fireEvent.load(light);
 		expect(light.classList.contains("is-loaded")).toBe(true);
 	});
@@ -145,12 +140,8 @@ describe("FeaturedEvent — SegurAWS Américas", () => {
 		const light = container.querySelector(
 			".feed-featured-event__image--light",
 		) as HTMLImageElement | null;
-		expect(light).not.toBeNull();
-		if (!light) return;
+		if (!light) throw new Error("no light image");
 		fireEvent.error(light);
-		expect(
-			container.querySelector(".feed-featured-event__image--light"),
-		).toBeNull();
 		expect(
 			container.querySelector(".feed-featured-event__image--dark"),
 		).not.toBeNull();

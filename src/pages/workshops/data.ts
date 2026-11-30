@@ -24,7 +24,7 @@ export const sessions: WorkshopSession[] = [
 		id: "stepFunctions",
 		joinSlug: "sa-pro-step-functions-2027-01-12",
 		date: "2027-01-12",
-		title: "Step Functions Workshop",
+		title: "The AWS Step Functions Workshop",
 		hours: 3,
 		workshopUrl:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/9e0368c0-8c49-4bec-a210-8480b51a34ac/en-US",
@@ -51,12 +51,12 @@ export const sessions: WorkshopSession[] = [
 		id: "connect",
 		joinSlug: "sa-pro-amazon-connect-2027-01-26",
 		date: "2027-01-26",
-		title: "Getting started with Amazon Connect Customer",
+		title: "Getting started with Amazon Connect",
 		hours: 4,
 		workshopUrl:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/d1f03aa4-9605-4925-aa18-e82819feb069/en-US",
 		meetUrl: "https://meet.google.com/diu-qobo-ydp",
-		heroImage: false,
+		heroImage: true,
 		startTime: "17:30",
 		hasNote: true,
 		agenda: agendas.en.connect,
@@ -89,7 +89,7 @@ export const sessions: WorkshopSession[] = [
 	},
 	{
 		id: "bedrock",
-		joinSlug: "sa-pro-bedrock-capstone-2027-02-16",
+		joinSlug: "sa-pro-bedrock-2027-02-16",
 		date: "2027-02-16",
 		title:
 			"Building with Amazon Bedrock featuring Claude Code, Kiro, AgentCore, and Strands Agents",
@@ -103,3 +103,32 @@ export const sessions: WorkshopSession[] = [
 		agenda: agendas.en.bedrock,
 	},
 ];
+
+/** short name used on the home page card and in the announcement */
+export const shortNames: Record<string, string> = {
+	stepFunctions: "Step Functions",
+	redshift: "Redshift",
+	connect: "Connect",
+	agenticAi: "Agentic AI workflows",
+	transform: "Transform",
+	bedrock: "Bedrock",
+};
+
+/** start instant. Jan and Feb 2027 in Denver are MST (UTC-7) */
+export function sessionStart(s: WorkshopSession): Date {
+	return new Date(`${s.date}T${s.startTime}:00-07:00`);
+}
+
+/** meet.clouddelnorte.org vanity link, served by the sep292026-redirect function */
+export function vanityJoinUrl(s: WorkshopSession): string {
+	return `https://meet.clouddelnorte.org/${s.joinSlug}`;
+}
+
+/** the session that has not ended yet, or the last one once the series is over */
+export function nextSession(now: Date = new Date()): WorkshopSession {
+	const t = now.getTime();
+	return (
+		sessions.find((s) => sessionStart(s).getTime() + s.hours * 3_600_000 > t) ??
+		sessions[sessions.length - 1]
+	);
+}

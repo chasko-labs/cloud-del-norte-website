@@ -60,7 +60,6 @@ export default defineConfig({
 					__dirname,
 					"./src/pages/architecture/jitsi/index.html",
 				),
-				workshops: resolve(__dirname, "./src/pages/workshops/index.html"),
 			},
 			output: {
 				// split React, BabylonJS + Cloudscape into long-lived named chunks so

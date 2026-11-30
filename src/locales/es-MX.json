@@ -149,13 +149,16 @@
 			"changedAriaNewest": "Ordenado: reciente primero",
 			"changedAriaOldest": "Ordenado: más viejo primero"
 		},
+		"featuredEventHoursLabel": "horas",
+		"featuredEventHourLabel": "hora",
+		"featuredEventAllSessions": "Las seis sesiones en /meetings",
 		"featuredEventHeader": "Próxima meetup",
 		"featuredEventBadge": "SEGURIDAD · IA GENERATIVA",
-		"featuredEventTitle": "SegurAWS Américas: apps de IA generativa seguras con Amazon Bedrock Guardrails",
-		"featuredEventLocation": "Meetup en línea · sesión en español",
-		"featuredEventDescription": "Laboratorio práctico en vivo junto a cinco AWS User Groups de América: construye aplicaciones de IA generativa más seguras con Amazon Bedrock Guardrails. Sesión en español; el enlace se comparte con miembros registrados.",
-		"featuredEventRsvp": "Apúntate en Meetup",
-		"featuredEventImageAlt": "Banner de SegurAWS Américas — IA generativa segura con Amazon Bedrock Guardrails, jueves 19 de noviembre",
+		"featuredEventTitle": "Serie de talleres SA Pro",
+		"featuredEventLocation": "Virtual, por Google Meet",
+		"featuredEventDescription": "Sandboxes en AWS Builder Center, no necesitas una cuenta personal de AWS.",
+		"featuredEventRsvp": "Abrir el taller en AWS Builder Center",
+		"featuredEventImageAlt": "Arte de la sesión de la serie de talleres SA Pro",
 		"featuredEventSecondaryLink": "Plan de aprendizaje y badge de AWS Braket →",
 		"featuredEventCountdownLabel": "El evento comienza en",
 		"featuredEventCountdownDays": "días",
@@ -163,7 +166,7 @@
 		"featuredEventCountdownMinutes": "min",
 		"featuredEventJoinCta": "Unirse a la reunión",
 		"featuredEventSignInCta": "Inicia sesión para obtener el enlace",
-		"featuredEventSeriesNote": "Parte 1 de una serie de computación cuántica",
+		"featuredEventSeriesNote": "Sesión {n} de 6, serie SA Pro, martes del 12 de enero al 16 de febrero de 2027.",
 		"upcomingVirtualEventHeader": "Enseñando Trucos Nuevos a Mascotas Robot + Demos Abiertas de Blender",
 		"upcomingVirtualEventTitle": "Boston Blender — Enseñando Trucos Nuevos a Mascotas Robot",
 		"upcomingVirtualEventLocation": "Sábado, 27 de junio · 5:00 AM – 7:00 AM MDT",
@@ -1441,7 +1444,7 @@
 				"summary": "Migra código antiguo a AWS y moderniza. Laboratorio corto, con tiempo extra para preguntas."
 			},
 			"bedrock": {
-				"summary": "Une Bedrock y AgentCore, con guardrails. Proyecto final.",
+				"summary": "Une Bedrock y AgentCore, con guardrails.",
 				"note": "Inicio a las 5:30 PM."
 			}
 		}

@@ -149,13 +149,16 @@
 			"changedAriaNewest": "Sorted newest first",
 			"changedAriaOldest": "Sorted oldest first"
 		},
+		"featuredEventHoursLabel": "hours",
+		"featuredEventHourLabel": "hour",
+		"featuredEventAllSessions": "All six sessions on /meetings",
 		"featuredEventHeader": "Next meetup",
 		"featuredEventBadge": "GENAI SECURITY",
-		"featuredEventTitle": "SegurAWS Américas: apps de IA generativa seguras con Amazon Bedrock Guardrails",
-		"featuredEventLocation": "Online meetup · session in Spanish",
-		"featuredEventDescription": "Live hands-on lab with five AWS User Groups across the Americas: build safer generative AI apps with Amazon Bedrock Guardrails. Session in Spanish; the join link is shared with signed-in members.",
-		"featuredEventRsvp": "RSVP on Meetup",
-		"featuredEventImageAlt": "SegurAWS Américas meetup banner — secure generative AI with Amazon Bedrock Guardrails, Thursday November 19",
+		"featuredEventTitle": "SA Pro workshop series",
+		"featuredEventLocation": "Virtual, Google Meet",
+		"featuredEventDescription": "Sandboxes on AWS Builder Center, no personal AWS account needed.",
+		"featuredEventRsvp": "Open the workshop on AWS Builder Center",
+		"featuredEventImageAlt": "Artwork for the SA Pro workshop series session",
 		"featuredEventSecondaryLink": "AWS Braket Learning Plan & Digital Badge →",
 		"featuredEventCountdownLabel": "Event starts in",
 		"featuredEventCountdownDays": "days",
@@ -163,7 +166,7 @@
 		"featuredEventCountdownMinutes": "min",
 		"featuredEventJoinCta": "Join the meeting",
 		"featuredEventSignInCta": "Sign in to get the join link",
-		"featuredEventSeriesNote": "Part 1 of a quantum computing series",
+		"featuredEventSeriesNote": "Session {n} of 6, SA Pro series, Tuesdays Jan 12 - Feb 16, 2027.",
 		"upcomingVirtualEventHeader": "Teaching Robot Pets New Tricks + Open Blender Demos",
 		"upcomingVirtualEventTitle": "Boston Blender — Teaching Robot Pets New Tricks",
 		"upcomingVirtualEventLocation": "Saturday, Jun 27 · 5:00 AM – 7:00 AM MDT",
@@ -1441,7 +1444,7 @@
 				"summary": "Move old code to AWS and modernize it. Short lab, extra time for questions."
 			},
 			"bedrock": {
-				"summary": "Put Bedrock and AgentCore together, with guardrails. Capstone.",
+				"summary": "Put Bedrock and AgentCore together, with guardrails.",
 				"note": "Start at 5:30 PM."
 			}
 		}
