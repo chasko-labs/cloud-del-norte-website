@@ -21,8 +21,7 @@ function handler(event) {
 		"sa-pro-agentic-ai-workflows-2027-02-02":
 			"https://meet.google.com/rem-gahh-wmy",
 		"sa-pro-aws-transform-2027-02-09": "https://meet.google.com/sis-raso-usq",
-		"sa-pro-bedrock-capstone-2027-02-16":
-			"https://meet.google.com/dfx-xajs-uhq",
+		"sa-pro-bedrock-2027-02-16": "https://meet.google.com/dfx-xajs-uhq",
 	};
 	var target = null;
 	var slug = uri.replace(/^\/+|\/+$/g, "");
@@ -39,7 +38,10 @@ function handler(event) {
 		uri === "/nov2/"
 	) {
 		target = NOV28_URL;
-	} else if (Object.hasOwn(SA_PRO, slug)) {
+	} else if (
+		typeof SA_PRO[slug] === "string" &&
+		slug.indexOf("sa-pro-") === 0
+	) {
 		target = SA_PRO[slug];
 	}
 	if (target) {

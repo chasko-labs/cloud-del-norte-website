@@ -24,6 +24,10 @@ describe("meet.clouddelnorte.org vanity redirects", () => {
 		expect(go(`/${s.joinSlug}/`)).toBe(s.meetUrl);
 	});
 
+	test("uses only cloudfront-js-2.0 safe builtins (Object.hasOwn returned 503 at the edge)", () => {
+		expect(source).not.toMatch(/Object\.hasOwn\b/);
+	});
+
 	test("unknown paths still go to the meetings portal", () => {
 		expect(go("/")).toBe("https://clouddelnorte.org/meetings/");
 		expect(go("/constructor")).toBe("https://clouddelnorte.org/meetings/");
