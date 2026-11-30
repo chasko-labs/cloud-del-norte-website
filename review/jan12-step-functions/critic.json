@@ -1,0 +1,58 @@
+{
+	"raw": "/home/bryanchasko/.local/state/haunting/cloud-del-norte-website/workshop-series/raw/cloud-del-norte-sa-pro-step-functions-2027-01-12.png",
+	"svg": "/home/bryanchasko/code/chasko-labs/cloud-del-norte-website/public/brand/franklin-mountains-wide.svg",
+	"out": "/home/bryanchasko/code/chasko-labs/cloud-del-norte-website/review/jan12-step-functions/cloud-del-norte-sa-pro-step-functions-2027-01-12.webp",
+	"best_score": 6,
+	"width": 1000,
+	"quality": 72,
+	"box": [1536, 1113],
+	"checks": {
+		"overlap": {
+			"ok": true,
+			"overlap_px": 0,
+			"lockup_box": [1536, 1113, 2536, 1440]
+		},
+		"peak_below_band": {
+			"ok": true,
+			"lockup_top": 1113,
+			"band_bottom": 522
+		},
+		"flush_bottom": {
+			"ok": true,
+			"bottom": 1440
+		},
+		"format": {
+			"ok": true,
+			"bytes": 307102,
+			"size_px": [2560, 1440]
+		},
+		"ocr": {
+			"ok": true,
+			"found": []
+		},
+		"palette": {
+			"ok": true,
+			"new_orange_px": 0,
+			"allowed": [
+				"navy",
+				"purple-deep",
+				"violet",
+				"lavender",
+				"cream",
+				"espresso"
+			]
+		}
+	},
+	"loops": [
+		{
+			"loop": 0,
+			"width": 1000,
+			"nudge": 0,
+			"quality": 72,
+			"bytes": 307102,
+			"score": 6,
+			"failed": [],
+			"box": [1536, 1113]
+		}
+	]
+}

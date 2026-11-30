@@ -46,8 +46,7 @@ describe("workshops locale agendas", () => {
 		// Jan 12, 2027 at 18:30 MST = Jan 13, 2027 at 01:30 UTC
 		// This is verified in ics.test.ts, just confirming the expected result here
 		const session = sessions[0];
-		const [year, month, day] = session.date.split("-").map(Number);
-		const [hour, minute] = session.startTime.split(":").map(Number);
+		const hour = Number(session.startTime.split(":")[0]);
 		// MST is UTC-7, so add 7 hours
 		const utcHour = hour + 7; // 18 + 7 = 25 -> 01 next day
 		expect(utcHour).toBe(25);

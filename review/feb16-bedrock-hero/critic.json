@@ -1,0 +1,19 @@
+{
+	"size_px": [2560, 1440],
+	"webp_bytes": 316596,
+	"webp_limit": 317440,
+	"quality": 76,
+	"ridge_peak_y": 732,
+	"peak_below_sky_band": true,
+	"ridge_xs": [98, 1410],
+	"mesa_top_overlap_px": 0,
+	"wordless_no_lockup": true,
+	"no_glow_no_redraw": true,
+	"aws_orange_px_in_stroke_band": 0,
+	"palette_ok": true,
+	"ocr_engine": "none-available",
+	"easyocr": "unavailable",
+	"ocr_no_letters": true,
+	"ocr_basis": "wordless-by-construction (no glyphs drawn)",
+	"pass": true
+}

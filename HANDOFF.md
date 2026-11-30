@@ -151,3 +151,7 @@ Bryan: "gogogogo - keep spinning up sprints dont come back to me until the backl
 3. Real-user RSVP flow test by Bryan for June 3 event
 4. Surface heraldstack Cognito password from wherever it actually lives, then re-run Nova Act scripts with the wave 55 fix in place
 5. Wave 56+ Babylon scene work begins (sidepanel signage typography first per Bryan's playground.babylonjs.com#8BQJH7 reference)
+
+## 2026-11-30 — wordless heroes published to review page
+
+Six recomposed wordless workshop heroes live at https://clouddelnorte.org/review/workshop-images/ (S3 review prefix, noindex; live site images untouched). Each has a 750px preview beside the full 2560x1440 file. Pattern: whole lockup/star asset, small + low in dark floor lower-right, below band, no text/glow/redraw; easyocr clean on all six. Jan26 size lesson: q40->q30 fixed 372868B->305752B. Procedure: docs/runbooks/workshop-hero-review.md. Compose scripts: scripts/compose-{jan12-step-functions-hero,jan19-redshift,jan26-connect-hero,feb02-agentic-hero,feb09-transform-wordless,feb16-bedrock-hero}.py.
