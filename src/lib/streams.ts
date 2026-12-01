@@ -776,8 +776,7 @@ export const STREAMS: StreamDef[] = [
 		key: "aws_developers_podcast",
 		type: "podcast",
 		url: "https://op3.dev/e/dts.podtrac.com/redirect.mp3/developers.podcast.go-aws.com/media/176.mp3",
-		rssFeedUrl:
-			"https://aws-podcast.s3.amazonaws.com/awsdevelopers/AWS_Developers_Podcast.xml",
+		rssFeedUrl: "https://developers.podcast.go-aws.com/web/feed.xml",
 		label: "the aws developers podcast",
 		location: { city: "Seattle", region: "Washington", country: "USA" },
 		colors: {

@@ -38,3 +38,4 @@ created and replaced
 
 ## 2026-12-01 aws developers podcast feed
 - `aws-podcast.s3.amazonaws.com/awsdevelopers/AWS_Developers_Podcast.xml` returns 403 to every client, so `fetch-feeds.mjs` wrote null for `aws_developers_podcast`. repointed to `https://developers.podcast.go-aws.com/web/feed.xml` (the feedUrl in the apple podcasts listing). build now parses 50 episodes
+- same repoint in `src/lib/streams.ts` (`rssFeedUrl`). the s3 origin stays in the csp allowlists, untouched, since changing csp needs the csp runbook and a deploy
