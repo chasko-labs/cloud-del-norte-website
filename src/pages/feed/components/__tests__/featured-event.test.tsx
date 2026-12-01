@@ -58,12 +58,32 @@ describe("FeaturedEvent, SA Pro series", () => {
 		vi.useRealTimers();
 	});
 
-	it("shows the next session title linking to its Builder Center workshop", () => {
+	it("shows the Meetup event title linking to the Meetup event", () => {
 		renderWithLocale("us");
-		const link = screen.getByText(
-			/Step Functions: The AWS Step Functions Workshop/,
+		const t = screen.getByText(
+			"Step by Step: Hands-On Building Software on AWS",
 		);
-		expect(link.closest("a")).toHaveAttribute("href", sessions[0].workshopUrl);
+		expect(t.closest("a")).toHaveAttribute(
+			"href",
+			"https://www.meetup.com/clouddelnorte/events/317652381/",
+		);
+	});
+
+	it("has an RSVP on Meetup button for the session", () => {
+		renderWithLocale("us");
+		expect(
+			screen.getByRole("link", { name: /RSVP on Meetup/i }),
+		).toHaveAttribute(
+			"href",
+			"https://www.meetup.com/clouddelnorte/events/317652381/",
+		);
+	});
+
+	it("still links the Builder Center workshop", () => {
+		renderWithLocale("us");
+		expect(
+			screen.getByRole("link", { name: /Builder Center workshop/i }),
+		).toHaveAttribute("href", sessions[0].workshopUrl);
 	});
 
 	it("renders the date in en-US and es-MX", () => {
@@ -119,7 +139,9 @@ describe("FeaturedEvent, SA Pro series", () => {
 		vi.setSystemTime(new Date("2027-01-13T05:00:00Z"));
 		renderWithLocale("us");
 		expect(
-			screen.getByText(/Redshift: Amazon Redshift Hands-on/),
+			screen.getByText(
+				"Data Warehousing Workshop: Amazon Redshift Build & Query",
+			),
 		).toBeInTheDocument();
 	});
 

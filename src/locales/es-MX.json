@@ -180,7 +180,7 @@
 		"featuredEventInPersonLabel": "Domingo, 30 de agosto de 2026 a las 3:00 PM MDT",
 		"featuredEventSpotsRemaining": "Abierto a toda la comunidad — ¡Regístrate!",
 		"featuredEventRsvpPrimary": "Regístrate",
-		"featuredEventRsvpMeetup": "También Regístrate en Meetup",
+		"featuredEventRsvpMeetup": "Regístrate en Meetup",
 		"featuredEventImageLinkLabel": "Regístrate para Introducción a Superposiciones Cuánticas",
 		"upcomingVirtualEventImageLinkLabel": "Apúntate en Meetup para Boston Blender",
 		"episodeScroller": {
@@ -435,6 +435,7 @@
 			"title": "Serie de talleres SA Pro",
 			"when": "Virtual, por Google Meet · se imparte en inglés",
 			"cta": "Unirse a la reunión",
+			"rsvp": "Apúntate en Meetup",
 			"register": "Abrir el taller en AWS Builder Center"
 		}
 	},

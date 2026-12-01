@@ -106,8 +106,8 @@ function FeaturedEventInner() {
 						fontSize="heading-m"
 						className="feed-featured-event__title"
 					>
-						<Link href={session.workshopUrl} external>
-							{shortNames[session.id]}: {session.title}
+						<Link href={session.meetupUrl} external>
+							{session.meetupTitle}
 						</Link>
 					</Box>
 					<div className="feed-featured-event__date">
@@ -146,7 +146,8 @@ function FeaturedEventInner() {
 						fontSize="body-s"
 						className="feed-featured-event__in-person-pill"
 					>
-						{t("feedPage.featuredEventLocation")} · {session.hours} {hoursLabel}
+						{shortNames[session.id]} · {t("feedPage.featuredEventLocation")} ·{" "}
+						{session.hours} {hoursLabel}
 					</Box>
 
 					{!countdown.passed && (
@@ -180,6 +181,14 @@ function FeaturedEventInner() {
 							iconAlign="right"
 						>
 							{t("feedPage.featuredEventJoinCta")}
+						</Button>
+						<Button
+							variant="link"
+							href={session.meetupUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{t("feedPage.featuredEventRsvpMeetup")}
 						</Button>
 						<Button
 							variant="link"

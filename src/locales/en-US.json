@@ -180,7 +180,7 @@
 		"featuredEventInPersonLabel": "Sunday, August 30, 2026 at 3:00 PM MDT",
 		"featuredEventSpotsRemaining": "Open to the whole community",
 		"featuredEventRsvpPrimary": "RSVP",
-		"featuredEventRsvpMeetup": "Also RSVP on Meetup",
+		"featuredEventRsvpMeetup": "RSVP on Meetup",
 		"featuredEventImageLinkLabel": "RSVP for Getting Started with Quantum Superpositions",
 		"upcomingVirtualEventImageLinkLabel": "RSVP for Boston Blender meetup on Meetup",
 		"episodeScroller": {
@@ -435,6 +435,7 @@
 			"title": "SA Pro workshop series",
 			"when": "Virtual, Google Meet · offered in English",
 			"cta": "Join the meeting",
+			"rsvp": "RSVP on Meetup",
 			"register": "Open the workshop on AWS Builder Center"
 		}
 	},

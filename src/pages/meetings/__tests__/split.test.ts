@@ -67,12 +67,15 @@ describe("splitMeetings", () => {
 });
 
 describe("SA Pro rsvp", () => {
-	it("every SA Pro session rsvps on the meetup group", () => {
+	it("every SA Pro session rsvps on its own Meetup event", () => {
 		const sa = variationsData.filter((m) =>
 			m.scheduledDate?.startsWith("2027-"),
 		);
 		expect(sa).toHaveLength(6);
 		for (const m of sa)
-			expect(m.meetupRsvpUrl).toBe("https://meetup.com/clouddelnorte");
+			expect(m.meetupRsvpUrl).toMatch(
+				/^https:\/\/www\.meetup\.com\/clouddelnorte\/events\/\d+\/$/,
+			);
+		expect(new Set(sa.map((m) => m.meetupRsvpUrl)).size).toBe(6);
 	});
 });

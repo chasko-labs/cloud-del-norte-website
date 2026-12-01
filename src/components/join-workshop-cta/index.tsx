@@ -61,13 +61,19 @@ export default function JoinWorkshopCta() {
 				}
 			>
 				<SpaceBetween size="s">
-					<Box variant="h3">
-						{shortNames[session.id]}: {session.title}
-					</Box>
+					<Box variant="h3">{session.meetupTitle}</Box>
 					<Box color="text-body-secondary">
-						{when} · {t("homePage.joinWorkshopCta.when")}
+						{shortNames[session.id]}: {session.title} · {when} ·{" "}
+						{t("homePage.joinWorkshopCta.when")}
 					</Box>
 					<SpaceBetween direction="horizontal" size="xs">
+						<Button
+							href={session.meetupUrl}
+							target="_blank"
+							iconName="external"
+						>
+							{t("homePage.joinWorkshopCta.rsvp")}
+						</Button>
 						<Button
 							href={session.workshopUrl}
 							target="_blank"
