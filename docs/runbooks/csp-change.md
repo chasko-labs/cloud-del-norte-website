@@ -2,16 +2,20 @@
 
 ## Source of Truth
 
-main site (clouddelnorte.org): the csp header comes from the cloudfront function
-`cdn-csp-viewer-response`, not a response headers policy. its allowlist is built
+main (clouddelnorte.org) and auth (auth.clouddelnorte.org): the csp header comes
+from the cloudfront function `cdn-csp-viewer-response`, not a response headers
+policy (main since #366, auth since #371). the main and auth response headers
+policies carry no csp, and their repo files must not either. its allowlist is built
 from `src/lib/streams.ts` plus the static lists in `scripts/build-csp-allowlist.mjs`,
 written to `infra/cloudfront-functions/csp-allowlist.json`, and deployed with
 `AWS_PROFILE=aerospaceug-admin ./scripts/deploy-csp-function.sh`. before deploying,
 compare the live function (`aws cloudfront get-function --stage LIVE`) with the
 built one: on 2026-12-01 the live copy held origins that were never committed.
 
-auth and awsug: per-subdomain `infra/cloudfront-security-headers.<subdomain>.json`,
-synced with `./scripts/sync-cloudfront-headers.sh <subdomain> --dry-run` first.
+the other security headers (hsts, frame options and the rest), and the awsug csp,
+live in `infra/cloudfront-security-headers.<main|auth|awsug>.json`. check with
+`./scripts/sync-cloudfront-headers.sh all --dry-run`, which compares the whole
+security and custom header config and prints the diff.
 `infra/cloudfront-security-headers.json` (below) is the older single-file layout.
 
 This file defines the full CloudFront response headers policy including CSP, HSTS, Permissions-Policy. All live CloudFront distributions pull from this definition.

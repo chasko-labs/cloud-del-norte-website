@@ -42,11 +42,25 @@ declare -A POLICY_IDS=(
   [awsug]="ef81b3a7-9f54-4871-9d45-0864456d843b"
 )
 
-get_live_csp() {
+# Normalized header config for comparison: SecurityHeadersConfig, plus
+# CustomHeadersConfig when the repo file defines it (matches what
+# build_update_config pushes). Empty objects are dropped, because the API
+# returns {} for unset blocks (main and auth have no CSP here: their CSP
+# comes from the cdn-csp-viewer-response CloudFront Function).
+# shellcheck disable=SC2016 # $with_custom is a jq variable
+NORMALIZE='def prune: walk(if type == "object" then with_entries(select(.value != {} and .value != null)) else . end);
+  ({SecurityHeadersConfig} + (if $with_custom then {CustomHeadersConfig} else {} end)) | prune'
+
+get_live_config() {
+  local with_custom="$2"
   aws cloudfront get-response-headers-policy \
     --id "$1" \
-    --query 'ResponseHeadersPolicy.ResponseHeadersPolicyConfig.SecurityHeadersConfig.ContentSecurityPolicy.ContentSecurityPolicy' \
-    --output text 2>/dev/null
+    --query 'ResponseHeadersPolicy.ResponseHeadersPolicyConfig' \
+    --output json | jq -S --argjson with_custom "${with_custom}" "${NORMALIZE}"
+}
+
+get_repo_config() {
+  jq -S --argjson with_custom "$2" "${NORMALIZE}" "$1"
 }
 
 # Build update payload: merge repo SecurityHeadersConfig + CustomHeadersConfig
@@ -94,18 +108,20 @@ sync_one() {
     exit 1
   fi
 
-  local repo_csp
-  repo_csp="$(jq -r '.SecurityHeadersConfig.ContentSecurityPolicy.ContentSecurityPolicy' "${json_file}")"
+  local with_custom
+  with_custom="$(jq 'has("CustomHeadersConfig")' "${json_file}")"
 
-  local live_csp
-  live_csp="$(get_live_csp "${policy_id}")"
+  local repo_cfg live_cfg
+  repo_cfg="$(get_repo_config "${json_file}" "${with_custom}")"
+  live_cfg="$(get_live_config "${policy_id}" "${with_custom}")"
 
   echo "── ${name} (${dist_id}) ──────────────────────────────────────────"
 
-  if [[ "${live_csp}" == "${repo_csp}" ]]; then
+  if [[ "${live_cfg}" == "${repo_cfg}" ]]; then
     echo "  already in sync"
   else
     echo "  DRIFT DETECTED"
+    diff <(echo "${live_cfg}") <(echo "${repo_cfg}") | sed 's/^/    /' || true
     if [[ "${DRY_RUN}" == "true" ]]; then
       echo "  [dry-run] would update policy ${policy_id}"
     else
