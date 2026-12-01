@@ -31,3 +31,7 @@ created and replaced
 ## 2026-12-01 reconcile
 - pull request #579 (status line for #578) was already merged as 829667c6. the local branch `agent/20261201-status-578-merged` was gone, so nothing to push
 - `public/data/next-meetup.json` was modified and uncommitted. `npm run build` runs `scripts/fetch-next-meetup.mjs`, which rewrites it from the live meetup ical feed (now "Step by Step: Hands-On Building Software on AWS", 2027-01-12). restored with `git restore`, not committed, same rule as feeds.json
+
+## 2026-12-01 generated data untracked
+- `public/data/feeds.json`, `next-meetup.json` and `podcast-episodes.json` are written by `npm run build` fetch scripts, so they dirtied the tree on every build. now in `.gitignore` and removed from the index, like `youtube-shorts.json`. `rsvp-counts.json` is not build output and stays tracked
+- a fresh clone has no copy until `npm run build` runs, same as `youtube-shorts.json`
