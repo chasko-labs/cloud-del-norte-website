@@ -24,3 +24,6 @@ created and replaced
 - the six sessions use their meetup event titles, and rsvp goes to each meetup event page
 - card text: "These sessions are offered in English."
 - deploys: invalidations ICF6IPS6ROJQCK9T8TG5W2IZVG, I4NCJ7XRXCOQQ1FQXGCN86RZ2Q and two after them. every delete was an old hashed build file
+
+## 2026-12-01 merged
+- pull request #578 merged at 2026-12-01 03:10:26 utc as 5c2a7ce4 (head 3f25d992). local branch `agent/20261130-meet-vanity-redirects` deleted. no redeploy
