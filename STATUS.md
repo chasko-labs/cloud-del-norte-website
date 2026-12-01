@@ -1,0 +1,26 @@
+# status
+
+## 2026-11-30 sa pro workshop series
+
+branch `agent/20261130-meet-vanity-redirects`, base `e8871e14`, pull request #578.
+
+done
+- meet.clouddelnorte.org/<slug> forwards to the six google meet rooms. cloudfront function `sep292026-redirect` published to live at 2026-11-30 23:03:19 utc. source: `infra/cloudfront-functions/sep292026-redirect.js`
+- incident: the 23:02:22 publish used `Object.hasOwn`, which cloudfront-js-2.0 lacks. / and the sa-pro paths returned 503 for 57 seconds until the 23:03:19 fix. a test now rejects `Object.hasOwn`
+- home page card (`src/pages/feed/components/featured-event.tsx`) shows the next session that has not ended, from `src/pages/workshops/data.ts`
+- six heroes in `public/images/workshops/` from ~/Downloads/workshops on the mac mini, 1920x1080 webp. `0a91eb1e...webp` is redshift and the gemini jpeg is transform
+- /workshops page removed. `public/workshops/index.html` redirects to /meetings/
+- bedrock slug renamed to `sa-pro-bedrock-2027-02-16`
+
+deployed
+- site deployed 2026-11-30 with ALLOW_DELETES=1 (26 deletes, all old build files, old workshops assets and the capstone page and image). invalidation I8OJBGV0QPJ9ONTFXOSJ3JQQW3 completed
+
+created and replaced
+- `scripts/compose-workshop-lockup.py` (untracked) moved to `~/.local/state/haunting/cloud-del-norte-website/workshop-series/tools/`. the user images replace its output
+
+## 2026-11-30 later the same day, deployed live
+- home card: the countdown now has its own grid area, the buttons sit in one row, the image fills its cell, and the title wraps
+- /meetings: each meeting appears in one tab only, chosen by its end time. upcoming is soonest first. the top card shows the next sa pro session
+- the six sessions use their meetup event titles, and rsvp goes to each meetup event page
+- card text: "These sessions are offered in English."
+- deploys: invalidations ICF6IPS6ROJQCK9T8TG5W2IZVG, I4NCJ7XRXCOQQ1FQXGCN86RZ2Q and two after them. every delete was an old hashed build file

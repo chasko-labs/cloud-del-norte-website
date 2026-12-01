@@ -281,16 +281,8 @@ export default function VariationTable({
 			),
 		},
 		pagination: { pageSize: preferences?.pageSize },
-		sorting: {
-			defaultState: {
-				sortingColumn: columnDefinitions(
-					t,
-					setActiveRoom,
-					auth.isAuthenticated,
-					selectedTz,
-				)[0],
-			},
-		},
+		// no default sort: the page passes meetings in date order
+		sorting: {},
 		selection: {},
 	});
 

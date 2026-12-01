@@ -14,21 +14,21 @@ import {
 	useEffect,
 	useState,
 } from "react";
-import { useAuth } from "../../../hooks/useAuth";
 import { useTranslation } from "../../../hooks/useTranslation";
+import {
+	nextSession,
+	sessionStart,
+	shortNames,
+	vanityJoinUrl,
+	type WorkshopSession,
+} from "../../workshops/data";
 
-const MEETUP_EVENT_URL =
-	"https://www.meetup.com/clouddelnorte/events/316780248/";
-const MEET_LINK = "https://meet.clouddelnorte.org/seguraws-nov19";
-const SIGN_IN_URL = "/signup/index.html";
-const EVENT_DATE = "2026-11-19T13:00:00-07:00";
-// Single SegurAWS banner served for both themes (dark artwork reads fine in
-// light mode). The theme swap is pure CSS off .awsui-dark-mode (mirrors
-// upcoming-virtual-event); the wave 37b fade-in contract requires onLoad to
-// add `is-loaded` — without it the image keeps opacity: 0 and the card shows
-// a blank box.
-const EVENT_IMAGE_LIGHT = "/events/seguraws-nov19.webp";
-const EVENT_IMAGE_DARK = "/events/seguraws-nov19.webp";
+// The card follows the SA Pro workshop series: it always shows the next
+// session that has not ended (src/pages/workshops/data.ts) and rolls over on
+// its own after each Tuesday. Join goes through the meet.clouddelnorte.org
+// vanity path, which the sep292026-redirect CloudFront Function forwards to
+// the session's Google Meet room.
+const ALL_SESSIONS_URL = "/meetings/";
 
 interface CountdownValues {
 	days: number;
@@ -37,9 +37,9 @@ interface CountdownValues {
 	passed: boolean;
 }
 
-function getCountdown(): CountdownValues {
+function getCountdown(session: WorkshopSession): CountdownValues {
 	const now = Date.now();
-	const target = new Date(EVENT_DATE).getTime();
+	const target = sessionStart(session).getTime();
 	const diff = target - now;
 
 	if (diff <= 0) {
@@ -59,14 +59,18 @@ function markImageLoaded(event: SyntheticEvent<HTMLImageElement>): void {
 
 function FeaturedEventInner() {
 	const { t, locale } = useTranslation();
-	const { isAuthenticated } = useAuth();
-	const [countdown, setCountdown] = useState<CountdownValues>(getCountdown);
+	const [session, setSession] = useState<WorkshopSession>(() => nextSession());
+	const [countdown, setCountdown] = useState<CountdownValues>(() =>
+		getCountdown(session),
+	);
 	const [lightImageBroken, setLightImageBroken] = useState(false);
 	const [darkImageBroken, setDarkImageBroken] = useState(false);
 
 	useEffect(() => {
 		const interval = setInterval(() => {
-			setCountdown(getCountdown());
+			const next = nextSession();
+			setSession(next);
+			setCountdown(getCountdown(next));
 		}, 60_000);
 		return () => clearInterval(interval);
 	}, []);
@@ -81,7 +85,13 @@ function FeaturedEventInner() {
 		minute: "2-digit",
 		timeZoneName: "short",
 		timeZone: "America/Denver",
-	}).format(new Date(EVENT_DATE));
+	}).format(sessionStart(session));
+	const image = `/images/workshops/cloud-del-norte-${session.joinSlug}.webp`;
+	const joinUrl = vanityJoinUrl(session);
+	const hoursLabel =
+		session.hours === 1
+			? t("feedPage.featuredEventHourLabel")
+			: t("feedPage.featuredEventHoursLabel");
 
 	return (
 		<div className="feed-featured-event">
@@ -96,8 +106,8 @@ function FeaturedEventInner() {
 						fontSize="heading-m"
 						className="feed-featured-event__title"
 					>
-						<Link href={MEETUP_EVENT_URL}>
-							{t("feedPage.featuredEventTitle")}
+						<Link href={session.meetupUrl} external>
+							{session.meetupTitle}
 						</Link>
 					</Box>
 					<div className="feed-featured-event__date">
@@ -108,8 +118,8 @@ function FeaturedEventInner() {
 					<div className="feed-featured-event__image-area">
 						{!lightImageBroken && (
 							<img
-								src={EVENT_IMAGE_LIGHT}
-								alt={t("feedPage.featuredEventImageAlt")}
+								src={image}
+								alt={`${t("feedPage.featuredEventImageAlt")}: ${session.title}`}
 								className="feed-featured-event__image feed-featured-event__image--light"
 								width={676}
 								height={380}
@@ -120,8 +130,8 @@ function FeaturedEventInner() {
 						)}
 						{!darkImageBroken && (
 							<img
-								src={EVENT_IMAGE_DARK}
-								alt={t("feedPage.featuredEventImageAlt")}
+								src={image}
+								alt={`${t("feedPage.featuredEventImageAlt")}: ${session.title}`}
 								className="feed-featured-event__image feed-featured-event__image--dark"
 								width={676}
 								height={380}
@@ -136,7 +146,8 @@ function FeaturedEventInner() {
 						fontSize="body-s"
 						className="feed-featured-event__in-person-pill"
 					>
-						{t("feedPage.featuredEventLocation")}
+						{shortNames[session.id]} · {t("feedPage.featuredEventLocation")} ·{" "}
+						{session.hours} {hoursLabel}
 					</Box>
 
 					{!countdown.passed && (
@@ -161,29 +172,34 @@ function FeaturedEventInner() {
 						{t("feedPage.featuredEventDescription")}
 					</Box>
 					<div className="cdn-brand-btn-stack">
-						{isAuthenticated ? (
-							<Button
-								variant="primary"
-								href={MEET_LINK}
-								target="_blank"
-								rel="noopener noreferrer"
-								iconName="external"
-								iconAlign="right"
-							>
-								{t("feedPage.featuredEventJoinCta")}
-							</Button>
-						) : (
-							<Button variant="primary" href={SIGN_IN_URL}>
-								{t("feedPage.featuredEventSignInCta")}
-							</Button>
-						)}
+						<Button
+							variant="primary"
+							href={joinUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							iconName="external"
+							iconAlign="right"
+						>
+							{t("feedPage.featuredEventJoinCta")}
+						</Button>
 						<Button
 							variant="link"
-							href={MEETUP_EVENT_URL}
+							href={session.meetupUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{t("feedPage.featuredEventRsvpMeetup")}
+						</Button>
+						<Button
+							variant="link"
+							href={session.workshopUrl}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
 							{t("feedPage.featuredEventRsvp")}
+						</Button>
+						<Button variant="link" href={ALL_SESSIONS_URL}>
+							{t("feedPage.featuredEventAllSessions")}
 						</Button>
 					</div>
 				</div>

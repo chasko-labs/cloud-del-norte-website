@@ -149,13 +149,16 @@
 			"changedAriaNewest": "Sorted newest first",
 			"changedAriaOldest": "Sorted oldest first"
 		},
+		"featuredEventHoursLabel": "hours",
+		"featuredEventHourLabel": "hour",
+		"featuredEventAllSessions": "All sessions",
 		"featuredEventHeader": "Next meetup",
 		"featuredEventBadge": "GENAI SECURITY",
-		"featuredEventTitle": "SegurAWS Américas: apps de IA generativa seguras con Amazon Bedrock Guardrails",
-		"featuredEventLocation": "Online meetup · session in Spanish",
-		"featuredEventDescription": "Live hands-on lab with five AWS User Groups across the Americas: build safer generative AI apps with Amazon Bedrock Guardrails. Session in Spanish; the join link is shared with signed-in members.",
-		"featuredEventRsvp": "RSVP on Meetup",
-		"featuredEventImageAlt": "SegurAWS Américas meetup banner — secure generative AI with Amazon Bedrock Guardrails, Thursday November 19",
+		"featuredEventTitle": "SA Pro workshop series",
+		"featuredEventLocation": "Virtual, Google Meet",
+		"featuredEventDescription": "These sessions are offered in English.",
+		"featuredEventRsvp": "Builder Center workshop",
+		"featuredEventImageAlt": "Artwork for the SA Pro workshop series session",
 		"featuredEventSecondaryLink": "AWS Braket Learning Plan & Digital Badge →",
 		"featuredEventCountdownLabel": "Event starts in",
 		"featuredEventCountdownDays": "days",
@@ -163,7 +166,7 @@
 		"featuredEventCountdownMinutes": "min",
 		"featuredEventJoinCta": "Join the meeting",
 		"featuredEventSignInCta": "Sign in to get the join link",
-		"featuredEventSeriesNote": "Part 1 of a quantum computing series",
+		"featuredEventSeriesNote": "Session {n} of 6, SA Pro series, Tuesdays Jan 12 - Feb 16, 2027.",
 		"upcomingVirtualEventHeader": "Teaching Robot Pets New Tricks + Open Blender Demos",
 		"upcomingVirtualEventTitle": "Boston Blender — Teaching Robot Pets New Tricks",
 		"upcomingVirtualEventLocation": "Saturday, Jun 27 · 5:00 AM – 7:00 AM MDT",
@@ -177,7 +180,7 @@
 		"featuredEventInPersonLabel": "Sunday, August 30, 2026 at 3:00 PM MDT",
 		"featuredEventSpotsRemaining": "Open to the whole community",
 		"featuredEventRsvpPrimary": "RSVP",
-		"featuredEventRsvpMeetup": "Also RSVP on Meetup",
+		"featuredEventRsvpMeetup": "RSVP on Meetup",
 		"featuredEventImageLinkLabel": "RSVP for Getting Started with Quantum Superpositions",
 		"upcomingVirtualEventImageLinkLabel": "RSVP for Boston Blender meetup on Meetup",
 		"episodeScroller": {
@@ -428,11 +431,12 @@
 			"cta": "propose a talk"
 		},
 		"joinWorkshopCta": {
-			"header": "Join the live workshop / Únete al taller en vivo",
-			"title": "Workshop: Quantum Essentials — Quantum Computing with Amazon Braket",
-			"when": "Sunday, August 30 · 2:00 PM Mountain time (El Paso) · bilingual EN/ES · presenter Christian Perez",
-			"cta": "Join the live workshop / Únete al taller en vivo",
-			"register": "Register / Regístrate"
+			"header": "Next meetup",
+			"title": "SA Pro workshop series",
+			"when": "Virtual, Google Meet · offered in English",
+			"cta": "Join the meeting",
+			"rsvp": "RSVP on Meetup",
+			"register": "Open the workshop on AWS Builder Center"
 		}
 	},
 	"helpPanel": {
@@ -1441,7 +1445,7 @@
 				"summary": "Move old code to AWS and modernize it. Short lab, extra time for questions."
 			},
 			"bedrock": {
-				"summary": "Put Bedrock and AgentCore together, with guardrails. Capstone.",
+				"summary": "Put Bedrock and AgentCore together, with guardrails.",
 				"note": "Start at 5:30 PM."
 			}
 		}
