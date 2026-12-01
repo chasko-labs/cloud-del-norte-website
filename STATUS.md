@@ -17,3 +17,10 @@ deployed
 
 created and replaced
 - `scripts/compose-workshop-lockup.py` (untracked) moved to `~/.local/state/haunting/cloud-del-norte-website/workshop-series/tools/`. the user images replace its output
+
+## 2026-11-30 later the same day, deployed live
+- home card: the countdown now has its own grid area, the buttons sit in one row, the image fills its cell, and the title wraps
+- /meetings: each meeting appears in one tab only, chosen by its end time. upcoming is soonest first. the top card shows the next sa pro session
+- the six sessions use their meetup event titles, and rsvp goes to each meetup event page
+- card text: "These sessions are offered in English."
+- deploys: invalidations ICF6IPS6ROJQCK9T8TG5W2IZVG, I4NCJ7XRXCOQQ1FQXGCN86RZ2Q and two after them. every delete was an old hashed build file
