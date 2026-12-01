@@ -65,3 +65,14 @@ describe("splitMeetings", () => {
 		expect(r.upcoming).toEqual([tbd]);
 	});
 });
+
+describe("SA Pro rsvp", () => {
+	it("every SA Pro session rsvps on the meetup group", () => {
+		const sa = variationsData.filter((m) =>
+			m.scheduledDate?.startsWith("2027-"),
+		);
+		expect(sa).toHaveLength(6);
+		for (const m of sa)
+			expect(m.meetupRsvpUrl).toBe("https://meetup.com/clouddelnorte");
+	});
+});

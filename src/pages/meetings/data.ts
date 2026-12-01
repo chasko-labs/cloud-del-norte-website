@@ -527,6 +527,7 @@ export const variationsData: meeting[] = [
 		ondemand: "no",
 		eventlink:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/9e0368c0-8c49-4bec-a210-8480b51a34ac/en-US",
+		meetupRsvpUrl: "https://meetup.com/clouddelnorte",
 		scheduledDate: "2027-01-12",
 		scheduledTime: "18:30",
 		durationMinutes: 180,
@@ -539,6 +540,7 @@ export const variationsData: meeting[] = [
 		ondemand: "no",
 		eventlink:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/9f29cdba-66c0-445e-8cbb-28a092cb5ba7/en-US",
+		meetupRsvpUrl: "https://meetup.com/clouddelnorte",
 		scheduledDate: "2027-01-19",
 		scheduledTime: "17:30",
 		durationMinutes: 240,
@@ -551,6 +553,7 @@ export const variationsData: meeting[] = [
 		ondemand: "no",
 		eventlink:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/d1f03aa4-9605-4925-aa18-e82819feb069/en-US",
+		meetupRsvpUrl: "https://meetup.com/clouddelnorte",
 		scheduledDate: "2027-01-26",
 		scheduledTime: "17:30",
 		durationMinutes: 240,
@@ -563,6 +566,7 @@ export const variationsData: meeting[] = [
 		ondemand: "no",
 		eventlink:
 			"https://catalog.workshops.aws/workshops/eb18d538-bf1f-49b9-9747-c474953deee1/en-US",
+		meetupRsvpUrl: "https://meetup.com/clouddelnorte",
 		scheduledDate: "2027-02-02",
 		scheduledTime: "18:30",
 		durationMinutes: 120,
@@ -575,6 +579,7 @@ export const variationsData: meeting[] = [
 		ondemand: "no",
 		eventlink:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/a28c032c-1454-4872-aae0-bae0876283ff/en-US",
+		meetupRsvpUrl: "https://meetup.com/clouddelnorte",
 		scheduledDate: "2027-02-09",
 		scheduledTime: "18:30",
 		durationMinutes: 60,
@@ -587,6 +592,7 @@ export const variationsData: meeting[] = [
 		ondemand: "no",
 		eventlink:
 			"https://catalog.us-east-1.prod.workshops.aws/workshops/cdbce152-b193-43df-8099-908ee2d1a6e4/en-US",
+		meetupRsvpUrl: "https://meetup.com/clouddelnorte",
 		scheduledDate: "2027-02-16",
 		scheduledTime: "17:30",
 		durationMinutes: 240,
