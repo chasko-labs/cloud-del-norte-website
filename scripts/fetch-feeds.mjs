@@ -49,7 +49,7 @@ const PODCAST_FEEDS = [
 	},
 	{
 		key: "aws_developers_podcast",
-		url: "https://aws-podcast.s3.amazonaws.com/awsdevelopers/AWS_Developers_Podcast.xml",
+		url: "https://developers.podcast.go-aws.com/web/feed.xml",
 	},
 	{ key: "talking_serverless", url: "https://anchor.fm/s/e2c52c8/podcast/rss" },
 	{

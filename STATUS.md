@@ -35,3 +35,6 @@ created and replaced
 ## 2026-12-01 generated data untracked
 - `public/data/feeds.json`, `next-meetup.json` and `podcast-episodes.json` are written by `npm run build` fetch scripts, so they dirtied the tree on every build. now in `.gitignore` and removed from the index, like `youtube-shorts.json`. `rsvp-counts.json` is not build output and stays tracked
 - a fresh clone has no copy until `npm run build` runs, same as `youtube-shorts.json`
+
+## 2026-12-01 aws developers podcast feed
+- `aws-podcast.s3.amazonaws.com/awsdevelopers/AWS_Developers_Podcast.xml` returns 403 to every client, so `fetch-feeds.mjs` wrote null for `aws_developers_podcast`. repointed to `https://developers.podcast.go-aws.com/web/feed.xml` (the feedUrl in the apple podcasts listing). build now parses 50 episodes
