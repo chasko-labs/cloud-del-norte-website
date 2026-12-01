@@ -767,9 +767,9 @@ export const STREAMS: StreamDef[] = [
 	},
 	{
 		// AWS Developers Podcast — hosted by Sébastien Stormacq. RSS feed at
-		// aws-podcast.s3.amazonaws.com; S3 bucket policy may restrict direct access
-		// but browser fetch() with Origin header may succeed. Episode audio
-		// resolves from the RSS enclosure once the RSS fetch succeeds.
+		// developers.podcast.go-aws.com/web/feed.xml (the old s3 feed returns 403
+		// since 2026-12). Episode audio resolves from the RSS enclosure (op3.dev)
+		// once the RSS fetch succeeds.
 		// Note: go-aws.com DNS previously SERVFAIL (2026-05-03) — re-verified
 		// resolved 2026-05-26, curl returns 200 audio/mpeg via the redirect
 		// chain. Un-hidden as the audio path is alive again.
