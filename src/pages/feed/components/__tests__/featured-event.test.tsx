@@ -85,9 +85,10 @@ describe("FeaturedEvent, SA Pro series", () => {
 
 	it("links to all sessions on /meetings", () => {
 		renderWithLocale("us");
-		expect(
-			screen.getByRole("link", { name: /All six sessions/i }),
-		).toHaveAttribute("href", "/meetings/");
+		expect(screen.getByRole("link", { name: /All sessions/i })).toHaveAttribute(
+			"href",
+			"/meetings/",
+		);
 	});
 
 	it("says the sessions are offered in English", () => {

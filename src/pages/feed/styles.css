@@ -1972,6 +1972,7 @@
 		"title"
 		"date"
 		"in-person"
+		"countdown"
 		"desc"
 		"spots"
 		"buttons";
@@ -2078,6 +2079,13 @@
 	margin-block-end: var(--cdn-space-12, 12px);
 }
 
+/* countdown had no area, so auto-placement pushed it into an implicit
+   row and stretched the content column past the image. */
+.feed-featured-event__countdown {
+	grid-area: countdown;
+	margin-block-end: var(--cdn-space-12, 12px);
+}
+
 .feed-featured-event__description {
 	grid-area: desc;
 	/* wave 37c — description → spots step (16px). */
@@ -2160,6 +2168,7 @@
 			"title title"
 			"date date"
 			"in-person spots"
+			"countdown countdown"
 			"desc desc"
 			"buttons buttons";
 		/* wave 37c — tokenize the legacy raw `12px 16px` to the 8pt scale.
@@ -2183,8 +2192,18 @@
 	.feed-featured-event__layout .feed-featured-event__date,
 	.feed-featured-event__layout .feed-featured-event__in-person-pill,
 	.feed-featured-event__layout .feed-featured-event__description,
+	.feed-featured-event__layout .feed-featured-event__countdown,
 	.feed-featured-event__layout .feed-featured-event__spots {
 		margin-block-end: 0;
+	}
+
+	/* buttons sit in one row from tablet up so the content stack stays
+	   about as tall as the image instead of running far below it */
+	.feed-featured-event__layout .cdn-brand-btn-stack {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		max-width: none;
 	}
 
 	/* Wave 80 — allow title to wrap at tablet widths where the card is
@@ -2228,14 +2247,18 @@
    dominates the left half. */
 @container cdn-feed-featured (min-width: 860px) {
 	.feed-featured-event__layout {
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		/* image gets the larger track; the right stack is short enough
+		   (one-row buttons, countdown in its own area) to match its height */
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		grid-template-rows: repeat(6, auto) 1fr;
 		grid-template-areas:
 			"image title"
 			"image date"
 			"image in-person"
+			"image countdown"
 			"image desc"
-			"image spots"
-			"image buttons";
+			"image buttons"
+			"image spots";
 		align-items: start;
 		/* wave 37c — tokenize legacy raw `8px 24px` onto the 8pt scale.
 		   Right-column row gap = --cdn-space-sm (8px) keeps the title→
@@ -2248,8 +2271,16 @@
 		gap: var(--cdn-space-sm, 8px) var(--cdn-space-lg, 24px);
 	}
 
+	/* image fills its whole cell so both columns end on the same line.
+	   the cell is a little taller than 16:9, so cover trims the sides. */
 	.feed-featured-event__image-area {
-		align-self: start;
+		align-self: stretch;
+		display: flex;
+	}
+
+	.feed-featured-event__image-area .feed-featured-event__image {
+		height: 100%;
+		aspect-ratio: auto;
 	}
 
 	/* wave 37c — at desktop, restore the spots → buttons hierarchy step
@@ -2282,10 +2313,10 @@
 	/* Wave 80 — restore nowrap + ellipsis at desktop where the right
 	   column (minmax(0, 1fr) beside the image) is wide enough for the
 	   title to read well on a single line. Also reset button width. */
+	/* full session title, up to two lines, never an ellipsis mid-name */
 	.feed-featured-event__layout .feed-featured-event__title {
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		white-space: normal;
+		overflow-wrap: break-word;
 	}
 
 	.feed-featured-event__layout .cdn-brand-btn-stack {

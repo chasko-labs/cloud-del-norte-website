@@ -31,6 +31,7 @@ import { HelpPanelHome } from "../create-meeting/components/help-panel-home";
 import VariationsTable from "./components/meetings-table";
 import type { meeting } from "./data";
 import { variationsData } from "./data";
+import { splitMeetings } from "./split";
 
 /** Convert a ScheduledMeeting from the API into the local `meeting` shape. */
 function toLocalMeeting(s: ScheduledMeeting): meeting {
@@ -81,42 +82,18 @@ function MeetingsTabs() {
 				listScheduledMeetings("upcoming").catch(() => []),
 				listScheduledMeetings("past").catch(() => []),
 			]);
-			const upcomingFromApi = apiUpcoming.map(toLocalMeeting);
-			const pastFromApi = apiPast.map(toLocalMeeting);
-
-			// Merge with hardcoded data (legacy static entries)
-			const today = new Date().toISOString().slice(0, 10);
-			const staticUpcoming = variationsData.filter(
-				(m) =>
-					!m.scheduledDate ||
-					m.scheduledDate >= today ||
-					m.happened === "false",
-			);
-			const staticPast = variationsData.filter(
-				(m) =>
-					m.happened === "true" || (m.scheduledDate && m.scheduledDate < today),
-			);
-
-			setUpcoming([...upcomingFromApi, ...staticUpcoming]);
-			setPast([...pastFromApi, ...staticPast]);
+			const split = splitMeetings([
+				...apiUpcoming.map(toLocalMeeting),
+				...apiPast.map(toLocalMeeting),
+				...variationsData,
+			]);
+			setUpcoming(split.upcoming);
+			setPast(split.past);
 		} catch {
 			// On complete failure, fall back to hardcoded data
-			const today = new Date().toISOString().slice(0, 10);
-			setUpcoming(
-				variationsData.filter(
-					(m) =>
-						!m.scheduledDate ||
-						m.scheduledDate >= today ||
-						m.happened === "false",
-				),
-			);
-			setPast(
-				variationsData.filter(
-					(m) =>
-						m.happened === "true" ||
-						(m.scheduledDate && m.scheduledDate < today),
-				),
-			);
+			const split = splitMeetings(variationsData);
+			setUpcoming(split.upcoming);
+			setPast(split.past);
 		} finally {
 			setLoading(false);
 		}

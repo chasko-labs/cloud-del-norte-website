@@ -151,13 +151,13 @@
 		},
 		"featuredEventHoursLabel": "hours",
 		"featuredEventHourLabel": "hour",
-		"featuredEventAllSessions": "All six sessions on /meetings",
+		"featuredEventAllSessions": "All sessions",
 		"featuredEventHeader": "Next meetup",
 		"featuredEventBadge": "GENAI SECURITY",
 		"featuredEventTitle": "SA Pro workshop series",
 		"featuredEventLocation": "Virtual, Google Meet",
 		"featuredEventDescription": "These sessions are offered in English.",
-		"featuredEventRsvp": "Open the workshop on AWS Builder Center",
+		"featuredEventRsvp": "Builder Center workshop",
 		"featuredEventImageAlt": "Artwork for the SA Pro workshop series session",
 		"featuredEventSecondaryLink": "AWS Braket Learning Plan & Digital Badge →",
 		"featuredEventCountdownLabel": "Event starts in",
@@ -431,11 +431,11 @@
 			"cta": "propose a talk"
 		},
 		"joinWorkshopCta": {
-			"header": "Join the live workshop / Únete al taller en vivo",
-			"title": "Workshop: Quantum Essentials — Quantum Computing with Amazon Braket",
-			"when": "Sunday, August 30 · 2:00 PM Mountain time (El Paso) · bilingual EN/ES · presenter Christian Perez",
-			"cta": "Join the live workshop / Únete al taller en vivo",
-			"register": "Register / Regístrate"
+			"header": "Next meetup",
+			"title": "SA Pro workshop series",
+			"when": "Virtual, Google Meet · offered in English",
+			"cta": "Join the meeting",
+			"register": "Open the workshop on AWS Builder Center"
 		}
 	},
 	"helpPanel": {

@@ -151,13 +151,13 @@
 		},
 		"featuredEventHoursLabel": "horas",
 		"featuredEventHourLabel": "hora",
-		"featuredEventAllSessions": "Las seis sesiones en /meetings",
+		"featuredEventAllSessions": "Todas las sesiones",
 		"featuredEventHeader": "Próxima meetup",
 		"featuredEventBadge": "SEGURIDAD · IA GENERATIVA",
 		"featuredEventTitle": "Serie de talleres SA Pro",
 		"featuredEventLocation": "Virtual, por Google Meet",
 		"featuredEventDescription": "Estas sesiones se imparten en inglés.",
-		"featuredEventRsvp": "Abrir el taller en AWS Builder Center",
+		"featuredEventRsvp": "Taller en Builder Center",
 		"featuredEventImageAlt": "Arte de la sesión de la serie de talleres SA Pro",
 		"featuredEventSecondaryLink": "Plan de aprendizaje y badge de AWS Braket →",
 		"featuredEventCountdownLabel": "El evento comienza en",
@@ -431,11 +431,11 @@
 			"cta": "proponer una charla"
 		},
 		"joinWorkshopCta": {
-			"header": "Únete al taller en vivo / Join the live workshop",
-			"title": "Taller: Fundamentos de Quantum — Computación Cuántica con Amazon Braket",
-			"when": "Domingo 30 de agosto · 2:00 PM hora de la montaña (El Paso) · bilingüe EN/ES · presenta Christian Perez",
-			"cta": "Únete al taller en vivo / Join the live workshop",
-			"register": "Regístrate / Register"
+			"header": "Próxima meetup",
+			"title": "Serie de talleres SA Pro",
+			"when": "Virtual, por Google Meet · se imparte en inglés",
+			"cta": "Unirse a la reunión",
+			"register": "Abrir el taller en AWS Builder Center"
 		}
 	},
 	"helpPanel": {
