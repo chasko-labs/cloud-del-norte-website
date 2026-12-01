@@ -141,21 +141,21 @@ describe("STREAMS — Wave 23 additions", () => {
 		expect(keys).toContain("radio_unam_961");
 	});
 
-	it("CSP main json includes tv.radiohosting.online in connect-src and media-src", () => {
+	it("main csp allowlist includes tv.radiohosting.online in connect-src and media-src", () => {
+		// the main csp header comes from the cdn-csp-viewer-response cloudfront
+		// function, built from this allowlist (not the response headers policy)
 		const __filename = fileURLToPath(import.meta.url);
 		const __dir = dirname(__filename);
-		const cspPath = join(
+		const allowlistPath = join(
 			__dir,
-			"../../../infra/cloudfront-security-headers.main.json",
+			"../../../infra/cloudfront-functions/csp-allowlist.json",
 		);
-		const csp = JSON.parse(readFileSync(cspPath, "utf8"));
-		const policy: string =
-			csp.SecurityHeadersConfig.ContentSecurityPolicy.ContentSecurityPolicy;
-		// connect-src contains the new host
-		const connectSrc = policy.match(/connect-src ([^;]+)/)?.[1] ?? "";
-		expect(connectSrc).toContain("https://tv.radiohosting.online:9484");
-		// media-src contains the new host
-		const mediaSrc = policy.match(/media-src ([^;]+)/)?.[1] ?? "";
-		expect(mediaSrc).toContain("https://tv.radiohosting.online:9484");
+		const allowlist = JSON.parse(readFileSync(allowlistPath, "utf8"));
+		expect(allowlist["connect-src"]).toContain(
+			"https://tv.radiohosting.online:9484",
+		);
+		expect(allowlist["media-src"]).toContain(
+			"https://tv.radiohosting.online:9484",
+		);
 	});
 });

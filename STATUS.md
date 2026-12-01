@@ -46,3 +46,9 @@ created and replaced
 - also dropped the token from the legacy `infra/cloudfront-security-headers.json` and `cloudfront-main-headers.json` (no live policy reads them). fixed the runbook source-of-truth section
 - not touched: `sync-cloudfront-headers.sh` reports drift on main and auth policies (repo `.main.json` has a csp, the live main policy has none since the function took over). separate issue
 - deployed 2026-12-01 with `scripts/deploy-csp-function.sh` after a manual dry run (the script has none). invalidation I54NH0ZZF30X1Z9WXINRC8E2AV completed. live header checked with curl: s3 origin gone, meet, execute-api, developers.podcast.go-aws.com and op3.dev present, home page 200
+
+## 2026-12-01 response headers policy drift fixed
+- `sync-cloudfront-headers.sh --dry-run` reported drift on main and auth. neither was real drift in the live policies: both get their csp from the `cdn-csp-viewer-response` function and their live policies have no csp
+- main: `infra/cloudfront-security-headers.main.json` still held the old 1782-char csp from before #366. removed it. the streams test that read it now checks `infra/cloudfront-functions/csp-allowlist.json`, the real source
+- auth: false alarm. the script compared the csp string only, and repo `null` never equalled the cli's `None`
+- the script now compares the whole security and custom header config, with empty objects dropped, and prints the diff. `all --dry-run`: main, auth and awsug already in sync. a deliberate hsts change in a copy was reported as drift. no aws writes were needed
