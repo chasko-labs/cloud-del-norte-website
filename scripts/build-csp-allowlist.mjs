@@ -87,8 +87,14 @@ const staticConnectSrc = [
 	"https://cdn.babylonjs.com",
 	"https://cognito-idp.us-west-2.amazonaws.com",
 	"https://ipinfo.io",
+	// in the live function before they were in git (found 2026-12-01). kept
+	// so a redeploy does not drop api gateway calls and the meet embed
+	"https://*.execute-api.us-west-2.amazonaws.com",
+	"https://meet.clouddelnorte.org",
 ];
 for (const u of staticConnectSrc) connectSrc.add(u);
+// meet.clouddelnorte.org is also in live media-src (jitsi media)
+mediaSrc.add("https://meet.clouddelnorte.org");
 
 const imgSrc = [
 	"https://i.gravatar.com",
@@ -127,7 +133,6 @@ const nonMediaHosts = new Set([
 	"https://media.rss.com",
 	"https://feeds.captivate.fm",
 	"https://feeds.megaphone.fm",
-	"https://aws-podcast.s3.amazonaws.com",
 	"https://rustacean-station.org",
 	"https://krux.nmsu.edu",
 	"https://noasrv.caster.fm:10182",

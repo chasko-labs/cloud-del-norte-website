@@ -1,6 +1,7 @@
 {
 	"connect-src": [
 		"https://*.cloudfront.net",
+		"https://*.execute-api.us-west-2.amazonaws.com",
 		"https://*.megaphone.fm",
 		"https://*.open-meteo.com",
 		"https://*.podbean.com",
@@ -13,7 +14,6 @@
 		"https://api.composer.nprstations.org",
 		"https://api.kexp.org",
 		"https://api.zeno.fm",
-		"https://aws-podcast.s3.amazonaws.com",
 		"https://brand.nmsu.edu",
 		"https://cargocollective.com",
 		"https://cdn.babylonjs.com",
@@ -41,6 +41,7 @@
 		"https://letscast.fm",
 		"https://mcdn.podbean.com",
 		"https://media.rss.com",
+		"https://meet.clouddelnorte.org",
 		"https://nmsufoundation.org",
 		"https://noasrv.caster.fm:10182",
 		"https://op3.dev",
@@ -89,6 +90,7 @@
 		"https://kruxstream.nmsu.edu",
 		"https://letscast.fm",
 		"https://mcdn.podbean.com",
+		"https://meet.clouddelnorte.org",
 		"https://op3.dev",
 		"https://playerservices.streamtheworld.com",
 		"https://podcasts.captivate.fm",

@@ -39,3 +39,9 @@ created and replaced
 ## 2026-12-01 aws developers podcast feed
 - `aws-podcast.s3.amazonaws.com/awsdevelopers/AWS_Developers_Podcast.xml` returns 403 to every client, so `fetch-feeds.mjs` wrote null for `aws_developers_podcast`. repointed to `https://developers.podcast.go-aws.com/web/feed.xml` (the feedUrl in the apple podcasts listing). build now parses 50 episodes
 - same repoint in `src/lib/streams.ts` (`rssFeedUrl`). the s3 origin stays in the csp allowlists, untouched, since changing csp needs the csp runbook and a deploy
+
+## 2026-12-01 csp: drop the dead aws developers podcast origin
+- removed `https://aws-podcast.s3.amazonaws.com` from the main site csp. the live header comes from cloudfront function `cdn-csp-viewer-response` (distribution ECC3LP1BL2CZS), built by `scripts/build-csp-allowlist.mjs`
+- the live function held two origins that were never in git: `https://*.execute-api.us-west-2.amazonaws.com` (connect-src) and `https://meet.clouddelnorte.org` (connect-src and media-src). added to the build script so the redeploy keeps them. simulated header diff, live vs built: only the s3 origin removed
+- also dropped the token from the legacy `infra/cloudfront-security-headers.json` and `cloudfront-main-headers.json` (no live policy reads them). fixed the runbook source-of-truth section
+- not touched: `sync-cloudfront-headers.sh` reports drift on main and auth policies (repo `.main.json` has a csp, the live main policy has none since the function took over). separate issue
