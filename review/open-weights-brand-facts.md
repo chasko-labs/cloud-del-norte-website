@@ -15,7 +15,7 @@ date: 2026-12-02. written before any pixel work. every claim checked against the
 - cover text is code-drawn (PIL, DejaVu Sans Bold), never model-rendered. meetup covers carry titles per ember-cover precedent; this is the recorded §3 exception.
 
 ## variant decisions (human-directed, recorded here — not inferred)
-- arrangement v2: viewer-left diamonds stay #5a1f8a (aws); viewer-right diamonds become #0064E0 (meta); top diamond splits on its long axis (left purple, right blue). right-side arms (chevrons) and dots (bulbs) go blue; wide center-straddlers clip-split (left keeps fill, right blue); narrow shared core stays as drawn. cream sparkle inlays stay everywhere.
+- arrangement v3 (v2 over-blued the mark): blue only where purple was. viewer-left tip diamonds stay #5a1f8a (aws); viewer-right tip diamonds become #0064E0 (meta); top diamond splits on its long axis (left purple, right blue). arms, dots, sparkles, core all stay original — same purple-to-cream ratio as the mark. v2 full-side code kept behind FULL_SIDES=False.
 - the mountains lockup star gets the same v2 treatment on a rendered copy (lib file untouched; its violet #9060f0 plays the aws-purple role on the left).
 - recolor is positional (approx bbox center vs star vertical axis). tip diamonds must be exactly 5 quads or the script fails closed.
 - cover: wordless 1200x628 (meetup descriptions carry the words — no letters or numbers in the image). charcoal #161d26 base, ben-day lavender whisper alpha 10, mountains section as top backdrop (exact paths, feather veil + vignette only), variant star 400px centered, no text.

@@ -1,7 +1,7 @@
 {
 	"output": "open-weights-cover-wordless-1200x628.png",
-	"sha256": "979146142f22cdf8a543a1663fafe37159ffd1d43547f23f924a6be759160608",
-	"bytes": 103069,
+	"sha256": "672af7ed60d9b7f86a51f54476b40153024d46e7e04d75239a9ca800a3d5141d",
+	"bytes": 105329,
 	"sources": [
 		{
 			"file": "lib/brand/logo.svg",
@@ -13,7 +13,7 @@
 		}
 	],
 	"transforms": [
-		"star variant v2: tip diamonds (left #5a1f8a, right #0064e0, top split); right-side arms/dots blue; core untouched",
+		"star variant v3: tip diamonds only (left #5a1f8a, right #0064e0, top split); arms/dots/core original",
 		"mountains lockup: same v2 treatment on a rendered copy (lib file untouched)",
 		"mountains: 1400w render, crop (100,0,1300,400) -> 1200x400, feather veil into charcoal",
 		"wordless: variant star 400px centered, no text (meetup descriptions carry the words)",

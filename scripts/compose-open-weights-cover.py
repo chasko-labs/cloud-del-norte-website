@@ -108,6 +108,9 @@ def is_convex_quad(pts):
 VIOLET_BASES = {"#5a1f8a", "#9060f0"}
 LIGHT_FILLS = {"#f3ede2", "#faf6ee", "#d7c7ee"}
 CORE_HALF_WIDTH = 15.0  # straddlers narrower than this stay untouched (shared core)
+# v3: blue only where purple was (tip diamonds). arms, dots, core stay original.
+# v2 full-side rule (right arms/dots blue) kept in code, disabled: over-blued the mark.
+FULL_SIDES = False
 
 
 def approx_bbox(d):
@@ -268,6 +271,8 @@ def variantize(src_path):
     handled.add(top_elem)
 
     # everything else in the star: side rule, clip-split wide straddlers, keep the core
+    if not FULL_SIDES:
+        return root
     defs = root.find("{http://www.w3.org/2000/svg}defs")
     if defs is None:
         defs = ET.Element("defs")
@@ -422,7 +427,7 @@ def main():
             {"file": "lib/brand/franklin-mountains-wide.svg", "sha256": sha256_file(MOUNTAINS)},
         ],
         "transforms": [
-            "star variant v2: tip diamonds (left #5a1f8a, right #0064e0, top split); right-side arms/dots blue; core untouched",
+            "star variant v3: tip diamonds only (left #5a1f8a, right #0064e0, top split); arms/dots/core original",
             "mountains lockup: same v2 treatment on a rendered copy (lib file untouched)",
             "mountains: 1400w render, crop (100,0,1300,400) -> 1200x400, feather veil into charcoal",
             "wordless: variant star 400px centered, no text (meetup descriptions carry the words)",
