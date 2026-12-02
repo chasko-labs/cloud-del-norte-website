@@ -1,4 +1,5 @@
 import Weather from "../weather";
+import AslClock from "./asl-clock";
 import MilitaryClock from "./military-clock";
 import NextMeetupCountdown from "./next-meetup-countdown";
 import "./styles.css";
@@ -12,6 +13,7 @@ export default function Footer() {
 				<div className="cdn-footer-bar">
 					<div className="cdn-footer-left">
 						<MilitaryClock />
+						<AslClock />
 						<NextMeetupCountdown />
 					</div>
 					<div className="cdn-footer-weather">

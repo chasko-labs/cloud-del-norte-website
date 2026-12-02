@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 type CountdownState = "hidden" | "soon" | string;
 
+export const MEETUP_URL = "https://meetup.com/clouddelnorte";
+
 function compute(dtstart: string): CountdownState {
 	const diff = new Date(dtstart).getTime() - Date.now();
 	if (diff <= 0) return "hidden";
@@ -45,8 +47,13 @@ export default function NextMeetupCountdown() {
 
 	if (state === "hidden") return null;
 	return (
-		<span className="cdn-footer-countdown">
+		<a
+			className="cdn-footer-countdown"
+			href={MEETUP_URL}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
 			{state === "soon" ? "— STARTING SOON —" : state}
-		</span>
+		</a>
 	);
 }
