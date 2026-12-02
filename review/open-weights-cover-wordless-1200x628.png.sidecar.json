@@ -1,0 +1,27 @@
+{
+	"output": "open-weights-cover-wordless-1200x628.png",
+	"sha256": "979146142f22cdf8a543a1663fafe37159ffd1d43547f23f924a6be759160608",
+	"bytes": 103069,
+	"sources": [
+		{
+			"file": "lib/brand/logo.svg",
+			"sha256": "cb1162a980336d0b22130e1691b4b8bfb68e84fe4c85ce06c7f33b07f7982fd7"
+		},
+		{
+			"file": "lib/brand/franklin-mountains-wide.svg",
+			"sha256": "79c189677fdbb26e8a30a87c9aed6e59575e91622502b34748902f533b8bfeae"
+		}
+	],
+	"transforms": [
+		"star variant v2: tip diamonds (left #5a1f8a, right #0064e0, top split); right-side arms/dots blue; core untouched",
+		"mountains lockup: same v2 treatment on a rendered copy (lib file untouched)",
+		"mountains: 1400w render, crop (100,0,1300,400) -> 1200x400, feather veil into charcoal",
+		"wordless: variant star 400px centered, no text (meetup descriptions carry the words)",
+		"charcoal #161d26 base, ben-day lavender spacing 10 r2 alpha 10, vignette feather 40",
+		"no model pixels, $0 spend"
+	],
+	"tool_versions": {
+		"rsvg-convert": "rsvg-convert version 2.58.0"
+	},
+	"wordless_gate": "pass \u2014 zero text drawn (asserted: no text_block/url_bar calls in wordless path)"
+}

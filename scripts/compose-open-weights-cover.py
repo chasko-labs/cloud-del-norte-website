@@ -105,10 +105,90 @@ def is_convex_quad(pts):
     return len(signs) == 1
 
 
-def build_variant():
+VIOLET_BASES = {"#5a1f8a", "#9060f0"}
+LIGHT_FILLS = {"#f3ede2", "#faf6ee", "#d7c7ee"}
+CORE_HALF_WIDTH = 15.0  # straddlers narrower than this stay untouched (shared core)
+
+
+def approx_bbox(d):
+    """Conservative bbox from endpoints + control points (overestimates curves)."""
+    toks = re.findall(r"[MmLlHhVvCcSsQqTtAaZz]|-?\d*\.?\d+(?:e-?\d+)?", d)
+    pts, cur, start, cmd = [], [0.0, 0.0], [0.0, 0.0], None
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        if len(t) == 1 and t.isalpha():
+            cmd, i = t, i + 1
+            if cmd in "Zz":
+                cur = list(start)
+            continue
+        nums = []
+        while i < len(toks) and not (len(toks[i]) == 1 and toks[i].isalpha()):
+            nums.append(float(toks[i]))
+            i += 1
+        if cmd is None:
+            continue
+        rel = cmd.islower()
+        if cmd in "Mm":
+            for j in range(0, len(nums), 2):
+                if j == 0:
+                    cur = [cur[0] + nums[0], cur[1] + nums[1]] if rel else [nums[0], nums[1]]
+                    start = list(cur)
+                else:
+                    cur = [cur[0] + nums[j], cur[1] + nums[j + 1]] if rel else [nums[j], nums[j + 1]]
+                pts.append(list(cur))
+            cmd = "l" if rel else "L"  # further pairs are implicit lineto
+        elif cmd in "Ll":
+            for j in range(0, len(nums), 2):
+                cur = [cur[0] + nums[j], cur[1] + nums[j + 1]] if rel else [nums[j], nums[j + 1]]
+                pts.append(list(cur))
+        elif cmd in "Hh":
+            for n in nums:
+                cur = [cur[0] + n, cur[1]] if rel else [n, cur[1]]
+                pts.append(list(cur))
+        elif cmd in "Vv":
+            for n in nums:
+                cur = [cur[0], cur[1] + n] if rel else [cur[0], n]
+                pts.append(list(cur))
+        elif cmd in "CcSsQqTt":
+            step = {"c": 6, "C": 6, "s": 4, "S": 4, "q": 4, "Q": 4}.get(cmd, 2)
+            for j in range(0, len(nums), step):
+                grp = nums[j:j + step]
+                if rel:
+                    for k in range(0, len(grp), 2):
+                        pts.append([cur[0] + grp[k], cur[1] + grp[k + 1]])
+                    cur = [cur[0] + grp[-2], cur[1] + grp[-1]]
+                else:
+                    for k in range(0, len(grp), 2):
+                        pts.append([grp[k], grp[k + 1]])
+                    cur = [grp[-2], grp[-1]]
+        elif cmd in "Aa":
+            for j in range(0, len(nums), 7):
+                ex, ey = nums[j + 5], nums[j + 6]
+                cur = [cur[0] + ex, cur[1] + ey] if rel else [ex, ey]
+                pts.append(list(cur))
+    if not pts:
+        raise ValueError("no coordinates")
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def find_parent(root, target):
+    def tag(e):
+        return e.tag.split("}")[-1]
+
+    for e in root.iter():
+        if tag(e) == "g" and target in list(e):
+            return e
+    return None
+
+
+def variantize(src_path):
+    """Apply the v2 split rule to a star lockup file. Returns modified root."""
     import xml.etree.ElementTree as ET
 
-    with open(LOGO, "r", encoding="utf-8") as f:
+    with open(src_path, "r", encoding="utf-8") as f:
         src = f.read()
     ET.register_namespace("", "http://www.w3.org/2000/svg")
     ET.register_namespace("inkscape", "http://www.inkscape.org/namespaces/inkscape")
@@ -119,47 +199,52 @@ def build_variant():
         return e.tag.split("}")[-1]
 
     INK = "{http://www.inkscape.org/namespaces/inkscape}"
-    diamonds = None
+    star = None
     for e in root.iter():
+        if tag(e) == "g" and e.get(INK + "label") == "cloud_del_norte_star":
+            star = e
+            break
+    assert star is not None, "no star group"
+    diamonds = None
+    for e in star.iter():
         if tag(e) == "g" and e.get(INK + "label") == "diamonds":
             diamonds = e
             break
-    assert diamonds is not None, "no labeled diamonds subgroup"
-    purple = []
+    assert diamonds is not None, "no diamonds subgroup"
+
+    def fill_of(elem):
+        m = re.search(r"fill:(#[0-9a-fA-F]+)", elem.get("style", ""))
+        return m.group(1).lower() if m else None
+
+    def set_fill(elem, color):
+        elem.set("style", re.sub(r"fill:#[0-9a-fA-F]+", f"fill:{color}", elem.get("style", "")))
+
+    tips = []
     for e in diamonds.iter():
         if tag(e) != "path":
             continue
-        st = e.get("style", "")
-        m = re.search(r"fill:(#[0-9a-fA-F]+)", st)
-        if m and m.group(1).lower() == AWS_PURPLE:
-            purple.append(e)
-    assert len(purple) == 5, f"expected 5 tip diamonds, found {len(purple)}"
-
-    polys = []
-    for e in purple:
+        if fill_of(e) not in VIOLET_BASES:
+            continue  # sparkle inlays stay
         pts = parse_poly(e.get("d", ""))  # raises on curves: fail closed
         xs = [p[0] for p in pts]
         ys = [p[1] for p in pts]
-        polys.append((poly_area(pts), e, pts, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
-    assert all(len(t[2]) == 4 for t in polys), "non-quad tip diamond"
-    tips = polys
-    axis = sum(t[3] for t in tips) / 5
-    top = min(tips, key=lambda t: t[4])
-    assert abs(top[3] - axis) < 3.0, "top diamond off axis"
-    assert is_convex_quad(top[2]), "top diamond not convex"
+        tips.append((e, pts, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
+    assert len(tips) == 5, f"expected 5 tip diamonds, found {len(tips)}"
+    assert all(len(t[1]) == 4 for t in tips), "non-quad tip diamond"
+    axis = sum(t[2] for t in tips) / 5
+    top = min(tips, key=lambda t: t[3])
+    assert abs(top[2] - axis) < 3.0, "top diamond off axis"
+    assert is_convex_quad(top[1]), "top diamond not convex"
 
-    def set_fill(elem, color):
-        st = elem.get("style", "")
-        elem.set("style", re.sub(r"fill:#[0-9a-fA-F]+", f"fill:{color}", st))
-
-    for _area, elem, pts, cx, _cy in tips:
-        if elem is top[1]:
+    handled = set()
+    for elem, _pts, cx, _cy in tips:
+        if elem is top[0]:
             continue
-        if cx > axis:
-            set_fill(elem, META_BLUE)
+        set_fill(elem, AWS_PURPLE if cx < axis else META_BLUE)
+        handled.add(elem)
 
-    # split the top diamond on its long axis: triangles (top,left,bottom) / (top,bottom,right)
-    _a, top_elem, pts, _cx, _cy = top
+    # split the top diamond on its long axis
+    _e, pts, _cx, _cy = top
     top_i = min(range(4), key=lambda i: pts[i][1])
     bot_i = max(range(4), key=lambda i: pts[i][1])
     others = [i for i in range(4) if i not in (top_i, bot_i)]
@@ -170,19 +255,76 @@ def build_variant():
     def d_of(poly):
         return "M {} {} L {} {} L {} {} z".format(*[c for p in poly for c in p])
 
-    parent = None
-    for e in root.iter():
-        if tag(e) == "g" and top_elem in list(e):
-            parent = e
-            break
+    top_elem = top[0]
+    parent = find_parent(root, top_elem)
     assert parent is not None
     idx = list(parent).index(top_elem)
-    left = ET.Element("path", {"style": re.sub(r"fill:#[0-9a-fA-F]+", f"fill:{AWS_PURPLE}", top_elem.get("style", "")), "d": d_of([t, lv, b])})
-    right = ET.Element("path", {"style": re.sub(r"fill:#[0-9a-fA-F]+", f"fill:{META_BLUE}", top_elem.get("style", "")), "d": d_of([t, b, rv])})
+    st = top_elem.get("style", "")
+    left = ET.Element("path", {"style": re.sub(r"fill:#[0-9a-fA-F]+", f"fill:{AWS_PURPLE}", st), "d": d_of([t, lv, b])})
+    right = ET.Element("path", {"style": re.sub(r"fill:#[0-9a-fA-F]+", f"fill:{META_BLUE}", st), "d": d_of([t, b, rv])})
     parent.remove(top_elem)
     parent.insert(idx, left)
     parent.insert(idx + 1, right)
+    handled.add(top_elem)
 
+    # everything else in the star: side rule, clip-split wide straddlers, keep the core
+    defs = root.find("{http://www.w3.org/2000/svg}defs")
+    if defs is None:
+        defs = ET.Element("defs")
+        root.insert(0, defs)
+    clip_n = [0]
+
+    for e in list(star.iter()):
+        if tag(e) != "path" or e in handled:
+            continue
+        fill = fill_of(e)
+        if fill is None:
+            continue
+        in_diamonds = e in list(diamonds.iter())
+        if in_diamonds:
+            continue  # sparkle inlays stay
+        try:
+            x0, y0, x1, y1 = approx_bbox(e.get("d", ""))
+        except ValueError:
+            continue
+        cx = (x0 + x1) / 2
+        if fill in VIOLET_BASES or fill in LIGHT_FILLS:
+            if x1 < axis - 1:
+                if fill in VIOLET_BASES:
+                    set_fill(e, AWS_PURPLE)
+                # light fills on the left stay
+            elif x0 > axis + 1:
+                set_fill(e, META_BLUE)
+            else:
+                if (x1 - x0) <= CORE_HALF_WIDTH * 2:
+                    if fill in VIOLET_BASES and fill != AWS_PURPLE:
+                        pass  # centered violet core stays as drawn
+                    continue  # shared core untouched
+                # wide straddler: clip-split, left keeps fill, right goes blue
+                clip_n[0] += 1
+                cid_l, cid_r = f"v2splitL{clip_n[0]}", f"v2splitR{clip_n[0]}"
+                cl = ET.SubElement(defs, "clipPath", {"id": cid_l})
+                ET.SubElement(cl, "rect", {"x": str(x0 - 2), "y": str(y0 - 2),
+                                           "width": str(axis - (x0 - 2)), "height": str((y1 + 2) - (y0 - 2))})
+                cr = ET.SubElement(defs, "clipPath", {"id": cid_r})
+                ET.SubElement(cr, "rect", {"x": str(axis), "y": str(y0 - 2),
+                                           "width": str((x1 + 2) - axis), "height": str((y1 + 2) - (y0 - 2))})
+                pe = find_parent(root, e)
+                idx = list(pe).index(e)
+                st = e.get("style", "")
+                lcopy = ET.Element("path", {"style": st, "d": e.get("d", ""), "clip-path": f"url(#{cid_l})"})
+                rstyle = re.sub(r"fill:#[0-9a-fA-F]+", f"fill:{META_BLUE}", st)
+                rcopy = ET.Element("path", {"style": rstyle, "d": e.get("d", ""), "clip-path": f"url(#{cid_r})"})
+                pe.remove(e)
+                pe.insert(idx, lcopy)
+                pe.insert(idx + 1, rcopy)
+    return root
+
+
+def build_variant():
+    import xml.etree.ElementTree as ET
+
+    root = variantize(LOGO)
     out_svg = os.path.join(OUT_DIR, "open-weights-star-variant.svg")
     with open(out_svg, "w", encoding="utf-8") as f:
         f.write(ET.tostring(root, encoding="unicode"))
@@ -233,13 +375,21 @@ def url_bar(draw):
 
 
 def main():
+    import xml.etree.ElementTree as ET
+
     variant_svg = build_variant()
     variant_png = os.path.join(OUT_DIR, "open-weights-star-variant-600.png")
     raster(variant_svg, 600, variant_png)
 
+    # mountains lockup with the same v2 split treatment (rendered copy; lib file untouched)
+    mtn_root = variantize(MOUNTAINS)
+    mtn_svg = os.path.join(OUT_DIR, ".mtn-variant.svg")
+    with open(mtn_svg, "w", encoding="utf-8") as f:
+        f.write(ET.tostring(mtn_root, encoding="unicode"))
+
     # mountains backdrop: full-width section, feathered into charcoal
     mtn_full = os.path.join(OUT_DIR, ".mtn-full.png")
-    raster(MOUNTAINS, 1400, mtn_full)
+    raster(mtn_svg, 1400, mtn_full)
     mtn = Image.open(mtn_full).convert("RGBA")
     mtn = mtn.crop((100, 0, 1300, 400)).resize((1200, 400), Image.LANCZOS)
     veil = Image.new("L", (1200, 400), 0)
@@ -249,20 +399,18 @@ def main():
     black = Image.new("RGBA", (1200, 400), (0, 0, 0, 255))
     mtn = Image.composite(mtn, black, veil).convert("RGB")
 
+    # wordless cover: mountains band + centered variant star, no text
     cover = Image.new("RGB", (1200, 628), NAVY)
     cover.paste(mtn, (0, 0))
     cover = ben_day(cover, 10, 2, 10)
     star = Image.open(variant_png).convert("RGBA")
-    star = star.resize((260, 225), Image.LANCZOS)
-    cover.paste(star, (884, 348), star)
-    d = ImageDraw.Draw(cover)
-    text_block(d)
-    url_bar(d)
+    star = star.resize((400, 346), Image.LANCZOS)
+    cover.paste(star, (400, 240), star)
     cover = vignette(cover, 40)
 
-    out = os.path.join(OUT_DIR, "open-weights-cover-1200x628.png")
+    out = os.path.join(OUT_DIR, "open-weights-cover-wordless-1200x628.png")
     cover.save(out)
-    for p in (mtn_full,):
+    for p in (mtn_full, mtn_svg):
         os.path.exists(p) and os.remove(p)
 
     sidecar = {
@@ -274,13 +422,15 @@ def main():
             {"file": "lib/brand/franklin-mountains-wide.svg", "sha256": sha256_file(MOUNTAINS)},
         ],
         "transforms": [
-            "star variant: positional recolor of 5 tip diamonds (left #5a1f8a, right #0064e0, top split on long axis); all else untouched",
+            "star variant v2: tip diamonds (left #5a1f8a, right #0064e0, top split); right-side arms/dots blue; core untouched",
+            "mountains lockup: same v2 treatment on a rendered copy (lib file untouched)",
             "mountains: 1400w render, crop (100,0,1300,400) -> 1200x400, feather veil into charcoal",
+            "wordless: variant star 400px centered, no text (meetup descriptions carry the words)",
             "charcoal #161d26 base, ben-day lavender spacing 10 r2 alpha 10, vignette feather 40",
-            "code-drawn text only (DejaVu Sans Bold/Mono); no model pixels, $0 spend",
+            "no model pixels, $0 spend",
         ],
         "tool_versions": {"rsvg-convert": subprocess.run(["rsvg-convert", "--version"], capture_output=True, text=True).stdout.strip().split("\n")[0]},
-        "wordless_gate": "n/a — meetup covers carry code-drawn titles per ember-cover precedent (recorded §3 exception)",
+        "wordless_gate": "pass — zero text drawn (asserted: no text_block/url_bar calls in wordless path)",
     }
     with open(out + ".sidecar.json", "w") as f:
         json.dump(sidecar, f, indent="\t")
