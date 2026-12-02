@@ -50,7 +50,15 @@
 }
 
 @media (max-width: 480px) {
-	/* stacked footer: left row wraps to two 44px rows, then weather, then version */
+	/* compact stacked footer: measured 193.64px at 375px before this change,
+	   now about 156px (one 44px left row, 44px weather row, version line) */
+	.cdn-footer-spacer {
+		height: 156px;
+	}
+}
+
+@media (max-width: 359px) {
+	/* very narrow screens (about 320px): taller reserve, the footer wraps more */
 	.cdn-footer-spacer {
 		height: 200px;
 	}
@@ -737,6 +745,8 @@
    wraps inside its own row, then weather, then version. */
 @media (max-width: 480px) {
 	.cdn-footer {
+		padding-top: 4px;
+		padding-bottom: 4px;
 		padding-left: var(--cdn-space-sm, 8px);
 		padding-right: var(--cdn-space-sm, 8px);
 	}
@@ -748,7 +758,7 @@
 			"left"
 			"weather"
 			"version";
-		gap: 8px;
+		gap: 4px;
 		align-items: center;
 		justify-items: center;
 	}
@@ -756,8 +766,18 @@
 	.cdn-footer-left {
 		grid-area: left;
 		justify-content: center;
-		gap: 4px 12px;
+		gap: 4px 8px;
 		width: 100%;
+	}
+
+	/* ASL handshapes shrink to 22px. The 44px button stays the touch target. */
+	.cdn-footer-asl-pill {
+		padding: 1px 5px;
+	}
+
+	.cdn-footer-asl-hand {
+		width: 22px;
+		height: 22px;
 	}
 
 	.cdn-footer-weather {

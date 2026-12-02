@@ -95,11 +95,27 @@ describe("footer stylesheet contracts", () => {
 		expect(block(css, ".cdn-footer-asl-plain")).toContain("display: none");
 	});
 
-	it("reserves a taller spacer on mobile than on desktop", () => {
+	it("reserves a compact spacer on mobile and a taller one on very narrow screens", () => {
 		expect(block(css, ".cdn-footer-spacer")).toContain("height: 72px");
 		const mobile = mediaBlock(css, "(max-width: 480px)");
 		expect(mobile).toContain(".cdn-footer-spacer");
-		expect(mobile).toContain("height: 200px");
+		expect(mobile).toContain("height: 156px");
+		const narrow = mediaBlock(css, "(max-width: 359px)");
+		expect(narrow).toContain(".cdn-footer-spacer");
+		expect(narrow).toContain("height: 200px");
+	});
+
+	it("shrinks the ASL handshape images to 22px on mobile", () => {
+		const mobile = mediaBlock(css, "(max-width: 480px)");
+		expect(mobile).toContain(".cdn-footer-asl-hand");
+		expect(mobile).toContain("width: 22px");
+		expect(mobile).toContain("height: 22px");
+		expect(block(css, ".cdn-footer-asl-hand")).toContain("width: 30px");
+	});
+
+	it("keeps the 44px ASL button target on mobile after shrinking the hands", () => {
+		expect(block(css, ".cdn-footer-asl")).toContain("min-height: 44px");
+		expect(block(css, ".cdn-footer-asl")).toContain("min-width: 44px");
 	});
 
 	it("stacks the mobile footer in a single-column grid that wraps the left group", () => {
