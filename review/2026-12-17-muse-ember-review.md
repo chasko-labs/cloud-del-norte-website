@@ -9,12 +9,10 @@ this doc is the visual review. everything pending lives here: images, copy, gaps
 
 brand core: charcoal #161d26, orange <=15%, wordless, PIL compositing with sidecars.
 
-the 2–3 buddy figures below are EVIDENCE, not brand art: they are real buddy cat photos/renders at non-brand sizes and aspects, with no charcoal framing. they are LINKED at fixed-commit raw urls, NOT copied into this repo. no local copy was made.
+the buddy figures in sections 1–3 are EVIDENCE, not brand art: real buddy photos/renders at non-brand sizes, no charcoal framing, LINKED at fixed-commit raw urls, not copied. the FINISHED brand art is section 4: local webp files built by `scripts/compose-ember-dec-17-hero.py` from text-free crops of those figures (crop rects in each sidecar), easyocr wordless gate passed, one sidecar per file.
 
 fixed commit: c8ab052c195fabe7f5b449d6d15e5ce76fa86dc5 (meta-ember-make-my-cat, origin mainline at time of writing).
 remote: https://github.com/chasko-labs/meta-ember-make-my-cat.git (private).
-
-brand hero/flyer/social art (charcoal, wordless, PIL + sidecars) is still open — recorded as unresolved.
 
 ## 1. buddy figure — nine article scenes (illustrious xl v2.0 picks)
 
@@ -34,7 +32,14 @@ brand hero/flyer/social art (charcoal, wordless, PIL + sidecars) is still open �
 
 1040x534 native. single-subject render used in the buddy writeup. linked only.
 
-## 4. real buddy figures (traced)
+## 4. finished brand art (shipped, wordless-gated)
+
+- hero: `review/ember-dec-17-2026/ember-dec-17-2026-hero-1000x420.webp` (1000x420, 45,670 bytes) + sidecar. source: hero.jpg middle band, charcoal vignette, lavender dots.
+- strip: `review/ember-dec-17-2026/ember-dec-17-2026-strip-1584x340.webp` (1584x340, 3x520 panels + 12px dividers) + sidecar. left to right: photo buddy (selected.jpg), drawn buddy (treat.jpg), judged triptych (hero.jpg).
+- arc: the cat as photographed, the cat as drawn, the cat as judged.
+- build: `/tmp/wsimg-venv/bin/python scripts/compose-ember-dec-17-hero.py`. byte counts and sha256 in the sidecars.
+
+## 5. real buddy figures (traced)
 
 - judged: 1,752 restyle pictures (d0.45 + d0.45-id, 876 each). source: muse-code-run/example-run/RUN.md.
 - keep: 191 of 1,752 (d0.45 70, d0.45-id 121). source: muse-code-run/example-run/RUN.md + keep-muse.txt.
@@ -44,7 +49,7 @@ brand hero/flyer/social art (charcoal, wordless, PIL + sidecars) is still open �
 - run envelope: SHARDS 16, MAX_STEPS 30, SPEND_STOP_USD 1.40, WALL_LIMIT_SECS 5400; capacity = SHARDS+1 = 17; retry backoff 2000/4000/30. source: muse-code-run/run.sh.
 - scorecard: RULES.md 7-point buddy scorecard + keep() FIELD_POINT/PIC_SCHEMA coupling; audit.py recomputes keep. source: muse-code-run/RULES.md + pipeline.py + audit.py.
 
-## 5. seo + page copy
+## 6. seo + page copy
 
 - seo title (58 chars): muse ember + wonder 16-subagent build night dec 17
 - meta (157 chars): join cloud del norte dec 17, 5:30pm mt: fan out 16 muse ember workers live — photo sort + rust port. beginners welcome, bring laptop, leave with lab pack.
@@ -52,27 +57,26 @@ brand hero/flyer/social art (charcoal, wordless, PIL + sidecars) is still open �
 - h1: muse ember + wonder: 16-subagent build night in santa fe (dec 17, 2026)
 - internal links: january step functions, february agentic ai.
 
-## 6. agenda (90 min)
+## 7. agenda (90 min)
 
 - 0–10 setup + key check; 10–20 cookbook pattern + mapping; 20–35 RULES.md + keep(); 35–50 sample run; 50–65 SHARDS=4 full run; 65–75 costing + limits; 75–90 homework + close. full detail in docs/specs/2026-12-17-muse-ember-meetup.md.
 
-## 7. email
+## 8. email
 
 subject: dec 17: muse ember + wonder 16-subagent build night (live photo sort + rust port)
 
 body: join cloud del norte thu dec 17, 5:30-7pm mt for a 16-subagent build night: wonder plans, ember executes — live photo sort + rust port, plus the real buddy run (1,752 pics judged, 191 kept, $0.83). bring laptop + meta api key, leave with the lab pack. virtual-first; room + rsvp links land when the event id lands. beginners welcome.
 
-## 8. social
+## 9. social
 
 linkedin: santa fe devs: dec 17 5:30pm mt build night — wonder fans out 16 ember workers live (photo sort + rust port), then you run it on your own photos. receipts: 1,752 judged, 191 kept, $0.83. bring laptop + key. rsvp: meetup.com/clouddelnorte
 
 x: dec 17 5:30pm mt: muse ember + wonder 16-subagent build night. wonder plans, 16 embers execute — live. 1,752 pics / 191 keepers / $0.83 receipts. rsvp meetup.com/clouddelnorte
 
-## 9. gaps (do not quote on stage until closed)
+## 10. gaps (do not quote on stage until closed)
 
 - meet room url pending — no joinUrl. vanity slug ember-dec-17-2026 reserved.
 - meetup event id pending — placeholder eventlink; blocks data.ts entry.
-- brand hero/flyer/social art not composited (charcoal #161d26, orange <=15%, wordless, PIL + sidecars).
-- corpus scope synthesis unavailable — comparison sets derive from cookbook + buddy + branch only.
-- no live ember fan-out / lab-pack dry run this session: MODEL_API_KEY absent, so no new model calls were made; all figures above are traced from existing data.
+- lab pack ships without a photo shard: the camera roll is private and the restyle renders were never committed, so there is no public-safe 32-photo set. attendees bring their own photos (labs/ember-photo-sort/SHARD.md); the replay bundle covers keyless attendees.
+- no live ember fan-out / lab-pack dry run this session: MODEL_API_KEY absent, so no new model calls were made; triage.py is verified by compile + gate logic only.
 - no live rsvp/attendance counts inspected.

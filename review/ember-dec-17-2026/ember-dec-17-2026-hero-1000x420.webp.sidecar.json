@@ -1,0 +1,43 @@
+{
+	"output": "ember-dec-17-2026-hero-1000x420.webp",
+	"sha256": "52df7301dd02e6845ae3b94022754961ed4f9e51f87b7abe04c4abd8c5d7f31b",
+	"bytes": 45670,
+	"sources": [
+		{
+			"repo": "chasko-labs/meta-ember-make-my-cat",
+			"commit": "c8ab052c195fabe7f5b449d6d15e5ce76fa86dc5",
+			"file": "docs/img/hero.jpg",
+			"sha256": "4786b261fadad8663eefebca948b2e1c0b7d0d59d4da87657ffccd4fc2dfc0a5"
+		},
+		{
+			"repo": "chasko-labs/meta-ember-make-my-cat",
+			"commit": "c8ab052c195fabe7f5b449d6d15e5ce76fa86dc5",
+			"file": "docs/img/selected.jpg",
+			"sha256": "d1c5b211c6b7107f85b96f68c261207cfbe807a367f45807664c1383d43ec355"
+		},
+		{
+			"repo": "chasko-labs/meta-ember-make-my-cat",
+			"commit": "c8ab052c195fabe7f5b449d6d15e5ce76fa86dc5",
+			"file": "docs/img/treat.jpg",
+			"sha256": "c54c5ea17d9204ae9a56f1c8f8f699665369f15c014f7121dd2402dd8d7f9923"
+		},
+		{
+			"repo": "chasko-labs/meta-ember-make-my-cat",
+			"commit": "c8ab052c195fabe7f5b449d6d15e5ce76fa86dc5",
+			"file": "docs/img/hero.jpg",
+			"sha256": "4786b261fadad8663eefebca948b2e1c0b7d0d59d4da87657ffccd4fc2dfc0a5"
+		}
+	],
+	"transforms": [
+		"fixed text-free crop hero.jpg (130,72,1130,492), no resize",
+		"charcoal vignette feather 50",
+		"ben-day lavender spacing 10 r2 alpha 18",
+		"webp q85 method 6"
+	],
+	"tool_versions": {
+		"python": "3.12.3",
+		"PIL": "12.2.0",
+		"easyocr": "1.7.2"
+	},
+	"wordless_gate": "easyocr en, confidence > 0.3, pass = no alphanumeric"
+}

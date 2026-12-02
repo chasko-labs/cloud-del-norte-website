@@ -64,5 +64,5 @@ run.sh, prompt.md, agents.py (ember-worker JSON), requirements.txt (pillow), RUL
 open gaps (do not quote on stage until closed):
 - live meetup.com event id not created — placeholder url used. blocks data.ts entry.
 - google meet room url not created — no joinUrl until it lands. vanity slug ember-dec-17-2026 reserved.
-- corpus scope synthesis (prior result 3) unavailable — comparison sets above derive only from cookbook + buddy + branch; corpus takeaways ungrounded.
+- lab pack ships without a photo shard (camera roll private, restyle renders uncommitted); replay bundle + attendee photos cover it.
 - no live rsvp/attendance counts inspected.
