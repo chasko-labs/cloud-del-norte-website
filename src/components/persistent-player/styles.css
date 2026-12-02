@@ -442,38 +442,56 @@ a.cdn-pp__label--donate:focus-visible {
 /* skip — light mode: completely borderless ghost. icon in warm muted brown,
    part of the typographic flow rather than a distinct UI control.
    dark mode: station-tinted border retained for legibility on navy. */
+/* next station — a labeled button in both themes. light mode: solid dark ink
+   fill with cream text (about 15:1). dark mode: solid off-white fill with navy
+   text (about 18:1). the visible word "next" is the label; the aria-label on
+   the element keeps the accessible name "next station". */
 .cdn-pp__btn--skip {
 	flex-shrink: 0;
-	width: 28px;
-	height: 28px;
-	border-radius: 6px;
-	border: none;
-	background: transparent;
-	color: rgba(139, 90, 43, 0.82);
-	font-size: 0.85rem;
+	height: 36px;
+	min-width: 60px;
+	padding: 0 10px;
+	gap: 4px;
+	border-radius: 8px;
+	border: 2px solid #2c1a0e;
+	background: #2c1a0e;
+	color: #fff8ec;
+	font-family: inherit;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+.cdn-pp__skip-label {
+	line-height: 1;
 }
 
 .awsui-dark-mode .cdn-pp__btn--skip {
-	border: 1px solid rgba(var(--station-primary-mode-rgb, 144, 96, 240), 0.22);
-	background: rgba(var(--station-primary-mode-rgb, 144, 96, 240), 0.06);
-	color: rgba(240, 240, 240, 0.88);
+	border: 2px solid #f5f5f5;
+	background: #f5f5f5;
+	color: #0a0c14;
 }
 
 .cdn-pp__btn--skip:hover {
-	background: rgba(var(--station-primary-mode-rgb, 144, 96, 240), 0.14);
-	border-color: rgba(var(--station-primary-mode-rgb, 144, 96, 240), 0.42);
-	transform: translateX(1px) scale(1.08);
+	background: #4a2c14;
+	border-color: #4a2c14;
+	transform: translateX(1px) scale(1.04);
 }
 
-:root:not(.awsui-dark-mode) .cdn-pp__btn--skip:hover {
-	background: rgba(139, 90, 43, 0.07);
-	border-color: transparent;
-	color: rgba(139, 90, 43, 0.75);
+.awsui-dark-mode .cdn-pp__btn--skip:hover {
+	background: #ffffff;
+	border-color: #ffffff;
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
 }
 
 .cdn-pp__btn--skip:focus-visible {
-	outline: 2px solid var(--station-primary-mode, var(--cdn-violet, #9060f0));
-	outline-offset: 2px;
+	outline: 3px solid #1a0f06;
+	outline-offset: 3px;
+}
+
+.awsui-dark-mode .cdn-pp__btn--skip:focus-visible {
+	outline: 3px solid #ffd54a;
+	outline-offset: 3px;
 }
 
 .cdn-pp__skip-wrap {
@@ -481,8 +499,8 @@ a.cdn-pp__label--donate:focus-visible {
 	flex-direction: column;
 	align-items: center;
 	flex-shrink: 0;
-	min-width: 2.5rem;
-	gap: 2px;
+	min-width: 0;
+	gap: 3px;
 	/* opaque backing so skip button + next-station name are clearly visible
 	   above the player slot gradient (Wave 13 fix) */
 	background: var(--cdn-glass-bg-strong, rgba(237, 229, 212, 0.85));
@@ -496,12 +514,79 @@ a.cdn-pp__label--donate:focus-visible {
 	background: rgba(10, 12, 20, 0.85);
 }
 
+/* next-station name under the button. light: full-strength ink on cream.
+   dark: near-white on navy. 11px is the floor for this hint. */
 .cdn-pp__next-hint {
-	font-size: 9px;
-	letter-spacing: 0.08em;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
 	white-space: nowrap;
-	opacity: 0.85;
-	color: var(--station-primary-mode, var(--cdn-violet, #9060f0));
+	opacity: 1;
+	color: #2c1a0e;
+}
+
+.awsui-dark-mode .cdn-pp__next-hint {
+	color: #f0f0f0;
+}
+
+/* volume — mute toggle and level slider, after the play button. the slider
+   is a native range input so keyboard arrows and screen readers work without
+   extra code. touch targets: 36px button, 24px+ slider track height. */
+.cdn-pp__volume {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.cdn-pp__btn--mute {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	border: 1px solid rgba(139, 90, 43, 0.45);
+	background: rgba(237, 229, 212, 0.9);
+	color: #2c1a0e;
+}
+
+.awsui-dark-mode .cdn-pp__btn--mute {
+	border: 1px solid rgba(var(--station-primary-mode-rgb, 144, 96, 240), 0.5);
+	background: rgba(var(--station-primary-mode-rgb, 144, 96, 240), 0.1);
+	color: #f0f0f0;
+}
+
+.cdn-pp__btn--mute:hover {
+	background: #4a2c14;
+	border-color: #4a2c14;
+	color: #fff8ec;
+}
+
+.awsui-dark-mode .cdn-pp__btn--mute:hover {
+	background: #ffffff;
+	border-color: #ffffff;
+	color: #0a0c14;
+}
+
+.cdn-pp__btn--mute:focus-visible,
+.cdn-pp__volume-slider:focus-visible {
+	outline: 3px solid #1a0f06;
+	outline-offset: 3px;
+}
+
+.awsui-dark-mode .cdn-pp__btn--mute:focus-visible,
+.awsui-dark-mode .cdn-pp__volume-slider:focus-visible {
+	outline: 3px solid #ffd54a;
+}
+
+.cdn-pp__volume-slider {
+	width: 72px;
+	height: 24px;
+	margin: 0;
+	cursor: pointer;
+	accent-color: var(--station-primary-mode, #2c1a0e);
+}
+
+.cdn-pp__volume-slider:focus-visible {
+	outline-offset: 2px;
 }
 
 /* seek — 15s rewind/ff for podcasts.
@@ -1023,5 +1108,22 @@ body.cdn-stream-playing .cdn-pp__sigil {
 @media (prefers-reduced-motion: reduce) {
 	.cdn-pp__sub [class*="awsui_spinner"] {
 		display: none;
+	}
+}
+
+/* narrow phones (375px): the meta column keeps the station name, so the
+   volume slider and the next label shrink instead of pushing past the edge. */
+@media (max-width: 600px) {
+	.cdn-pp__btn--skip {
+		min-width: 52px;
+		height: 36px;
+		min-height: 36px;
+		padding: 0 8px;
+	}
+	.cdn-pp__volume-slider {
+		width: 52px;
+	}
+	.cdn-pp__volume {
+		gap: 4px;
 	}
 }
