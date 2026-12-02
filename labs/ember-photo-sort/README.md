@@ -1,7 +1,8 @@
 # lab: ember photo sort (dec 17 meetup hands-on)
 
-Sort your own photo library the buddy way: wonder plans once, ember workers
-judge in parallel, deterministic gates decide what trains.
+Sort your own photo library the buddy way: a fixed partition splits the
+library, ember workers judge every shard in parallel, deterministic gates
+decide what trains.
 
 ## setup (10 min)
 

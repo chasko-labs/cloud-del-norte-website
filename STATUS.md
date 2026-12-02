@@ -57,3 +57,9 @@ created and replaced
 - the spark + claude bedrock framing was fiction: the real work is muse ember + meta api in meta-ember-make-my-cat (ember trains buddy, meta muse ember hackathon). spark specs, spark review doc, and 3 generated images deleted from the branch.
 - new specs docs/specs/2026-12-17-muse-ember-meetup.md + marketing, review doc with real buddy figures linked at fixed ember commit, listing retitled to ember workshop with slug ember-dec-17-2026.
 - still blocked: meetup.com event id, google meet room url. no live ember calls this session (no api key); brand hero/flyer/social compositing still open.
+
+## 2026-12-02 ember-only reframe + meet room wired
+- event is ember-only now: no coordinator talk on stage. focus is ember parallelism + price of ember. titles, seo, agenda, email, social, and lab readme rewritten around 16 parallel workers and the $0.24 ember slice (47 worker calls $0.05 + 227 pipeline calls $0.19 for 1,752 pics). traced ledgers in replay/ + comparisons/ untouched.
+- meet room live: thu dec 17 6:15-7:45pm mt, https://meet.google.com/dok-ondc-cxa. data.ts entry moved to 18:15 + joinUrl. redirect function maps /ember-dec-17-2026 to the room (function redeploy still pending).
+- still blocked: meetup.com event id, redirect function publish. no live model calls (no key); triage.py verified by compile + gate logic only.
+- verification: biome clean, npm run build exit 0, full suite 122 files / 1109 passed / 3 skipped under node 24 (default node 20.18 hits an unrelated ESM error in html-encoding-sniffer; pre-push already pins node 24).
