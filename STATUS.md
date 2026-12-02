@@ -63,4 +63,8 @@ created and replaced
 - meet room live: thu dec 17 6:15-7:45pm mt, https://meet.google.com/dok-ondc-cxa. data.ts entry moved to 18:15 + joinUrl. redirect function maps /ember-dec-17-2026 to the room (function redeploy still pending).
 - still blocked: meetup.com event id. no live model calls (no key); triage.py verified by compile + gate logic only.
 - redirect function published live 2026-12-02 (update + publish, config reused). curl: /ember-dec-17-2026 302 to the meet room with and without trailing slash, existing sa-pro slug still 302s correctly. vanity link is safe to print.
+
+## 2026-12-02 open-weights cover + split star (branch agent/20261202-open-weights-cover, pr #587)
+- meetup cover 1200x628 for the open-weights event + star variant (left 2 points aws purple #5a1f8a, right 2 meta blue #0064e0, top split on its axis). all-local rsvg + PIL composition, no model pixels, sidecarred. facts doc in review/open-weights-brand-facts.md.
+- verification: biome clean, npm run build exit 0, cover visually reviewed against the checklist.
 - verification: biome clean, npm run build exit 0, full suite 122 files / 1109 passed / 3 skipped under node 24 (default node 20.18 hits an unrelated ESM error in html-encoding-sniffer; pre-push already pins node 24).
