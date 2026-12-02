@@ -1,0 +1,25 @@
+{
+	"output": "open-weights-cover-1200x628.png",
+	"sha256": "0a21a4593d7e0d84cf4a83651e131f5880c18faa3ac2a7f89d441cb9ee2014e6",
+	"bytes": 129551,
+	"sources": [
+		{
+			"file": "lib/brand/logo.svg",
+			"sha256": "cb1162a980336d0b22130e1691b4b8bfb68e84fe4c85ce06c7f33b07f7982fd7"
+		},
+		{
+			"file": "lib/brand/franklin-mountains-wide.svg",
+			"sha256": "79c189677fdbb26e8a30a87c9aed6e59575e91622502b34748902f533b8bfeae"
+		}
+	],
+	"transforms": [
+		"star variant: positional recolor of 5 tip diamonds (left #5a1f8a, right #0064e0, top split on long axis); all else untouched",
+		"mountains: 1400w render, crop (100,0,1300,400) -> 1200x400, feather veil into charcoal",
+		"charcoal #161d26 base, ben-day lavender spacing 10 r2 alpha 10, vignette feather 40",
+		"code-drawn text only (DejaVu Sans Bold/Mono); no model pixels, $0 spend"
+	],
+	"tool_versions": {
+		"rsvg-convert": "rsvg-convert version 2.58.0"
+	},
+	"wordless_gate": "n/a \u2014 meetup covers carry code-drawn titles per ember-cover precedent (recorded \u00a73 exception)"
+}
