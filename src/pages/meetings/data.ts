@@ -521,6 +521,20 @@ export const variationsData: meeting[] = [
 		durationMinutes: 180,
 	},
 	{
+		name: "Muse Spark + Claude on Bedrock: Live Build Night",
+		presenters: "Bryan Chasko",
+		happened: "false",
+		ondemand: "no",
+		eventlink: "https://www.meetup.com/clouddelnorte",
+		// dec 17 2026, 5:30 pm mt, 90 min, virtual-first.
+		// meet room + meetup event id still pending: no joinUrl or
+		// meetupRsvpUrl until those land. vanity slug will be
+		// spark-dec-17-2026 once the room exists.
+		scheduledDate: "2026-12-17",
+		scheduledTime: "17:30",
+		durationMinutes: 90,
+	},
+	{
 		name: "Step by Step: Hands-On Building Software on AWS",
 		presenters: "Bryan Chasko",
 		happened: "false",
