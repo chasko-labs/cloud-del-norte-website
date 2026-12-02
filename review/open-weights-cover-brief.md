@@ -28,3 +28,29 @@ open (model may interpret): exact shades, textures, star glow, composition detai
 | ----- | ------ | ------------- | ------- |
 | 1 | 4 | 4 | four art-style variants (flat-vector 8/8, neon 7/8, cosmic 7/8, screen-print 6/8) |
 | 2 | 2 | 6 | chained refinements of flat-vector via previous_response_id (brandmark 8/8, tight 8/8) |
+
+## verdict on rounds 1-2 (human, 2026-12-02)
+all epic fails: every api image redrew the mark as a generic star. the spec was the failure, not the styles.
+round 3 changes two things: (1) the real mark + mountains lockup ride along as reference images,
+(2) the prompt carries the geometry spec below. wordless — no letters, no numbers.
+
+## reference quality gate (checked 2026-12-02 at full zoom)
+- lib/brand/logo.svg render (1000w): clean, exact, no gap.
+- lib/brand/franklin-mountains-wide.svg render (1400w): clean, exact, no gap.
+- example attaches (#1 ember, #2 towers) and all round 1-2 outputs: comparison targets only, never inputs.
+
+## star anatomy spec (what earlier prompts got wrong)
+not a plain five-point star. five elongated purple kite diamonds, one at each tip, each carrying a small
+cream four-point sparkle. between the tips, thick cream angular chevron arms (bent bands) dotted with small
+lavender dots. small purple accents near the center, cream diamond medallion with a purple sparkle at the core.
+overall mostly cream with purple accents only at the tips. recolor rule: left two tip diamonds stay deep purple
+#5a1f8a; right two become bright meta blue #0064e0; top diamond splits vertically, left half purple, right half
+blue. every other element keeps its original color.
+
+## round 3 plan (4 calls, budget exhausts at 10)
+3 fresh generations (flat / neon / print) with references + anatomy spec, then 1 chained refinement of the best.
+
+## round 3 outcome (9/10 spent)
+flat 8/8, neon 8/8, print 7/8 (near-square and off-center). references + anatomy spec fixed the mark;
+the generator now reproduces the diamond/chevron/medallion construction instead of a generic star.
+1 call held for a chained refinement of the human's pick.
