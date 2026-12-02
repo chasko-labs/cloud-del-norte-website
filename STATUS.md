@@ -53,14 +53,7 @@ created and replaced
 - auth: false alarm. the script compared the csp string only, and repo `null` never equalled the cli's `None`
 - the script now compares the whole security and custom header config, with empty objects dropped, and prints the diff. `all --dry-run`: main, auth and awsug already in sync. a deliberate hsts change in a copy was reported as drift. no aws writes were needed
 
-## 2026-12-01 dec 17 muse spark meetup planned
-- decision: thu dec 17 2026 5:30-7:00 pm mt virtual-first, title two keys one laptop. no questions asked.
-- built docs/specs/2026-12-17-muse-spark-meetup.md (agenda, demos, rsvp, publish checklist) and docs/specs/2026-12-17-muse-spark-marketing.md (email, linkedin, x, meetup.com, flyer).
-- history used: 25 commits nov, sa pro series, csp hardening, build hygiene. spark 1.3 1m context standard 1.25/4.25.
-- blockers: meetup.com event id missing, spark pricing needs re-verify at showtime, no live rsvp counts.
-
-## 2026-12-01 dec 17 seo + images finalized
-- seo title: muse spark + claude bedrock live build night. meta 157 chars. primary keyword: muse spark claude bedrock live build. slug: spark-dec-17-2026. h1 + internal links to jan12 step functions, feb agentic ai, bedrock buffet.
-- competitors checked: tinkerers oc dec 9, agentic observability sea/sf, boulder claude dec 16, columbus ai eng, nyc builder nights, chicago claude on bedrock, chapel hill, athens. patterns copied: tool + outcome + format, duration + audience + takeaway + prep.
-- images in generated_images/: hero call_01a23317185c71abbf6e6395f5813646.jpg, flyer call_01a23315bd6a71d18acf92ac9a147a57.jpg, social call_01a23315bf0277fe887a08c6c447de51.jpg. alt text uses primary keyword. native 1920x1280, resize at build time.
-- spec files updated with seo copy + image refs. date confirmed thu dec 17 virtual-first. gaps: meetup.com event id still blocks data.ts entry, pricing re-verify, no ctr data.
+## 2026-12-01 dec 17 spark framing retired, ember reframe
+- the spark + claude bedrock framing was fiction: the real work is muse ember + meta api in meta-ember-make-my-cat (ember trains buddy, meta muse ember hackathon). spark specs, spark review doc, and 3 generated images deleted from the branch.
+- new specs docs/specs/2026-12-17-muse-ember-meetup.md + marketing, review doc with real buddy figures linked at fixed ember commit, listing retitled to ember workshop with slug ember-dec-17-2026.
+- still blocked: meetup.com event id, google meet room url. no live ember calls this session (no api key); brand hero/flyer/social compositing still open.

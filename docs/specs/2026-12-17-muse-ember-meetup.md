@@ -6,7 +6,7 @@ meta (157 chars): join cloud del norte dec 17, 5:30pm mt: fan out 16 muse ember 
 slug: ember-dec-17-2026
 primary keyword: muse ember wonder subagent build night
 h1: muse ember + wonder: 16-subagent build night in santa fe (dec 17, 2026)
-internal links: continue to january durable execution with step functions meetup; preview february agentic ai patterns session; background reading in bedrock buffet guide.
+internal links: continue to january durable execution with step functions meetup; preview february agentic ai patterns session.
 
 date/time: thursday, december 17, 2026, 5:30–7:00 pm mt (america/denver). doors and virtual lobby open at 5:20 pm mt.
 

@@ -50,7 +50,7 @@ brand hero/flyer/social art (charcoal, wordless, PIL + sidecars) is still open â
 - meta (157 chars): join cloud del norte dec 17, 5:30pm mt: fan out 16 muse ember workers live â€” photo sort + rust port. beginners welcome, bring laptop, leave with lab pack.
 - primary keyword: muse ember wonder subagent build night. slug: ember-dec-17-2026 (replaces spark-dec-17-2026).
 - h1: muse ember + wonder: 16-subagent build night in santa fe (dec 17, 2026)
-- internal links: january step functions, february agentic ai, bedrock buffet guide.
+- internal links: january step functions, february agentic ai.
 
 ## 6. agenda (90 min)
 
