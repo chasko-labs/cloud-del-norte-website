@@ -28,6 +28,7 @@ open (model may interpret): exact shades, textures, star glow, composition detai
 | ----- | ------ | ------------- | ------- |
 | 1 | 4 | 4 | four art-style variants (flat-vector 8/8, neon 7/8, cosmic 7/8, screen-print 6/8) |
 | 2 | 2 | 6 | chained refinements of flat-vector via previous_response_id (brandmark 8/8, tight 8/8) |
+| 4 | 1 | 10 | kaiju concept with real references and anatomy spec; budget exhausted |
 
 ## verdict on rounds 1-2 (human, 2026-12-02)
 all epic fails: every api image redrew the mark as a generic star. the spec was the failure, not the styles.
