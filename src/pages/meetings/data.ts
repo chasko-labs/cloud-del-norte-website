@@ -521,18 +521,18 @@ export const variationsData: meeting[] = [
 		durationMinutes: 180,
 	},
 	{
-		name: "Muse Ember + Wonder: 16-Subagent Build Night (Live Photo Sort + Rust Port)",
+		name: "Muse Ember Build Night: 16 Parallel Workers Sort Photos Live",
 		presenters: "Bryan Chasko",
 		happened: "false",
 		ondemand: "no",
 		eventlink: "https://www.meetup.com/clouddelnorte",
-		// dec 17 2026, 5:30 pm mt, 90 min, virtual-first ember workshop.
-		// meet room + meetup event id still pending: no joinUrl or
-		// meetupRsvpUrl until those land. vanity slug will be
-		// ember-dec-17-2026 once the room exists.
+		// dec 17 2026, 6:15 pm mt, 90 min, virtual-first ember workshop.
+		// meet room live (joinUrl below + vanity slug ember-dec-17-2026).
+		// meetup event id still pending: no meetupRsvpUrl until it lands.
 		scheduledDate: "2026-12-17",
-		scheduledTime: "17:30",
+		scheduledTime: "18:15",
 		durationMinutes: 90,
+		joinUrl: "https://meet.google.com/dok-ondc-cxa",
 	},
 	{
 		name: "Step by Step: Hands-On Building Software on AWS",
