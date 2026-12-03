@@ -535,14 +535,14 @@ export const variationsData: meeting[] = [
 		joinUrl: "https://meet.google.com/dok-ondc-cxa",
 	},
 	{
-		name: "Open Weights: Meta Muse Spark Open, Amazon Ergo, + Smaller AI Models",
+		name: "Open (Heavy)Weights: Meta Muse Spark Open, Amazon Ergo, + Smaller AI Models",
 		presenters: "Bryan Chasko",
 		happened: "false",
 		ondemand: "no",
-		eventlink: "https://www.meetup.com/clouddelnorte",
+		eventlink: "https://www.meetup.com/clouddelnorte/events/317680919",
+		meetupRsvpUrl: "https://www.meetup.com/clouddelnorte/events/317680919/",
 		// sat dec 26 2026, 6:30 pm mt, 60 min, virtual-first open-weights session.
 		// meet room live (joinUrl below + vanity slug open-weights-dec-26-2026).
-		// meetup event id still pending: no meetupRsvpUrl until it lands.
 		scheduledDate: "2026-12-26",
 		scheduledTime: "18:30",
 		durationMinutes: 60,
