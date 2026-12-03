@@ -75,3 +75,28 @@ describe("Footer — wave 70c always-on architecture", () => {
 		// Footer no longer insets — it spans full width under panels
 	});
 });
+
+describe("Footer — ASL clock placement", () => {
+	it("places the ASL clock directly after the El Paso clock in DOM order", () => {
+		const { container } = renderFooter();
+		const left = container.querySelector(".cdn-footer-left");
+		expect(left).not.toBeNull();
+		const children = Array.from(left?.children ?? []);
+		const military = screen.getByLabelText("current time in el paso");
+		const asl = screen.getByRole("button", {
+			name: /time in el paso \d{2}:\d{2}/,
+		});
+		expect(children[0]).toBe(military);
+		expect(children[1]).toBe(asl);
+		expect(
+			military.compareDocumentPosition(asl) & Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
+	});
+
+	it("keeps the ASL clock inside the footer left group, before the weather", () => {
+		const { container } = renderFooter();
+		const asl = container.querySelector(".cdn-footer-asl");
+		expect(asl?.closest(".cdn-footer-left")).not.toBeNull();
+		expect(asl?.closest(".cdn-footer-weather")).toBeNull();
+	});
+});

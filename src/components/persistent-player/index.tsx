@@ -117,6 +117,35 @@ const STREAM_AUTO_RETRY_MS = 3_000;
  */
 type StreamHealth = "ok" | "retrying" | "failed";
 
+/** speaker glyph for the mute button. waves show audible output, a cross
+ *  shows muted. inline svg so no new icon file is needed. */
+function SpeakerIcon({ muted }: { muted: boolean }) {
+	return (
+		<svg
+			aria-hidden="true"
+			focusable="false"
+			width="18"
+			height="18"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d="M3 9h4l5-4v14l-5-4H3z" />
+			{muted ? (
+				<path d="M16 9l6 6M22 9l-6 6" />
+			) : (
+				<>
+					<path d="M16 9a4 4 0 0 1 0 6" />
+					<path d="M18.5 6.5a8 8 0 0 1 0 11" />
+				</>
+			)}
+		</svg>
+	);
+}
+
 function PersistentPlayerBar({
 	state,
 	autoplay,
@@ -208,6 +237,44 @@ function PersistentPlayerBar({
 
 	const streamDef = STREAMS.find((s) => s.key === state.stationKey) ?? null;
 	const isPodcast = streamDef?.type === "podcast";
+	// the <audio> element is keyed on station type, so a radio/podcast flip
+	// mounts a new element. volume and mute are re-applied to it below.
+	const audioKey = isPodcast ? "podcast" : "radio";
+
+	// volume + mute. default is full volume and unmuted. invariant: a zero
+	// level always reads as muted, so the slider and the mute button agree.
+	const [volume, setVolume] = useState(1);
+	const [muted, setMuted] = useState(false);
+	// last non-zero level, restored when unmuting a player whose slider is at 0
+	const lastAudibleVolumeRef = useRef(1);
+
+	// push volume and mute onto the live element. re-runs when the element is
+	// recreated (audioKey), so a station or episode swap keeps the user's level.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: audioKey marks the element recreation; the body reads the current element
+	useEffect(() => {
+		const audio = audioRef.current;
+		if (!audio) return;
+		audio.volume = volume;
+		audio.muted = muted;
+	}, [audioKey, volume, muted]);
+
+	const handleVolumeChange = (next: number) => {
+		const level = Math.min(1, Math.max(0, next));
+		if (level > 0) lastAudibleVolumeRef.current = level;
+		setVolume(level);
+		setMuted(level === 0);
+	};
+
+	const handleToggleMute = () => {
+		if (!muted) {
+			setMuted(true);
+			return;
+		}
+		setVolume(volume === 0 ? lastAudibleVolumeRef.current : volume);
+		setMuted(false);
+	};
+	// the slider shows the audible level: 0 while muted
+	const sliderPercent = muted ? 0 : Math.round(volume * 100);
 
 	useEffect(() => {
 		streamDefRef.current = streamDef;
@@ -994,7 +1061,7 @@ function PersistentPlayerBar({
 		>
 			{/* biome-ignore lint/a11y/useMediaCaption: live radio stream — no caption track available */}
 			<audio
-				key={isPodcast ? "podcast" : "radio"}
+				key={audioKey}
 				ref={audioRef}
 				src={readyToLoad ? (rssAudioUrl ?? state.stationUrl) : undefined}
 				preload="none"
@@ -1012,6 +1079,9 @@ function PersistentPlayerBar({
 					title="next station"
 				>
 					{isPodcast ? <NextEpisodeIcon /> : <span aria-hidden="true">⏭</span>}
+					<span className="cdn-pp__skip-label" aria-hidden="true">
+						next
+					</span>
 				</button>
 				<span className="cdn-pp__next-hint" aria-hidden="true">
 					{(() => {
@@ -1239,6 +1309,31 @@ function PersistentPlayerBar({
 					{isPodcast ? <PodcastPlayIcon /> : <>&#9654;</>}
 				</button>
 			)}
+			<span className="cdn-pp__volume">
+				<button
+					type="button"
+					className="cdn-pp__btn cdn-pp__btn--mute"
+					onClick={handleToggleMute}
+					aria-label={muted ? "unmute" : "mute"}
+					title={muted ? "unmute" : "mute"}
+				>
+					<SpeakerIcon muted={muted} />
+				</button>
+				<input
+					type="range"
+					className="cdn-pp__volume-slider"
+					min={0}
+					max={100}
+					step={1}
+					value={sliderPercent}
+					onChange={(e) =>
+						handleVolumeChange(Number(e.currentTarget.value) / 100)
+					}
+					aria-label="volume"
+					aria-valuetext={muted ? "muted" : `${sliderPercent} percent`}
+					title="volume"
+				/>
+			</span>
 		</section>
 	);
 }
