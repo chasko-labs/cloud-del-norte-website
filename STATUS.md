@@ -4,7 +4,7 @@
 
 - branch `agent/20261202-ergo-ui-test`: added an el paso asl handshape clock beside the text clock, a meetup-linked countdown, a lighter and more compact responsive footer, an accessible volume slider and mute control, and a labeled high-contrast next button for light and dark modes
 - verification: `npx vitest run --maxWorkers=2` passed 1,155 tests with 3 skipped, `npx @biomejs/biome ci .` and `npm run build` exited 0. the default parallel `npm test` also passed once on this branch, but unrelated timing-sensitive tests flaked under host load. local browser checks at 320, 375, 768, and 1024 px in both themes found no horizontal overflow, all four asl images loaded, keyboard volume and mute worked, and next-button contrast was 15.77:1 light and 17.91:1 dark
-- not deployed. the original checkout's unrelated branch and uncommitted files were left untouched in an isolated worktree
+- deployed 2026-12-03: pr 588 shipped the ui with invalidation `IEJIHPTRW1DDMJ8NSKV1Q2MU0H`; pr 589 fixed the light-mode radio metadata contrast with invalidation `IBKNFVOOZH067AF96YSAW3DNM5`. the live site passes browser checks at 375, 768, and 1024 px in light and dark modes: no horizontal overflow, no console errors, working keyboard volume and mute, and 8.14:1 or better on the previously failing metadata text. the original checkout's unrelated branch and uncommitted files were left untouched in isolated worktrees
 
 ## 2026-11-30 sa pro workshop series
 
