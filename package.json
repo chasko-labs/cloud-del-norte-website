@@ -19,7 +19,7 @@
 		"lint": "biome lint src/",
 		"format": "biome format --write src/",
 		"format:check": "biome check src/",
-		"test": "vitest run",
+		"test": "vitest run --maxWorkers=2",
 		"test:watch": "vitest",
 		"test:ui": "vitest --ui",
 		"coverage": "vitest run --coverage",

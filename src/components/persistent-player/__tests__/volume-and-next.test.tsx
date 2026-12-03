@@ -14,7 +14,16 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+	afterAll,
+	afterEach,
+	beforeAll,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	vi,
+} from "vitest";
 import { LocaleProvider } from "../../../contexts/locale-context";
 import { savePlayerState } from "../../../lib/player-persist";
 import { STREAMS } from "../../../lib/streams-order";
@@ -48,6 +57,15 @@ class EventSourceMock {
 	close() {}
 }
 
+// keep one stub for the file; per-test unstubbing races station-swap effects
+beforeAll(() => {
+	vi.stubGlobal("EventSource", EventSourceMock);
+});
+
+afterAll(() => {
+	vi.unstubAllGlobals();
+});
+
 function getAudio(container: HTMLElement): HTMLAudioElement {
 	const audio = container.querySelector("audio");
 	if (!audio) throw new Error("player rendered no <audio> element");
@@ -68,14 +86,12 @@ describe("persistent player volume and mute", () => {
 			"fetch",
 			vi.fn(() => new Promise(() => {})),
 		);
-		vi.stubGlobal("EventSource", EventSourceMock);
 		vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
 	});
 
 	afterEach(() => {
-		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 		sessionStorage.clear();
 	});
@@ -206,14 +222,12 @@ describe("next station button", () => {
 			"fetch",
 			vi.fn(() => new Promise(() => {})),
 		);
-		vi.stubGlobal("EventSource", EventSourceMock);
 		vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
 	});
 
 	afterEach(() => {
-		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 		sessionStorage.clear();
 	});
