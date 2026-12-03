@@ -42,6 +42,12 @@ function renderPlayer() {
 	);
 }
 
+// jsdom has no EventSource. The stream metadata effect only needs these methods.
+class EventSourceMock {
+	addEventListener() {}
+	close() {}
+}
+
 function getAudio(container: HTMLElement): HTMLAudioElement {
 	const audio = container.querySelector("audio");
 	if (!audio) throw new Error("player rendered no <audio> element");
@@ -62,6 +68,7 @@ describe("persistent player volume and mute", () => {
 			"fetch",
 			vi.fn(() => new Promise(() => {})),
 		);
+		vi.stubGlobal("EventSource", EventSourceMock);
 		vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
@@ -199,6 +206,7 @@ describe("next station button", () => {
 			"fetch",
 			vi.fn(() => new Promise(() => {})),
 		);
+		vi.stubGlobal("EventSource", EventSourceMock);
 		vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 		vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
