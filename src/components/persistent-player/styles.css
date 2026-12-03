@@ -225,6 +225,12 @@ body.cdn-stream-playing .cdn-player-slot::before {
 	text-shadow: var(--cdn-text-shadow-dark, 0 1px 2px rgba(0, 0, 0, 0.65));
 }
 
+/* station colors can be pale in light mode. keep the label on ink there;
+   dark mode keeps the station hue above. */
+:root:not(.awsui-dark-mode) .cdn-pp__label {
+	color: #2c1a0e;
+}
+
 /* station label as donate link */
 a.cdn-pp__label--donate {
 	display: inline-flex;
@@ -275,6 +281,11 @@ a.cdn-pp__label--donate:focus-visible {
 	opacity: 0.75;
 	flex-shrink: 0;
 	white-space: nowrap;
+}
+
+:root:not(.awsui-dark-mode) .cdn-pp__label-donate {
+	color: #5a3a1e;
+	opacity: 1;
 }
 
 /* sub-row — track on line 2, geo on line 3; column on all widths */
@@ -359,6 +370,10 @@ a.cdn-pp__label--donate:focus-visible {
 	border-bottom-color: var(--station-primary-mode, var(--cdn-violet, #9060f0));
 }
 
+:root:not(.awsui-dark-mode) .cdn-pp__now-playing-link {
+	color: #4a2c14;
+}
+
 /* geo — city/region/country.
    light mode: muted brown — legible, harmonizes with cream.
    dark mode: station color at lower opacity for ambient tint. */
@@ -372,7 +387,7 @@ a.cdn-pp__label--donate:focus-visible {
 		monospace
 	);
 	font-size: var(--cdn-text-xs, 0.6875rem);
-	color: var(--cdn-color-text-low, #8a6a4e);
+	color: var(--cdn-color-text-medium, #5a3a1e);
 	opacity: 1;
 	letter-spacing: 0.02em;
 	overflow: hidden;
@@ -414,6 +429,12 @@ a.cdn-pp__label--donate:focus-visible {
 	max-width: 100%;
 	font-size: var(--cdn-text-sm, 0.75rem);
 	font-weight: var(--cdn-weight-semibold, 600);
+}
+
+:root:not(.awsui-dark-mode) .cdn-pp__eyebrow--warn,
+:root:not(.awsui-dark-mode) .cdn-pp__error-text {
+	color: #5a3a1e;
+	opacity: 1;
 }
 
 /* ==========================================================================

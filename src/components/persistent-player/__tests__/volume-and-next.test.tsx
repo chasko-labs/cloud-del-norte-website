@@ -268,5 +268,12 @@ describe("next station button", () => {
 			/\.awsui-dark-mode \.cdn-pp__btn--skip:focus-visible \{\s*outline: 3px solid #ffd54a/,
 		);
 		expect(css).toMatch(/\.cdn-pp__next-hint \{\s*font-size: 11px/);
+		// light mode metadata uses ink instead of pale station colors
+		expect(css).toMatch(
+			/:root:not\(\.awsui-dark-mode\) \.cdn-pp__label \{[^}]*color: #2c1a0e/,
+		);
+		expect(css).toMatch(
+			/\.cdn-pp__geo \{[^}]*color: var\(--cdn-color-text-medium, #5a3a1e\)/,
+		);
 	});
 });
