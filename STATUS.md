@@ -64,6 +64,10 @@ created and replaced
 - still blocked: meetup.com event id. no live model calls (no key); triage.py verified by compile + gate logic only.
 - redirect function published live 2026-12-02 (update + publish, config reused). curl: /ember-dec-17-2026 302 to the meet room with and without trailing slash, existing sa-pro slug still 302s correctly. vanity link is safe to print.
 
+## 2026-12-02 dec 26 open-weights listing + vanity redirect
+- sat dec 26 6:30-7:30pm mt, room https://meet.google.com/ypa-atft-gaf. data.ts entry added (18:30, 60 min, joinUrl). redirect /open-weights-dec-26-2026 published live and curl-verified (302, trailing slash too; ember slug unaffected).
+- still blocked: meetup.com event id for dec 26 (and dec 17). title: Open Weights: Meta Muse Spark Open, Amazon Ergo, + Smaller AI Models.
+
 ## 2026-12-02 open-weights cover + split star (branch agent/20261202-open-weights-cover, pr #587)
 - meetup cover 1200x628 for the open-weights event + star variant (left 2 points aws purple #5a1f8a, right 2 meta blue #0064e0, top split on its axis). all-local rsvg + PIL composition, no model pixels, sidecarred. facts doc in review/open-weights-brand-facts.md.
 - verification: biome clean, npm run build exit 0, cover visually reviewed against the checklist.
