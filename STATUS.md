@@ -3,7 +3,7 @@
 ## 2026-12-02 ergo harness ui evaluation
 
 - branch `agent/20261202-ergo-ui-test`: added an el paso asl handshape clock beside the text clock, a meetup-linked countdown, a lighter and more compact responsive footer, an accessible volume slider and mute control, and a labeled high-contrast next button for light and dark modes
-- verification: `npm test` passed 1,155 tests with 3 skipped, `npx @biomejs/biome ci .` and `npm run build` exited 0. local browser checks at 320, 375, 768, and 1024 px in both themes found no horizontal overflow, all four asl images loaded, keyboard volume and mute worked, and next-button contrast was 15.77:1 light and 17.91:1 dark
+- verification: `npx vitest run --maxWorkers=2` passed 1,155 tests with 3 skipped, `npx @biomejs/biome ci .` and `npm run build` exited 0. the default parallel `npm test` also passed once on this branch, but unrelated timing-sensitive tests flaked under host load. local browser checks at 320, 375, 768, and 1024 px in both themes found no horizontal overflow, all four asl images loaded, keyboard volume and mute worked, and next-button contrast was 15.77:1 light and 17.91:1 dark
 - not deployed. the original checkout's unrelated branch and uncommitted files were left untouched in an isolated worktree
 
 ## 2026-11-30 sa pro workshop series
