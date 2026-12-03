@@ -52,3 +52,19 @@ created and replaced
 - main: `infra/cloudfront-security-headers.main.json` still held the old 1782-char csp from before #366. removed it. the streams test that read it now checks `infra/cloudfront-functions/csp-allowlist.json`, the real source
 - auth: false alarm. the script compared the csp string only, and repo `null` never equalled the cli's `None`
 - the script now compares the whole security and custom header config, with empty objects dropped, and prints the diff. `all --dry-run`: main, auth and awsug already in sync. a deliberate hsts change in a copy was reported as drift. no aws writes were needed
+
+## 2026-12-01 dec 17 spark framing retired, ember reframe
+- the spark + claude bedrock framing was fiction: the real work is muse ember + meta api in meta-ember-make-my-cat (ember trains buddy, meta muse ember hackathon). spark specs, spark review doc, and 3 generated images deleted from the branch.
+- new specs docs/specs/2026-12-17-muse-ember-meetup.md + marketing, review doc with real buddy figures linked at fixed ember commit, listing retitled to ember workshop with slug ember-dec-17-2026.
+- still blocked: meetup.com event id, google meet room url. no live ember calls this session (no api key); brand hero/flyer/social compositing still open.
+
+## 2026-12-02 ember-only reframe + meet room wired
+- event is ember-only now: no coordinator talk on stage. focus is ember parallelism + price of ember. titles, seo, agenda, email, social, and lab readme rewritten around 16 parallel workers and the $0.24 ember slice (47 worker calls $0.05 + 227 pipeline calls $0.19 for 1,752 pics). traced ledgers in replay/ + comparisons/ untouched.
+- meet room live: thu dec 17 6:15-7:45pm mt, https://meet.google.com/dok-ondc-cxa. data.ts entry moved to 18:15 + joinUrl. redirect function maps /ember-dec-17-2026 to the room (function redeploy still pending).
+- still blocked: meetup.com event id. no live model calls (no key); triage.py verified by compile + gate logic only.
+- redirect function published live 2026-12-02 (update + publish, config reused). curl: /ember-dec-17-2026 302 to the meet room with and without trailing slash, existing sa-pro slug still 302s correctly. vanity link is safe to print.
+
+## 2026-12-02 open-weights cover + split star (branch agent/20261202-open-weights-cover, pr #587)
+- meetup cover 1200x628 for the open-weights event + star variant (left 2 points aws purple #5a1f8a, right 2 meta blue #0064e0, top split on its axis). all-local rsvg + PIL composition, no model pixels, sidecarred. facts doc in review/open-weights-brand-facts.md.
+- verification: biome clean, npm run build exit 0, cover visually reviewed against the checklist.
+- verification: biome clean, npm run build exit 0, full suite 122 files / 1109 passed / 3 skipped under node 24 (default node 20.18 hits an unrelated ESM error in html-encoding-sniffer; pre-push already pins node 24).

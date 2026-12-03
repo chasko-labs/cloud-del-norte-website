@@ -21,9 +21,10 @@ describe("splitMeetings", () => {
 		for (const m of upcoming) expect(past).not.toContain(m);
 	});
 
-	it("upcoming is only the six SA Pro sessions, soonest first", () => {
+	it("upcoming is ember plus the six SA Pro sessions, soonest first", () => {
 		const { upcoming } = splitMeetings(variationsData, NOW);
 		expect(upcoming.map((m) => m.scheduledDate)).toEqual([
+			"2026-12-17",
 			"2027-01-12",
 			"2027-01-19",
 			"2027-01-26",
