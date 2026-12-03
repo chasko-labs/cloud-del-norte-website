@@ -137,4 +137,28 @@ describe("footer stylesheet contracts", () => {
 		expect(tablet).toContain("minmax(0, auto) minmax(0, 1fr) auto");
 		expect(tablet).not.toMatch(/grid-template-columns:\s*\d+px/);
 	});
+
+	it("uses a light ASL pill with darkened hands in light mode", () => {
+		expect(block(css, ".cdn-footer-asl-pill")).toContain(
+			"rgba(250, 247, 240, 0.94)",
+		);
+		expect(block(css, ".cdn-footer-asl-hand")).toContain(
+			"filter: brightness(0.55)",
+		);
+	});
+
+	it("restores the dark ASL pill and unfiltered hands in dark mode", () => {
+		expect(block(css, ".awsui-dark-mode .cdn-footer-asl-pill")).toContain(
+			"#2b2d33",
+		);
+		expect(block(css, ".awsui-dark-mode .cdn-footer-asl-hand")).toContain(
+			"filter: none",
+		);
+	});
+
+	it("makes the version a touch-friendly bug-report button", () => {
+		expect(block(css, "button.cdn-version")).toContain("min-height: 44px");
+		expect(block(css, "button.cdn-version")).toContain("cursor: pointer");
+		expect(block(css, "button.cdn-version")).toContain("pointer-events: auto");
+	});
 });

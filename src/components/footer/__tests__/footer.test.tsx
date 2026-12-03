@@ -1,8 +1,9 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: MIT-0
 
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { AuthContext } from "../../../contexts/auth-context";
 import { LocaleProvider } from "../../../contexts/locale-context";
 import Footer from "../index";
 
@@ -18,9 +19,22 @@ vi.stubGlobal(
 
 function renderFooter() {
 	return render(
-		<LocaleProvider locale="us">
-			<Footer />
-		</LocaleProvider>,
+		<AuthContext.Provider
+			value={{
+				isAuthenticated: false,
+				idToken: null,
+				sub: null,
+				email: null,
+				name: null,
+				groups: [],
+				isModerator: false,
+				signOut: vi.fn(),
+			}}
+		>
+			<LocaleProvider locale="us">
+				<Footer />
+			</LocaleProvider>
+		</AuthContext.Provider>,
 	);
 }
 
@@ -39,6 +53,15 @@ describe("Footer — wave 51 lean layout", () => {
 	it("renders the version string", () => {
 		const { container } = renderFooter();
 		expect(container.querySelector(".cdn-version")).toBeInTheDocument();
+	});
+
+	it("opens the bug report from the version number", async () => {
+		renderFooter();
+		fireEvent.click(screen.getByRole("button", { name: "report a bug" }));
+		expect(await screen.findByRole("dialog")).toBeInTheDocument();
+		expect(
+			screen.getByText("something broken? let us know. we read every report."),
+		).toBeInTheDocument();
 	});
 
 	it("does NOT contain communityFullDescription text", () => {

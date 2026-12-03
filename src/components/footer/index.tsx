@@ -1,3 +1,5 @@
+import { useState } from "react";
+import FeedbackForm from "../feedback-form";
 import Weather from "../weather";
 import AslClock from "./asl-clock";
 import MilitaryClock from "./military-clock";
@@ -5,6 +7,8 @@ import NextMeetupCountdown from "./next-meetup-countdown";
 import "./styles.css";
 
 export default function Footer() {
+	const [bugOpen, setBugOpen] = useState(false);
+
 	return (
 		<>
 			{/* Wave 70c: spacer reserves space so page content doesn't hide behind fixed footer */}
@@ -19,9 +23,25 @@ export default function Footer() {
 					<div className="cdn-footer-weather">
 						<Weather />
 					</div>
-					<span className="cdn-version">0.0.0147</span>
+					<button
+						type="button"
+						className="cdn-version"
+						onClick={() => setBugOpen(true)}
+						aria-haspopup="dialog"
+						aria-label="report a bug"
+						title="report a bug"
+					>
+						0.0.0147
+					</button>
 				</div>
 			</footer>
+			{bugOpen ? (
+				<FeedbackForm
+					open={bugOpen}
+					onClose={() => setBugOpen(false)}
+					kind="bug"
+				/>
+			) : null}
 		</>
 	);
 }

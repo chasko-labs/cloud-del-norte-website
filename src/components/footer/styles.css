@@ -459,6 +459,38 @@
 	color: rgb(199, 184, 232);
 }
 
+button.cdn-version {
+	min-height: 44px;
+	padding: 0 4px;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	font-family: inherit;
+	cursor: pointer;
+	pointer-events: auto;
+	user-select: auto;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+button.cdn-version:hover {
+	color: #4a2c14;
+}
+
+button.cdn-version:focus-visible {
+	outline: 2px solid var(--cdn-amber, #8b5a2b);
+	outline-offset: 2px;
+}
+
+.awsui-dark-mode button.cdn-version:hover {
+	color: #fff;
+}
+
+.awsui-dark-mode button.cdn-version:focus-visible {
+	outline-color: var(--cdn-lavender, #d7c7ee);
+}
+
 /* "Go Build" call-to-action — gradient text effect */
 .cdn-footer-emphasis {
 	font-weight: var(--cdn-weight-bold);
@@ -602,8 +634,9 @@
 	gap: 1px;
 	padding: 2px 8px;
 	border-radius: 999px;
-	background: #3a3832;
-	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(250, 247, 240, 0.94);
+	border: 1px solid rgba(74, 40, 24, 0.3);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
 
 .cdn-footer-asl-hand {
@@ -611,6 +644,7 @@
 	width: 30px;
 	height: 30px;
 	object-fit: contain;
+	filter: brightness(0.55) saturate(1.1);
 }
 
 .cdn-footer-asl-sep {
@@ -624,7 +658,7 @@
 	width: 3px;
 	height: 3px;
 	border-radius: 50%;
-	background: #e4e1d6;
+	background: #5a3a1e;
 }
 
 .cdn-footer-asl-plain {
@@ -646,6 +680,20 @@
 
 .awsui-dark-mode .cdn-footer-asl {
 	color: var(--cdn-lavender, #d7c7ee);
+}
+
+.awsui-dark-mode .cdn-footer-asl-pill {
+	background: #2b2d33;
+	border-color: rgba(255, 255, 255, 0.12);
+	box-shadow: none;
+}
+
+.awsui-dark-mode .cdn-footer-asl-hand {
+	filter: none;
+}
+
+.awsui-dark-mode .cdn-footer-asl-sep i {
+	background: #e4e1d6;
 }
 
 .cdn-footer-countdown {
