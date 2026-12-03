@@ -303,6 +303,11 @@ export default function FeedbackForm({ open, onClose, kind }: Props) {
 			</div>
 
 			<SpaceBetween size="m">
+				<Box color="text-body-secondary">
+					{kind === "bug"
+						? t("helpPanel.reportBugDesc")
+						: t("helpPanel.makeWishDesc")}
+				</Box>
 				{showDraftBanner && (
 					<Alert
 						type="info"

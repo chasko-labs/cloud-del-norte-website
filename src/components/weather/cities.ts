@@ -21,7 +21,7 @@ export interface City {
 const ALL_CITIES: City[] = [
 	{
 		key: "el_paso",
-		label: "el paso",
+		label: "El Paso Del Norte",
 		latitude: 31.7619,
 		longitude: -106.485,
 		timezone: "America/Denver",
