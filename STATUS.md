@@ -1,5 +1,11 @@
 # status
 
+## 2026-12-03 footer theming and feedback
+
+- pr 591 merged at `71dfa820`: the asl clock now uses a light pill with darkened hands in light mode and a dark pill with unfiltered hands in dark mode. the footer version opens the bug report dialog with the requested copy. the weather carousel says `El Paso Del Norte`. the test script now caps vitest at two workers, and the EventSource test double lives for the file lifetime.
+- verification: `npm test` passed 1,160 tests with 3 skipped, `npm run build` and `npx @biomejs/biome ci .` exited 0, and the pre-push hook passed. local and live browser checks confirmed the themed pill, bug dialog, and weather label in light and dark modes.
+- deployed 2026-12-03 with invalidation `I2Z0EEOKBLLMQDBNOJA0JOZVVA`. the live site passes at 375, 768, and 1024 px in both themes: no overflow, no console errors, clickable version, and the exact weather label.
+
 ## 2026-12-02 ergo harness ui evaluation
 
 - branch `agent/20261202-ergo-ui-test`: added an el paso asl handshape clock beside the text clock, a meetup-linked countdown, a lighter and more compact responsive footer, an accessible volume slider and mute control, and a labeled high-contrast next button for light and dark modes
